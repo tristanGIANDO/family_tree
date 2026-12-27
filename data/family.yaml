@@ -29,6 +29,13 @@
 #    moves      life stages for the map: [{ 1979: Vif }, { 1991: Moirans }]
 #               (year of arrival: place)
 #    bio        short free text
+#    remarkable true            — a remarkable story: the person gets a thicker,
+#                                 coloured ring in the tree
+#    source     where the information comes from (a link or a short note), so
+#               that anyone can check it — shown as a link in the card
+#    verified   false           — not checked yet: the person gets a differently
+#                                 coloured default portrait and a "to check" note
+#                                 in the card. Remove the line once checked.
 #
 #  Dates: 1898, 1898-05 or 1898-05-06 (a year alone is fine).
 #  Places: every place quoted must exist under "places" as [latitude, longitude].
@@ -48,6 +55,17 @@ places:
   Dornbirn:             [47.4125, 9.7417]
   Hohenems:             [47.3667, 9.6833]
   Mellau:               [47.3500, 9.8833]
+  Bezau:                [47.3850, 9.9017]
+  Bizau:                [47.3689, 9.9233]
+  Reuthe:               [47.3700, 9.8933]
+  Bregenz:              [47.5050, 9.7492]
+  Au:                   [47.3219, 9.9761]
+  Schoppernau:          [47.3133, 10.0175]
+  Schnepfau:            [47.3519, 9.9456]
+  Andelsbuch:           [47.4133, 9.8961]
+  Schwarzenberg:        [47.4133, 9.8531]
+  Lingenau:             [47.4500, 9.9200]
+  Krumbach:             [47.4831, 9.9358]
   # Isère
   Grenoble:             [45.1885, 5.7245]
   La Tronche:           [45.2072, 5.7411]
@@ -66,9 +84,14 @@ places:
   # Elsewhere
   Montrouge:            [48.8172, 2.3219]
   Montpellier:          [43.6119, 3.8772]
+  Soissons:             [49.3817, 3.3236]   # Aisne
   Cannes:               [43.5513, 7.0128]
   Nice:                 [43.6959, 7.2714]
   Reggio Calabria:      [38.1114, 15.6619]
+  Breitenwang:          [47.4889, 10.7278]   # Tyrol (Austria)
+  Kottern:              [47.7114, 10.3294]   # district of Kempten, Bavaria
+  Corno di Cavento:     [46.1356, 10.5864]   # Adamello massif, Trentino (Italy)
+  Kalchrain:            [47.6110, 8.8895]   # former convent in Hüttwilen, Thurgau (Switzerland)
 
 people:
   - id: 1
@@ -91,7 +114,7 @@ people:
     sex: F
     birth: { date: 1927-10-14, place: Dornbirn }
     death: { date: 2013-08, place: Grenoble }
-    parents: [3, 9]           # Hermine Moosman, Herman Gassner
+    parents: [3, 9]           # Hermine Moosman, Hermann Gassner
     spouse: 7                 # René Poclet
     moves:
       - { 1948: Grenoble }
@@ -102,12 +125,15 @@ people:
     sex: F
     birth: { date: 1901-09-03, place: Dornbirn }
     death: { date: 2004-08-30, place: Dornbirn }
+    wedding: { date: 1929-04-16, place: Bregenz }
     parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
-    spouse: 9                 # Herman Gassner
+    spouse: 9                 # Hermann Gassner
+    remarkable: true
     bio: >-
       Grande fêtarde ayant traversé deux guerres. Elle a vu la chute de l'Empire Austro-Hongrois et les bouleversements du XXe siècle.
       Doyenne de Dornbirn dans les années 2000, elle passait chaque année à la radio.
       En 2026, après 1h de recherche, Leatitia a pu se recueillir sur sa tombe qui n'était pas à l'endroit indiqué pendant que Tristan faisait "coucou" depuis le haut du Karren.
+    source: https://www.wer-wir-waren.at/daten?guid=5901517e-7562-4465-a03b-9bf6cab0b316
 
   - id: 4
     name: Karolina Hämmerle
@@ -123,26 +149,38 @@ people:
     sex: M
     birth: { date: 1864-06-24, place: Mellau }
     death: { date: 1908-03-26, place: Dornbirn }
-    parents: [14, 15]         # Maria Katarina Natter, Josef Kolumban Moosmann
+    parents: [14, 15]         # Maria Katarina Natter, Josef Moosmann
     spouse: 4                 # Karolina Hämmerle
+    remarkable: true
+    bio: >-
+      Né à Mellau, Hirschlitten 118, le 24 juin 1864 à 23 heures. Paysan à
+      Dornbirn (Gechelbach 16) en 1895, puis voiturier (Frächter). Il obtient le
+      droit de cité de Dornbirn le 30 décembre 1901.
+
+      Une note au crayon dans le registre des familles dit qu'il « aurait émigré
+      en Amérique en 1904 », l'année de la mort de sa femme ; les registres le
+      donnent pourtant mort à Dornbirn le 26 mars 1908.
+    source: https://www.wer-wir-waren.at/daten?guid=017bdeae-fab7-4915-865b-40a8b657767d
 
   - id: 6
     name: Katarina Linder
     sex: F
-    birth: { date: 1828-09-21, place: Hohenems }
+    birth: { date: 1828-09-22, place: Hohenems }
     death: { date: 1891-03-08, place: Dornbirn }
     wedding: { date: 1856-04-01 }
     parents: [11, 12]         # Maria Kreszentia Amann, Johann Linder
     spouse: 10                # Josef Hämmerle
+    source: https://www.wer-wir-waren.at/daten?guid=b5848f46-32f3-4d5e-b0a5-9f34c4f46ca1
 
   - id: 7
     name: René Poclet
     sex: M
-    birth: { date: 1923 }
+    birth: { date: 1922-09-26, place: Soissons }
     death: { date: 1994}
     moves:
       - { 1952: Grenoble }
     spouse: 2                 # Ilse Barbara Gassner
+    remarkable: true
     bio: >-
       Refusant de voir son pays envahi en 1940, il quitte la région où il était
       né, passe la ligne de démarcation et s'engage au deuxième régiment
@@ -162,6 +200,7 @@ people:
 
       Juste, courageux, de grande conscience professionnelle, il laisse à tous
       le souvenir d'un homme de devoir et d'amitié.
+    source: https://www.wer-wir-waren.at/daten?guid=6bec99fe-3cf6-40a5-9a97-c5a723d289aa
 
   - id: 8
     name: Jeannine Désormeau
@@ -174,21 +213,31 @@ people:
     moves: [{ 1979: Vif }, { 1950: La Côte-Saint-André }]
 
   - id: 9
-    name: Herman Gassner
+    name: Hermann Gassner
     sex: M
-    birth: { date: 1906 }
-    death: { date: 1960, place: Dornbirn }
+    birth: { date: 1906-09-01, place: Kottern }
+    death: { date: 1960-01-19, place: Dornbirn }
+    moves:
+      - { 1924: Dornbirn }
     bio: >-
+      Tisserand de métier. Né en Bavière, il avait pour commune d'origine
+      (Heimatgemeinde) Werfen, dans le Land de Salzbourg. Il s'installe à
+      Dornbirn le 3 février 1924.
+
       Envoyé sur le front russe pendant la Seconde Guerre Mondiale.
+    source: https://www.wer-wir-waren.at/daten?guid=a21c94d8-f2b6-4980-83bb-208493e553d6
 
   - id: 10
     name: Josef Hämmerle
     sex: M
     birth: { date: 1827-08-19, place: Dornbirn }
     death: { date: 1903-02-18, place: Dornbirn }
-    wedding: { date: 1854-10-16 }
+    wedding: { date: 1856-04-01 }
     parents: [16, 17]         # Anna Maria Schwendinger, Lorenz Hammerle "Kristes"
     spouse: 6                 # Katarina Linder
+    bio: >-
+      Paysan à Hatlerdorf (Dornbirn), Haslachgasse 6.
+    source: https://www.wer-wir-waren.at/daten?guid=4314843d-4d51-43ae-b3e3-6aa4409bfd86
 
   - id: 11
     name: Maria Kreszentia Amann
@@ -211,17 +260,26 @@ people:
     sex: F
     birth: { date: 1831-08-08, place: Mellau }
     death: { date: 1867-06-10, place: Mellau }
-    wedding: { date: 1854-10-16 }
-    spouse: 15                # Josef Kolumban Moosmann
+    wedding: { date: 1854-10-16, place: Mellau }
+    parents: [72, 73]         # Franz Josef Natter, Anna Margarethe Fetz
+    spouse: 15                # Josef Moosmann
+    bio: >-
+      Née à Mellau, Platz 15. Morte à 35 ans de phtisie (tuberculose pulmonaire)
+      à Mellau, Rosenburg 118.
+    source: https://www.wer-wir-waren.at/daten?guid=9c0ca95f-6216-46d6-b249-5d19db88dab4
 
   - id: 15
-    name: Josef Kolumban Moosmann
+    name: Josef Moosmann
     sex: M
-    birth: { date: 1832, place: Mellau }
+    birth: { date: 1824-11-25, place: Mellau }
     death: { date: 1891-07-30, place: Mellau }
-    wedding: { date: 1854-10-16 }
-    parents: [36, 37]         # Josef Bartholomäus Moosmann, Maria Margaretha Nalter
+    wedding: { date: 1854-10-16, place: Mellau }
+    parents: [36, 37]         # Josef Bartholomäus Moosmann, Maria Margaretha Natter
     spouse: 14                # Maria Katarina Natter
+    bio: >-
+      Paysan et maçon. Né à Mellau, Oberfeld 8 ; il habite Rosenburg 118, à
+      Mellau, en 1854 et en 1869.
+    source: https://www.wer-wir-waren.at/daten?guid=08365e2a-4167-4c3b-900d-5c2979c9bb00
 
   - id: 16
     name: Anna Maria Schwendinger
@@ -235,9 +293,13 @@ people:
     name: Lorenz Hammerle "Kristes"
     sex: M
     birth: { date: 1779-07-29, place: Dornbirn }
-    death: { date: 1858-06-26 }
+    death: { date: 1858-06-26, place: Dornbirn }
     parents: [26, 27]         # Christian Hämmerle, Maria Katarina Albrich
     spouse: 16                # Anna Maria Schwendinger
+    bio: >-
+      Vivait à Mühlebach (Dornbirn), puis Haslachgasse 5. Mort à Mühlebach 260.
+      Marié deux fois.
+    source: https://www.wer-wir-waren.at/daten?guid=8641f0e3-4e74-4843-8619-586dc7d8dab4
 
   - id: 18
     name: Josefa Mathis
@@ -279,8 +341,11 @@ people:
     sex: M
     birth: { date: 1754-12-15 }
     death: { date: 1817-11-25 }
-    parents: [44, 45]         # Josef Schwendinger, Anna Maria Feurstein
+    parents: [44, 45]         # Josef Schwendinger, Anna Maria Schwendinger "Antons"
     spouse: 25                # Anna Marie Spiegel
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=1339a9b9-f74c-417d-9d24-a7628f1f0dd4
 
   - id: 25
     name: Anna Marie Spiegel
@@ -293,17 +358,26 @@ people:
     name: Christian Hämmerle
     sex: M
     birth: { date: 1739-11-23 }
-    death: { date: 1802-02-20 }
+    death: { date: 1802-02-20, place: Dornbirn }
+    wedding: { date: 1767-06-14 }
     parents: [28, 29]         # Martin Hämmerle, Anna Schwendinger
     spouse: 27                # Maria Katarina Albrich
+    bio: >-
+      Maître charron (Meister Rädermacher) à Mühlebach (Dornbirn), où il meurt.
+      Il aurait ensuite habité Haslachgasse 5 (mention incertaine dans le
+      registre).
+    source: https://www.wer-wir-waren.at/daten?guid=44da78a5-dc7d-45f5-b024-82c70407a61d
 
   - id: 27
     name: Maria Katarina Albrich
     sex: F
-    birth: { date: 1743-06-14 }
+    birth: { date: 1743-06-14, place: Dornbirn }
     death: { date: 1802 }
-    parents: [50]             # Lorenz Albrich, Johanns
+    parents: [50, 78]         # Lorenz Albrich, Johanns, Elisabetha Mayer "Georgs"
     spouse: 26                # Christian Hämmerle
+    bio: >-
+      Née à Hatlerdorf (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=2b4e366f-da50-4b8f-a39d-354184085321
 
   - id: 28
     name: Martin Hämmerle
@@ -312,60 +386,105 @@ people:
     death: { date: 1755-03-02, place: Dornbirn }
     parents: [30, 31]         # Christian Hämmerle, Anna Brüggeler
     spouse: 29                # Anna Schwendinger
+    bio: >-
+      Maître artisan (Meister) à Mühlebach (Dornbirn), où il meurt. Marié deux
+      fois.
+    source: https://www.wer-wir-waren.at/daten?guid=5882be54-454d-418d-ba33-5b66ee81f8fa
 
   - id: 29
     name: Anna Schwendinger
     sex: F
     birth: { date: 1708-02-07, place: Dornbirn }
     death: { date: 1757-02-16, place: Dornbirn }
+    parents: [46, 47]         # Sebastian Schwendinger, Katharina Kaufmann
     spouse: 28                # Martin Hämmerle
+    bio: >-
+      Morte à Mühlebach (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=726a5916-7d87-4dab-ab0f-a824ca474895
 
   - id: 30
     name: Christian Hämmerle
     sex: M
-    birth: { date: 1672 }
-    death: { date: 1746 }
+    birth: { date: 1672-02-10 }
+    death: { date: 1746-08-24, place: Dornbirn }
     parents: [32, 33]         # Martin Hämmerle, Eva Diem
     spouse: 31                # Anna Brüggeler
+    bio: >-
+      Vivait à Mühlebach (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=99c3eda7-be16-49da-9b0a-690b021033ab
 
   - id: 31
     name: Anna Brüggeler
     sex: F
-    birth: { date: 1680 }
-    death: { date: 1753 }
+    birth: { date: 1680-09-30 }
+    death: { date: 1753-08-08 }
     parents: [34, 35]         # Agatha Drexel, Thomas Brüggeler
     spouse: 30                # Christian Hämmerle
+    source: https://www.wer-wir-waren.at/daten?guid=cd3a5a87-4ebd-46c6-9b02-ed7c1f6c670e
 
   - id: 32
     name: Martin Hämmerle
     sex: M
     birth: { date: 1625 }
+    parents: [93, 94]         # Hans Hämmerle "der Jung, Georgen Sohn", N. Diem "Martins"
     spouse: 33                # Eva Diem
+    bio: >-
+      Filiation incertaine : les archives de Dornbirn le rattachent à Hans
+      Hämmerle, tout en signalant que ce lien est douteux.
+
+      Vivait à Mühlebach (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=cee35627-d46b-4656-9f19-eaf4a43660a6
 
   - id: 33
     name: Eva Diem
     sex: F
+    birth: { date: 1625 }
     spouse: 32                # Martin Hämmerle
+    source: https://www.wer-wir-waren.at/daten?guid=e9e67369-201b-41cf-8da1-0ffb30e72e11
 
   - id: 34
     name: Agatha Drexel
     sex: F
+    birth: { date: 1638 }
+    parents: [89, 90]         # Jakob Drexel, Eva Steurer
     spouse: 35                # Thomas Brüggeler
+    source: https://www.wer-wir-waren.at/daten?guid=2e605fa7-9b41-43aa-a5d4-b897ea894171
 
   - id: 35
     name: Thomas Brüggeler
     sex: M
+    birth: { date: 1638 }
+    parents: [91, 92]         # Georg Brüggeler, Maria Albrich
     spouse: 34                # Agatha Drexel
+    bio: >-
+      Vivait à Mühlebach (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=cdccb903-7f39-40a4-892b-88df01ef3704
 
   - id: 36
     name: Josef Bartholomäus Moosmann
     sex: M
-    spouse: 37                # Maria Margaretha Nalter
+    birth: { date: 1797-03-07, place: Mellau }
+    death: { date: 1834-09-23, place: Mellau }
+    wedding: { date: 1822-02-18, place: Mellau }
+    parents: [74, 75]         # Johann Baptist Moosmann, Maria Willam
+    spouse: 37                # Maria Margaretha Natter
+    bio: >-
+      Né à Mellau, Vorderhirschlitten 3. Mort à 37 ans d'une fièvre bilieuse et
+      nerveuse compliquée d'une pneumonie, à la maison du sacristain
+      (Mesnerhaus) de Mellau, Platz.
+    source: https://www.wer-wir-waren.at/daten?guid=c40b00ba-91dc-4da4-ae71-c78f80cd1256
 
   - id: 37
-    name: Maria Margaretha Nalter
+    name: Maria Margaretha Natter
     sex: F
+    birth: { date: 1797-12-11, place: Mellau }
+    death: { date: 1858-06-08, place: Mellau }
+    parents: [76, 77]         # Josef Natter "Christas", Juliana Wüstner
     spouse: 36                # Josef Bartholomäus Moosmann
+    bio: >-
+      Née à Mellau (maison n° 46). Morte à 60 ans de phtisie (tuberculose
+      pulmonaire) à Mellau, Oberfeld 106.
+    source: https://www.wer-wir-waren.at/daten?guid=3770660b-8cb6-492e-b6d2-eb7ae56c40a1
 
   - id: 38
     name: Johann Georg Amann
@@ -404,39 +523,73 @@ people:
   - id: 44
     name: Josef Schwendinger
     sex: M
+    birth: { date: 1719-10-23 }
     parents: [46, 47]         # Sebastian Schwendinger, Katharina Kaufmann
-    spouse: 45                # Anna Maria Feurstein
+    spouse: 45                # Anna Maria Schwendinger "Antons"
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=2005b04c-5509-4ae0-b53a-324e57ebaba2
 
   - id: 45
-    name: Anna Maria Feurstein
+    name: Anna Maria Schwendinger "Antons"
     sex: F
+    birth: { date: 1730-12-06 }
+    parents: [95, 96]         # Anton Schwendinger "Marcus", Barbara Halbeisen
     spouse: 44                # Josef Schwendinger
+    source: https://www.wer-wir-waren.at/daten?guid=853065a0-e663-4e50-869a-5de45fd9db0f
 
   - id: 46
     name: Sebastian Schwendinger
     sex: M
+    birth: { date: 1674-04-05 }
+    death: { date: 1763-12-22 }
+    parents: [81, 82]         # Georg Schwendinger "Michels", Margaretha Huber "Baschas"
     spouse: 47                # Katharina Kaufmann
+    bio: >-
+      Vivait à Mühlebach (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=8b15f150-2fea-4a58-9336-1b1f4f9baf67
 
   - id: 47
     name: Katharina Kaufmann
     sex: F
+    birth: { date: 1682-04-25 }
+    death: { date: 1753-09-21 }
+    parents: [83, 84]         # Martin Kaufmann "Georgs", Maria Natterer "Sebastians"
     spouse: 46                # Sebastian Schwendinger
+    bio: >-
+      Sa succession, réglée en 1754, est conservée aux archives du Vorarlberg
+      (VLA, tribunal de Dornbirn, n° 618).
+    source: https://www.wer-wir-waren.at/daten?guid=256d5308-136c-4fce-9c8d-44fe723b8149
 
   - id: 48
     name: Anton Spiegel
     sex: M
-    birth: { date: 1724 }
+    birth: { date: 1724-06-08 }
+    parents: [85, 86]         # Johann Spiegel "Michls", Maria Fussenegger "Johanns"
     spouse: 49                # Maria Katarina Feurstein Konnado
+    bio: >-
+      Vivait à Vorderachmühle (Dornbirn).
+    source: https://www.wer-wir-waren.at/daten?guid=5341e482-d1d4-42c4-b7af-0194f5dbc5bd
 
   - id: 49
     name: Maria Katarina Feurstein Konnado
     sex: F
-    birth: { date: 1731 }
+    birth: { date: 1731-02-09 }
+    parents: [87, 88]         # Konrad Feurstein "Bartls", Ursula Salzmann "Martes"
     spouse: 48                # Anton Spiegel
+    source: https://www.wer-wir-waren.at/daten?guid=265c82ba-5fbf-4189-ad4f-6a5d985295a9
 
   - id: 50
     name: Lorenz Albrich, Johanns
     sex: M
+    birth: { date: 1700-08-10, place: Dornbirn }
+    death: { date: 1767-06-30, place: Dornbirn }
+    wedding: { date: 1732-10-12 }
+    parents: [79, 80]         # Johann Albrich "Felixus", Katharina Wehinger "Michls"
+    spouse: 78                # Elisabetha Mayer "Georgs"
+    bio: >-
+      Né à Oberdorf (Dornbirn), il vécut et mourut à Mühlebach. Marié deux fois.
+    source: https://www.wer-wir-waren.at/daten?guid=847194e9-5567-4d3d-b83a-a2f0654f0de4
 
   - id: 51
     name: Kresenzia Hämmerle
@@ -448,30 +601,51 @@ people:
     name: Josef Moosman
     sex: M
     birth: { date: 1897-05-29, place: Dornbirn }
-    death: { date: 1918-06-15 }
+    death: { date: 1918-06-15, place: Corno di Cavento }
     parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+    remarkable: true
     bio: >-
       Décédé jeune pendant la Première Guerre mondiale. Voir Bernard Poclet pour plus de détails.
+
+      D'après le livre d'honneur des morts de la guerre de la ville de Dornbirn,
+      il était journalier dans le civil et servait comme Kaiserschütze (troupes
+      de montagne) au 2e régiment de Kaiserschützen. Il est tombé le 15 juin
+      1918, à 21 ans, près du Corno di Cavento, dans le massif de l'Adamello
+      (Italie).
+    source:
+      - https://www.wer-wir-waren.at/daten?guid=3c52fd4a-b584-45b6-a96f-a99c80dcbf66
+      - https://lexikon.dornbirn.at/eintrag/moosmann-josef
 
   - id: 53
     name: Katarina Moosman
     sex: F
     birth: { date: 1896-06-12, place: Dornbirn }
-    death: { date: 1926-01-20 }
+    death: { date: 1926-01-20, place: Dornbirn }
     parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+    bio: >-
+      Brodeuse (Nachstickerin, finition des broderies). Les registres notent sa
+      venue d'Andelsbuch à Dornbirn le 6 avril 1920.
+    source: https://www.wer-wir-waren.at/daten?guid=61e707d5-c243-46c5-a086-5548b504e8aa
 
   - id: 54
     name: Adolf Moosman
     sex: M
     birth: { date: 1900-01-03, place: Dornbirn }
     death: { date: 1946-01-02, place: Dornbirn }
+    wedding: { date: 1927-05-16, place: Bregenz }
     parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
     spouse: 55                # Aloisia Frei
+    bio: >-
+      Manœuvre (Hilfsarbeiter).
+    source: https://www.wer-wir-waren.at/daten?guid=c102486c-d047-4482-a5b6-57cf83b3a54f
 
   - id: 55
     name: Aloisia Frei
     sex: F
+    birth: { date: 1898-06-22, place: Breitenwang }
+    death: { date: 1974-02-12, place: Dornbirn }
     spouse: 54                # Adolf Moosman
+    source: https://www.wer-wir-waren.at/daten?guid=11fbdd95-4e4f-401e-b451-60508a61f490
 
   - id: 56
     name: Rosa Josefa Moosman
@@ -483,10 +657,13 @@ people:
   - id: 57
     name: Josef Moosman
     sex: M
-    birth: { date: 1930-08-03, place: Dornbirn }
-    death: { date: 2013-03-19, place: Dornbirn }
+    birth: { date: 1930-08-31, place: Dornbirn }
+    death: { date: 2013-03-09, place: Dornbirn }
     parents: [54, 55]         # Adolf Moosman, Aloisia Frei
     # 1955: Klara Maria Kilga — was listed under "moves", but is not a place (a wedding?)
+    bio: >-
+      Menuisier.
+    source: https://www.wer-wir-waren.at/daten?guid=c6c30ebe-6ee9-49c6-a35f-2e3655b97f58
 
   - id: 58
     name: Reinelde Moosman
@@ -616,3 +793,2886 @@ people:
     birth: { place: Reggio Calabria }
     death: { place: Grenoble }
     spouse: 70                # Rosa Surace
+
+  - id: 72
+    name: Franz Josef Natter
+    sex: M
+    birth: { date: 1788-11-08, place: Mellau }
+    death: { date: 1868-05-06, place: Mellau }
+    wedding: { date: 1821-11-19, place: Mellau }
+    parents: [97, 98]         # Jakob Natter, Anna Metzler
+    spouse: 73                # Anna Margarethe Fetz
+    bio: >-
+      Bonnetier (Strumpfer, fabricant de bas). Né à Mellau (maison n° 45), il
+      vivait Platz 15. Mort à 79 ans d'une apoplexie, Platz 58.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=93796e51-ae7a-41cb-a465-6ba3382c1a21
+
+  - id: 73
+    name: Anna Margarethe Fetz
+    sex: F
+    birth: { date: 1791-08-10, place: Reuthe }
+    death: { date: 1854-12-01, place: Mellau }
+    parents: [99, 100]        # Jodok Fetz, Maria Anna Kaufmann
+    spouse: 72                # Franz Josef Natter
+    bio: >-
+      Née à Reuthe, Platten 2. Morte à 63 ans de consomption à Mellau, Platz 15.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=402d2e7a-7a95-40f0-ae16-c02325056319
+
+  - id: 74
+    name: Johann Baptist Moosmann
+    sex: M
+    birth: { date: 1746-05-01, place: Bizau }
+    death: { date: 1813-08-13, place: Mellau }
+    wedding: { date: 1779-04-26, place: Mellau }
+    parents: [101, 102]       # Daniel Moosmann, Christina Meusburger
+    spouse: 75                # Maria Willam
+    bio: >-
+      Mort à 67 ans d'une « fièvre bilieuse ardente » à Mellau, Vordere
+      Hirschlitten n° 4.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b433ce91-ec11-4d63-8939-5bc8368ed91f
+
+  - id: 75
+    name: Maria Willam
+    sex: F
+    birth: { date: 1758-09-17, place: Mellau }
+    death: { date: 1818-01-14, place: Mellau }
+    parents: [103, 104]       # Kaspar Willam, Agatha Kündig
+    spouse: 74                # Johann Baptist Moosmann
+    bio: >-
+      Morte de consomption, après une longue maladie, à Mellau, Vordere
+      Hirschlitten n° 4.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6f9f374c-8e4a-4b59-b3ae-a30ada4754f1
+
+  - id: 76
+    name: Josef Natter "Christas"
+    sex: M
+    birth: { date: 1769-03-19, place: Bezau }
+    death: { date: 1837-01-12, place: Mellau }
+    wedding: { date: 1794-10-14, place: Mellau }
+    parents: [105, 106]       # Christian Natter, Margarethe Moosbrugger
+    spouse: 77                # Juliana Wüstner
+    bio: >-
+      Originaire d'Ellenbogen. Il habite Mellau (maison n° 46) en 1794, puis
+      Oberfeld n° 7, où il meurt de phtisie à près de 68 ans.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=fa1198bf-1f0e-4ff1-9611-32591fa93351
+
+  - id: 77
+    name: Juliana Wüstner
+    sex: F
+    birth: { date: 1767-02-17, place: Mellau }
+    death: { date: 1840-07-06, place: Mellau }
+    parents: [107, 108]       # Mathias Wüstner, Anna Maria Fink
+    spouse: 76                # Josef Natter "Christas"
+    bio: >-
+      Morte de vieillesse à 73 ans à Mellau, Oberfeld 7.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a2c3c5f5-c57f-4835-8c30-21fbee5d2616
+
+  - id: 78
+    name: Elisabetha Mayer "Georgs"
+    sex: F
+    birth: { date: 1707-04-29 }
+    parents: [109, 110]       # Georg Mayer "Andrsus", Katharina Mäser "Andrsus"
+    spouse: 50                # Lorenz Albrich, Johanns
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f970e1b0-c330-4a63-bfdc-edd522875211
+
+  - id: 79
+    name: Johann Albrich "Felixus"
+    sex: M
+    birth: { date: 1671-10-24, place: Dornbirn }
+    death: { date: 1733-02-02, place: Dornbirn }
+    parents: [111, 112]       # Felix Albrich, Anna Keckle "Martins"
+    spouse: 80                # Katharina Wehinger "Michls"
+    bio: >-
+      Né, établi et mort à Oberdorf (Dornbirn). Un testament de 1744 est
+      conservé aux archives du Vorarlberg (VLA, n° 415).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=58be3136-c7ec-4187-9ac3-6a0aa0e501ee
+
+  - id: 80
+    name: Katharina Wehinger "Michls"
+    sex: F
+    birth: { date: 1677-07-03 }
+    death: { date: 1744-04-13 }
+    parents: [113, 114]       # Michael Wehinger "Andreis", Katharina Salzmann "Ulrichs"
+    spouse: 79                # Johann Albrich "Felixus"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=46d61d23-65d7-4a1e-96ac-3ef916afa689
+
+  - id: 81
+    name: Georg Schwendinger "Michels"
+    sex: M
+    birth: { date: 1645 }
+    parents: [115, 116]       # Michael Schwendinger, Katharina Salzmann "Thomas"
+    spouse: 82                # Margaretha Huber "Baschas"
+    bio: >-
+      Vivait à Bürgle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a3b4a5c4-4bbf-4e87-a5dc-4aaaaed7f5e5
+
+  - id: 82
+    name: Margaretha Huber "Baschas"
+    sex: F
+    birth: { date: 1646 }
+    parents: [117, 118]       # Sebastian Huber "Ammas", Katharina Ilg
+    spouse: 81                # Georg Schwendinger "Michels"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=84ceae15-7b82-46c3-99a6-7deecbeb4d7e
+
+  - id: 83
+    name: Martin Kaufmann "Georgs"
+    sex: M
+    birth: { date: 1650 }
+    parents: [119, 120]       # Georg Kaufmann "Jakobs", Anna Bechter
+    spouse: 84                # Maria Natterer "Sebastians"
+    bio: >-
+      Vivait à Kehlegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=209796f2-047d-47bc-a994-8f95a13f016b
+
+  - id: 84
+    name: Maria Natterer "Sebastians"
+    sex: F
+    birth: { date: 1654-02-02 }
+    parents: [121, 122]       # Sebastian Natterer "Martins", Margaretha Ehrhart
+    spouse: 83                # Martin Kaufmann "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d7709bc6-e0cf-43de-9b86-1a71da605cd8
+
+  - id: 85
+    name: Johann Spiegel "Michls"
+    sex: M
+    birth: { date: 1683-11-15 }
+    parents: [123, 124]       # Michael Spiegel "Georgs", Katharina Bröll "Johanns"
+    spouse: 86                # Maria Fussenegger "Johanns"
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d765fd68-1107-41d6-8878-cc76ef306f3d
+
+  - id: 86
+    name: Maria Fussenegger "Johanns"
+    sex: F
+    birth: { date: 1695-02-08 }
+    parents: [125, 126]       # Johannes Fussenegger, Anna Rusch "Michaels"
+    spouse: 85                # Johann Spiegel "Michls"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=38d799bb-27b0-4d46-96be-ea16798eb2ce
+
+  - id: 87
+    name: Konrad Feurstein "Bartls"
+    sex: M
+    birth: { date: 1701-11-14 }
+    parents: [127, 128]       # Bartholomä Feurstein "Konrads", Katharina Rein "Georgs"
+    spouse: 88                # Ursula Salzmann "Martes"
+    bio: >-
+      Maître artisan (Meister) à Gechelbach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ff7dfe34-bd19-4b0b-9523-a52092fdd18e
+
+  - id: 88
+    name: Ursula Salzmann "Martes"
+    sex: F
+    birth: { date: 1705-06-20 }
+    parents: [129, 130]       # Martin Salzmann "Konrads", Katharina Dünser "Jakobs"
+    spouse: 87                # Konrad Feurstein "Bartls"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2cc4b33f-99b7-4b2d-b2f7-cba90b43104d
+
+  - id: 89
+    name: Jakob Drexel
+    sex: M
+    birth: { date: 1594, place: Hohenems }
+    parents: [131]            # Simon Drexel
+    spouse: 90                # Eva Steurer
+    bio: >-
+      Tonnelier, venu s'installer à Mühlebach (Dornbirn). Le 16 février 1630, il
+      reçoit un fief héréditaire du comte Kaspar von Hohenems (archives
+      municipales de Dornbirn, charte 633).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1bda4900-d6b8-4960-a3a2-524c67bcb5c2
+
+  - id: 90
+    name: Eva Steurer
+    sex: F
+    birth: { date: 1594 }
+    spouse: 89                # Jakob Drexel
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5d154d4a-0e0f-46d2-9a88-cd9310d68bf3
+
+  - id: 91
+    name: Georg Brüggeler
+    sex: M
+    birth: { date: 1608 }
+    spouse: 92                # Maria Albrich
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=49375ab2-9e2a-4dbc-8721-a21963a75842
+
+  - id: 92
+    name: Maria Albrich
+    sex: F
+    birth: { date: 1608 }
+    spouse: 91                # Georg Brüggeler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4b8fe22e-a0eb-4e05-b214-74b78bf5a421
+
+  - id: 93
+    name: Hans Hämmerle "der Jung, Georgen Sohn"
+    sex: M
+    birth: { date: 1595 }
+    parents: [132, 133]       # Georg Hämmerle "Uelers Hansen Sohn", Trina N.
+    spouse: 94                # N. Diem "Martins"
+    bio: >-
+      Vivait à Mühlebach (Dornbirn). Le 3 juin 1624, il reçoit le fief
+      héréditaire de Mühlebach que tenait avant lui son beau-père Martin Diem
+      (archives municipales de Dornbirn, charte 626). Il est déjà mort le 1er
+      mai 1648.
+
+      Son année de naissance est estimée : il figure dès 1605 dans le terrier
+      des comtes de Hohenems.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=eabc16d2-ce20-4e30-827e-ece9c36001f8
+
+  - id: 94
+    name: N. Diem "Martins"
+    sex: F
+    birth: { date: 1595, place: Dornbirn }
+    parents: [134, 135]       # Martin Diem, Barbara N. (Barbla)
+    spouse: 93                # Hans Hämmerle "der Jung, Georgen Sohn"
+    bio: >-
+      Née à Mühlebach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1009d11b-8b01-4623-9ef5-ec421206afe7
+
+  - id: 95
+    name: Anton Schwendinger "Marcus"
+    sex: M
+    birth: { date: 1685-11-18 }
+    parents: [136, 137]       # Marx Schwendinger "Georgs", Katharina Ilg "Georgs"
+    spouse: 96                # Barbara Halbeisen
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b092cc88-e4dc-4866-8e13-54e9f67351c1
+
+  - id: 96
+    name: Barbara Halbeisen
+    sex: F
+    birth: { date: 1695 }
+    spouse: 95                # Anton Schwendinger "Marcus"
+    bio: >-
+      Originaire d'Ebnit (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ef4ee423-3efc-48cf-830e-79bc1cb275f0
+
+  - id: 97
+    name: Jakob Natter
+    sex: M
+    birth: { date: 1749-02-02, place: Mellau }
+    death: { date: 1816-10-29, place: Mellau }
+    wedding: { date: 1771-01-13, place: Mellau }
+    parents: [138, 139]       # Michael Natter, Katharina Schwarzmann
+    spouse: 98                # Anna Metzler
+    bio: >-
+      Mort à 67 ans à Mellau, Platz 15.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ffe85ff2-751b-4a62-bf11-f4f13724c7a0
+
+  - id: 98
+    name: Anna Metzler
+    sex: F
+    birth: { date: 1749-09-30, place: Mellau }
+    death: { date: 1825-01-10, place: Mellau }
+    parents: [140, 141]       # Michael Metzler, Anna Vogler
+    spouse: 97                # Jakob Natter
+    bio: >-
+      Morte de vieillesse à 75 ans à Mellau, Platz 5.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=04443830-31c5-4ec8-a6bc-1dbed694a59c
+
+  - id: 99
+    name: Jodok Fetz
+    sex: M
+    birth: { date: 1765-08-19, place: Bezau }
+    death: { date: 1842-10-28, place: Mellau }
+    wedding: { date: 1786-02-06, place: Reuthe }
+    parents: [142, 143]       # Andreas Fetz, Agatha Feuerstein
+    spouse: 100               # Maria Anna Kaufmann
+    bio: >-
+      Paysan et bûcheron. Il vivait à Reuthe, Baien 7, mais mourut à près de 78
+      ans à Mellau (Platz 11), de vieillesse et d'épuisement, et y fut enterré.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=85e50c7c-335f-4a18-af1f-4e5832a62967
+
+  - id: 100
+    name: Maria Anna Kaufmann
+    sex: F
+    birth: { date: 1767-09-23, place: Reuthe }
+    death: { date: 1827-02-16, place: Reuthe }
+    parents: [144, 145]       # Kaspar Stülz, Maria Christina Nußbaumer
+    spouse: 99                # Jodok Fetz
+    bio: >-
+      Enfant naturelle, née au hameau de Hof. Elle porte le nom de Kaufmann
+      parce que sa mère avait désigné Josef Kaufmann comme père, avant de
+      reconnaître bien plus tard qu'il s'agissait de Kaspar Stülz (voir la fiche
+      de Maria Christina Nußbaumer).
+
+      Morte à 59 ans à Reuthe, Baien 7, d'une maladie de poitrine (« engbrüstig
+      »).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b1867f33-ffb0-4609-b298-1d1525707820
+
+  - id: 101
+    name: Daniel Moosmann
+    sex: M
+    birth: { date: 1710-10-14, place: Bizau }
+    death: { date: 1784-04-13, place: Bizau }
+    wedding: { date: 1739-02-01, place: Bizau }
+    parents: [146, 147]       # Johann Moosmann, Katharina Beer
+    spouse: 102               # Christina Meusburger
+    bio: >-
+      Mort veuf à 73 ans à Bizau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d2d08215-7d47-4af6-8b87-d4dbc048dce6
+
+  - id: 102
+    name: Christina Meusburger
+    sex: F
+    deceased: true
+    spouse: 101               # Daniel Moosmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7466d63c-b2af-4c5e-8777-f9169db9da68
+
+  - id: 103
+    name: Kaspar Willam
+    sex: M
+    birth: { date: 1724-01-02, place: Mellau }
+    death: { place: Mellau }
+    wedding: { date: 1757-02-20, place: Mellau }
+    parents: [148, 149]       # Josef Willam, Maria Reutinger
+    spouse: 104               # Agatha Kündig
+    bio: >-
+      Vivait à Mellau, Hirschlitten 3.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5ce56390-c1d0-4ee3-be61-6175082f2a41
+
+  - id: 104
+    name: Agatha Kündig
+    sex: F
+    birth: { date: 1724-08-09, place: Mellau }
+    death: { date: 1791-02-13, place: Mellau }
+    parents: [150, 151]       # Johann Kündig, Maria Wüstner
+    spouse: 103               # Kaspar Willam
+    bio: >-
+      Morte de consomption à 66 ans à Mellau, Hirschlitten 3.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0b2ec11b-e09d-4372-a9ff-f8df3cfc4d03
+
+  - id: 105
+    name: Christian Natter
+    sex: M
+    birth: { date: 1740-05-26, place: Mellau }
+    death: { date: 1795-12-09, place: Bezau }
+    wedding: { date: 1767-02-10 }
+    parents: [152, 153]       # Jakob Natter, Margarethe Moosbrugger
+    spouse: 106               # Margarethe Moosbrugger
+    bio: >-
+      Tanneur. Vivait à Ellenbogen.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6efe307d-83d8-4410-a1d6-6acd62774352
+
+  - id: 106
+    name: Margarethe Moosbrugger
+    sex: F
+    birth: { date: 1744-09-22, place: Schoppernau }
+    death: { date: 1779-05-18, place: Bezau }
+    parents: [154, 155]       # Josef Moosbrugger, Katharina Kohler
+    spouse: 105               # Christian Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f8f538eb-a95b-46ac-8f81-57b5a3002c6e
+
+  - id: 107
+    name: Mathias Wüstner
+    sex: M
+    birth: { date: 1742-10-04, place: Mellau }
+    death: { date: 1826-04-23, place: Mellau }
+    parents: [156, 157]       # Lorenz Wüstner, Juliana Natter
+    spouse: 108               # Anna Maria Fink
+    bio: >-
+      Mort de vieillesse à 83 ans à Mellau, Oberfeld 7.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=868322c1-0ae9-4801-98c3-b092ab1a0686
+
+  - id: 108
+    name: Anna Maria Fink
+    sex: F
+    birth: { date: 1741-09-21, place: Mellau }
+    death: { date: 1804-01-22, place: Mellau }
+    parents: [158, 159]       # Jodok Fink, Magdalena Natter
+    spouse: 107               # Mathias Wüstner
+    bio: >-
+      Morte de consomption à 62 ans à Mellau (maison n° 55).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=58e9fa63-e987-41a8-b6da-5652110a097c
+
+  - id: 109
+    name: Georg Mayer "Andrsus"
+    sex: M
+    birth: { date: 1665-10-10 }
+    parents: [160, 161]       # Andreas Mayer "Georgs", Katharina Rusch
+    spouse: 110               # Katharina Mäser "Andrsus"
+    bio: >-
+      Vivait à Mühlebach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=876ee977-13dc-41e7-84d6-907efd928177
+
+  - id: 110
+    name: Katharina Mäser "Andrsus"
+    sex: F
+    birth: { date: 1667-04-28 }
+    parents: [162, 163]       # Jakob Mäser "Kristas", Eva Huber
+    spouse: 109               # Georg Mayer "Andrsus"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1b65e9fc-bcb6-4fdb-8e63-2165ba2b5e88
+
+  - id: 111
+    name: Felix Albrich
+    sex: M
+    birth: { date: 1640 }
+    parents: [164, 165]       # Johann Albrich, Salamea Gisinger
+    spouse: 112               # Anna Keckle "Martins"
+    bio: >-
+      Charron (Wagner) à Oberdorf (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=be2eac10-25a7-4986-bb72-f4b48c1d5c92
+
+  - id: 112
+    name: Anna Keckle "Martins"
+    sex: F
+    birth: { date: 1650 }
+    death: { date: 1677 }
+    parents: [166, 167]       # Martin Keckle "Georgs", Barbara Kohler
+    spouse: 111               # Felix Albrich
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f516528b-83dc-4f8c-90ef-c8d7e782f69e
+
+  - id: 113
+    name: Michael Wehinger "Andreis"
+    sex: M
+    birth: { date: 1645 }
+    death: { date: 1718 }
+    parents: [168, 169]       # Andreas Wehinger, Katharina Hämmerle
+    spouse: 114               # Katharina Salzmann "Ulrichs"
+    bio: >-
+      Vivait à Hatlerdorf (Dornbirn). Sa succession est réglée en 1718.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f1545877-3aa1-481c-9692-25d47a7033d4
+
+  - id: 114
+    name: Katharina Salzmann "Ulrichs"
+    sex: F
+    birth: { date: 1644 }
+    parents: [170, 171]       # Ulrich Salzmann "Ammann Konrads", Anna Gilm
+    spouse: 113               # Michael Wehinger "Andreis"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f01bba75-eee8-4c5d-a384-c6b0ce0c416c
+
+  - id: 115
+    name: Michael Schwendinger
+    sex: M
+    birth: { date: 1615 }
+    spouse: 116               # Katharina Salzmann "Thomas"
+    bio: >-
+      Vivait à Bürgle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=73242d1b-1657-4e7a-b37d-16a625ee6d0f
+
+  - id: 116
+    name: Katharina Salzmann "Thomas"
+    sex: F
+    birth: { date: 1615 }
+    parents: [172]            # Thomas Salzmann "Hansus"
+    spouse: 115               # Michael Schwendinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=60bafac3-32c3-43a8-86cf-0b49a458ab24
+
+  - id: 117
+    name: Sebastian Huber "Ammas"
+    sex: M
+    birth: { date: 1612 }
+    parents: [173, 174]       # Lorenz Huber, Anna Diem "Felixus"
+    spouse: 118               # Katharina Ilg
+    bio: >-
+      Vivait à Oberdorf (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9929294f-29af-4aaf-92f1-34607bd818ee
+
+  - id: 118
+    name: Katharina Ilg
+    sex: F
+    birth: { date: 1620 }
+    parents: [175, 176]       # Andreas Ilg, N. Keckle "Michels"
+    spouse: 117               # Sebastian Huber "Ammas"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=36c1eefc-fd08-4784-86c5-20c38d3e5c04
+
+  - id: 119
+    name: Georg Kaufmann "Jakobs"
+    sex: M
+    birth: { date: 1625 }
+    parents: [177, 178]       # Jakob Kaufmann "Sebastins", N. Mäser "Georgs"
+    spouse: 120               # Anna Bechter
+    bio: >-
+      Vivait à Kehlegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3941fd74-4eef-4595-ae91-26dc3b075fa8
+
+  - id: 120
+    name: Anna Bechter
+    sex: F
+    birth: { date: 1625 }
+    spouse: 119               # Georg Kaufmann "Jakobs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1b0d7c65-1cc4-4bfa-a95a-9aaefff7d873
+
+  - id: 121
+    name: Sebastian Natterer "Martins"
+    sex: M
+    birth: { date: 1620 }
+    parents: [179, 180]       # Martin Natterer, Anna Jenning "Oswalds"
+    spouse: 122               # Margaretha Ehrhart
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=159cd6fd-728b-4ea0-84c4-a9d50a368aca
+
+  - id: 122
+    name: Margaretha Ehrhart
+    sex: F
+    birth: { date: 1620 }
+    spouse: 121               # Sebastian Natterer "Martins"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c2cdedb7-3189-401e-a999-01e0468016e9
+
+  - id: 123
+    name: Michael Spiegel "Georgs"
+    sex: M
+    birth: { date: 1656-09-16 }
+    death: { date: 1730-05-10, place: Dornbirn }
+    parents: [181, 182]       # Georg Spiegel, Maria Ölz
+    spouse: 124               # Katharina Bröll "Johanns"
+    bio: >-
+      Vécut et mourut à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=12b3a6e6-e64a-43d0-bc33-ff7daf2b9317
+
+  - id: 124
+    name: Katharina Bröll "Johanns"
+    sex: F
+    birth: { date: 1655-11-07, place: Dornbirn }
+    death: { date: 1697 }
+    parents: [183, 184]       # Johannes Bröll, Katharina Salzmann
+    spouse: 123               # Michael Spiegel "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c917b33b-4e65-437e-9937-9c56b3386301
+
+  - id: 125
+    name: Johannes Fussenegger
+    sex: M
+    birth: { date: 1657-02-12 }
+    parents: [185, 186]       # Jakob Fussenegger, Anna Schmid
+    spouse: 126               # Anna Rusch "Michaels"
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5170a301-2388-4add-b10d-87ee3cd532ce
+
+  - id: 126
+    name: Anna Rusch "Michaels"
+    sex: F
+    birth: { date: 1672-11-27 }
+    parents: [187, 188]       # Michael Rusch "Georgs", Anna Baumgartner "Martins"
+    spouse: 125               # Johannes Fussenegger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=26deae3d-899c-4c18-bcf6-3ffee09a8557
+
+  - id: 127
+    name: Bartholomä Feurstein "Konrads"
+    sex: M
+    birth: { date: 1669-08-18 }
+    parents: [189, 190]       # Konrad Feurstein, Katharina Salzmann "Johanns"
+    spouse: 128               # Katharina Rein "Georgs"
+    bio: >-
+      Vivait à Gechelbach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b7ffa4d2-ca12-4f27-ab10-8cce9547a77e
+
+  - id: 128
+    name: Katharina Rein "Georgs"
+    sex: F
+    birth: { date: 1662-02-08 }
+    parents: [191, 192]       # Georg Rein, Katharina Salzmann
+    spouse: 127               # Bartholomä Feurstein "Konrads"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=350a9ad9-13af-42ca-b12f-cb59030cd9ad
+
+  - id: 129
+    name: Martin Salzmann "Konrads"
+    sex: M
+    birth: { date: 1673-11-02 }
+    parents: [193, 194]       # Konrad Salzmann "Ulrichs", Maria Salzmann "Felixus"
+    spouse: 130               # Katharina Dünser "Jakobs"
+    bio: >-
+      Vivait au Haselstauder Berg (Stigliberg), à Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=081b97dc-ac97-4d2d-a481-599b19dc7a62
+
+  - id: 130
+    name: Katharina Dünser "Jakobs"
+    sex: F
+    birth: { date: 1669-11-24 }
+    parents: [195, 196]       # Jakob Dünser "Kristas", Maria Feurstein
+    spouse: 129               # Martin Salzmann "Konrads"
+    bio: >-
+      Mariée deux fois.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ca2d5456-0aa8-465d-9c13-98546e97ed4a
+
+  - id: 131
+    name: Simon Drexel
+    sex: M
+    birth: { date: 1550 }
+    death: { date: 1625-08, place: Hohenems }
+    parents: [197]            # Michael Drexel
+    remarkable: true
+    bio: >-
+      Tonnelier et Landammann (premier magistrat de la communauté), à Hohenems.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=96c41a3f-723b-4c45-88d9-fdeb2d080061
+
+  - id: 132
+    name: Georg Hämmerle "Uelers Hansen Sohn"
+    sex: M
+    birth: { date: 1535 }
+    parents: [198]            # Hans Hämmerle "Uelers"
+    spouse: 133               # Trina N.
+    bio: >-
+      N'est plus en vie en 1605, d'après le terrier des comtes de Hohenems.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=13c35e47-a9fb-45c4-8806-6ab24826cc12
+
+  - id: 133
+    name: Trina N.
+    sex: F
+    birth: { date: 1550 }
+    spouse: 132               # Georg Hämmerle "Uelers Hansen Sohn"
+    bio: >-
+      Déjà veuve en 1605, d'après le terrier des comtes de Hohenems. Son année
+      de naissance est estimée.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b04cfdfe-e428-46ef-992c-79921dab53c2
+
+  - id: 134
+    name: Martin Diem
+    sex: M
+    birth: { date: 1560, place: Dornbirn }
+    death: { date: 1617-04 }
+    parents: [199]            # Jakob Diem
+    spouse: 135               # Barbara N. (Barbla)
+    bio: >-
+      Né à Oberdorf (Dornbirn), il s'établit à Mühlebach, où il tient un fief du
+      comte Kaspar von Hohenems (lettre de fief du 11 novembre 1600, archives
+      municipales de Dornbirn, charte 601).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=61332b2a-f0ba-41f9-8dbe-fbf9f6ddaced
+
+  - id: 135
+    name: Barbara N. (Barbla)
+    sex: F
+    birth: { date: 1560 }
+    spouse: 134               # Martin Diem
+    bio: >-
+      Vivait à Mühlebach (Dornbirn). Citée comme femme mariée dans la liste des
+      serfs de 1605.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6c2e65a0-fb6b-4219-bce9-f0ba2a38f50a
+
+  - id: 136
+    name: Marx Schwendinger "Georgs"
+    sex: M
+    birth: { date: 1645 }
+    parents: [200, 201]       # Georg Schwendinger, Margaretha Dorer
+    spouse: 137               # Katharina Ilg "Georgs"
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=02f6998a-8ea3-4581-99fe-c6744fb24d4d
+
+  - id: 137
+    name: Katharina Ilg "Georgs"
+    sex: F
+    birth: { date: 1644 }
+    parents: [202, 203]       # Georg Ilg, Maria Rein
+    spouse: 136               # Marx Schwendinger "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d9edad8a-83e3-4329-ab70-db176c62ca1c
+
+  - id: 138
+    name: Michael Natter
+    sex: M
+    birth: { date: 1710 }
+    death: { date: 1777-08-15, place: Mellau }
+    wedding: { date: 1746-10-15 }
+    parents: [204, 205]       # Jakob Natter, Maria Egender
+    spouse: 139               # Katharina Schwarzmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=750e4468-b29a-458b-a2c7-37435aa4cd66
+
+  - id: 139
+    name: Katharina Schwarzmann
+    sex: F
+    birth: { date: 1710 }
+    death: { date: 1775-12-20, place: Mellau }
+    parents: [206, 207]       # Josef Schwarzmann, Katharina Felder
+    spouse: 138               # Michael Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=039c1e19-a892-4f72-bc0c-a5b6dd4bd8af
+
+  - id: 140
+    name: Michael Metzler
+    sex: M
+    birth: { date: 1700 }
+    death: { date: 1762-03-28, place: Mellau }
+    wedding: { date: 1734-03-07, place: Mellau }
+    parents: [208, 209]       # Gabriel Metzler, Katharina Kaufmann
+    spouse: 141               # Anna Vogler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a0a6f984-96b4-4edd-94d1-0e75409ebcc4
+
+  - id: 141
+    name: Anna Vogler
+    sex: F
+    birth: { date: 1714-02-15, place: Mellau }
+    death: { date: 1755-01-02, place: Mellau }
+    parents: [210, 211]       # Mathias Vogler, Maria Kündig
+    spouse: 140               # Michael Metzler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=65dbba9e-c465-4455-9d12-da5d3ff999b2
+
+  - id: 142
+    name: Andreas Fetz
+    sex: M
+    birth: { date: 1724-08-11, place: Reuthe }
+    death: { date: 1784-10-23, place: Bezau }
+    wedding: { date: 1752-10-28, place: Reuthe }
+    parents: [212, 213]       # Kaspar Fetz, Agatha Kempter
+    spouse: 143               # Agatha Feuerstein
+    bio: >-
+      Né au hameau de Hof, il vivait à Bezau. Il meurt écrasé par une pièce de
+      bois, à Platten.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=888ec74e-9d97-4cbc-a166-8e23df55bc84
+
+  - id: 143
+    name: Agatha Feuerstein
+    sex: F
+    birth: { date: 1719-10-01, place: Bezau }
+    death: { date: 1793-01-06, place: Bezau }
+    parents: [214, 215]       # Johann Feuerstein, Agatha Feuerstein
+    spouse: 142               # Andreas Fetz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4f05ac47-266d-417f-bfe3-e3a9d271aee6
+
+  - id: 144
+    name: Kaspar Stülz
+    sex: M
+    birth: { date: 1720 }
+    spouse: 145               # Maria Christina Nußbaumer
+    bio: >-
+      Vivait à Hof (Reuthe). Il n'a pas épousé Maria Christina Nußbaumer : elle
+      le désigne comme père de sa fille en 1767, se rétracte en 1768, puis le
+      confirme devant le tribunal en 1796 (voir sa fiche).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ac1f8b81-251c-4666-a092-083ca87d48df
+
+  - id: 145
+    name: Maria Christina Nußbaumer
+    sex: F
+    birth: { date: 1742-10-20, place: Schwarzenberg }
+    death: { date: 1821-03-30, place: Mellau }
+    parents: [216, 217]       # Franz Nußbaumer, Anna Ritter
+    spouse: 144               # Kaspar Stülz
+    remarkable: true
+    bio: >-
+      Elle ne savait ni lire ni écrire. En 1767, elle déclare que le père de son
+      enfant naturelle est Kaspar Stülz, de Hof. En 1768, elle se rétracte et
+      désigne Josef Kaufmann, un homme marié de Hof : des paroles dures et des
+      menaces l'y auraient poussée, et on lui avait donné de l'argent pour
+      qu'elle n'amène pas l'enfant chez les Kaufmann. Les autorités inscrivent
+      alors officiellement Josef Kaufmann comme père.
+
+      En 1796, bien après la mort de celui-ci, elle revient devant le tribunal
+      pour « soulager sa conscience » : le père est bien Kaspar Stülz, et elle
+      rendra l'argent à la veuve Kaufmann.
+
+      Mariée par la suite à Andreas Jakob, elle en était divorcée depuis neuf
+      ans à sa mort, à 78 ans, de vieillesse, à Mellau (Platz 5).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6995ffa1-2dc8-4b52-a3df-b12d554464b6
+
+  - id: 146
+    name: Johann Moosmann
+    sex: M
+    deceased: true
+    wedding: { date: 1709-11-17, place: Bizau }
+    parents: [218, 219]       # Jakob Moosmann, Katharina Thaler
+    spouse: 147               # Katharina Beer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ea7b4826-3cd7-40a3-beed-1f099c9d2b6c
+
+  - id: 147
+    name: Katharina Beer
+    sex: F
+    birth: { date: 1674 }
+    death: { date: 1747-06-25, place: Bizau }
+    parents: [220, 221]       # Johann Beer, Margaretha Greber
+    spouse: 146               # Johann Moosmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f9855cdc-2152-4dca-a5e5-c6bd1f2e8943
+
+  - id: 148
+    name: Josef Willam
+    sex: M
+    death: { date: 1742-06-09, place: Mellau }
+    wedding: { date: 1720-01-06 }
+    parents: [222, 223]       # Kaspar Willam, Maria Weißhaupt
+    spouse: 149               # Maria Reutinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b79a0962-0ba9-43b9-ba4d-cc1a4b434d8a
+
+  - id: 149
+    name: Maria Reutinger
+    sex: F
+    death: { date: 1730, place: Mellau }
+    parents: [224]            # Agatha Kündig
+    spouse: 148               # Josef Willam
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bff46695-7703-4b55-82f7-48bf7d81c8c7
+
+  - id: 150
+    name: Johann Kündig
+    sex: M
+    death: { date: 1756-01-02, place: Mellau }
+    spouse: 151               # Maria Wüstner
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3a887520-fb9f-45a7-821d-25b969bbbf85
+
+  - id: 151
+    name: Maria Wüstner
+    sex: F
+    deceased: true
+    spouse: 150               # Johann Kündig
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=82507770-941c-45cb-8026-a2997c907f2b
+
+  - id: 152
+    name: Jakob Natter
+    sex: M
+    birth: { date: 1700, place: Mellau }
+    death: { date: 1757-04-24, place: Mellau }
+    wedding: { date: 1730-04-11, place: Mellau }
+    parents: [225, 226]       # Josef Natter, Anna Natter
+    spouse: 153               # Margarethe Moosbrugger
+    bio: >-
+      Meunier au moulin de Mellau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=968bafeb-08f9-4896-9781-dfc505f23ef2
+
+  - id: 153
+    name: Margarethe Moosbrugger
+    sex: F
+    birth: { date: 1704-05-07, place: Au }
+    death: { date: 1774-07-02, place: Bezau }
+    parents: [227, 228]       # Johann Moosbrugger, Christina Greber
+    spouse: 152               # Jakob Natter
+    bio: >-
+      Veuve, elle vivait apparemment chez son fils Christian à la fin de sa vie.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=cec266b8-d18d-46df-b852-96f3bf046e3a
+
+  - id: 154
+    name: Josef Moosbrugger
+    sex: M
+    birth: { date: 1703-09-23, place: Schoppernau }
+    death: { date: 1778-07-15, place: Schoppernau }
+    wedding: { date: 1735-02-06, place: Schoppernau }
+    parents: [229, 230]       # Johann Moosbrugger, Barbara Natter
+    spouse: 155               # Katharina Kohler
+    bio: >-
+      Paysan et « Senator » (assesseur au tribunal du Bregenzerwald), pendant 28
+      ans.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=635b836c-143b-46cc-8295-7c3bdba0055a
+
+  - id: 155
+    name: Katharina Kohler
+    sex: F
+    birth: { date: 1706-11-24, place: Schoppernau }
+    death: { date: 1766-11-08, place: Schoppernau }
+    parents: [231, 232]       # Michael Kohler, Margarethe Moosbrugger
+    spouse: 154               # Josef Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=980537e0-5213-4714-a512-2d4b4a98d214
+
+  - id: 156
+    name: Lorenz Wüstner
+    sex: M
+    birth: { date: 1695 }
+    death: { date: 1761-06-17, place: Mellau }
+    wedding: { date: 1731-06-10, place: Mellau }
+    parents: [233, 234]       # Matthias Wüstner, Anna Maria Wilbazhauser
+    spouse: 157               # Juliana Natter
+    bio: >-
+      « Senator » (assesseur au tribunal du Bregenzerwald). Les registres voient
+      en lui l'ancêtre de la lignée dite « lorenzisch », les descendants de
+      Lorenz.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5471015f-3b89-4156-ad76-a92aa2f075a0
+
+  - id: 157
+    name: Juliana Natter
+    sex: F
+    birth: { date: 1705 }
+    death: { date: 1767-05-15, place: Mellau }
+    parents: [235, 236]       # Kaspar Natter, Anna Feuerstein
+    spouse: 156               # Lorenz Wüstner
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=abb9245b-e90d-4776-9301-7110b33bd0c3
+
+  - id: 158
+    name: Jodok Fink
+    sex: M
+    birth: { date: 1679-02-22, place: Krumbach }
+    death: { date: 1753-09-21, place: Mellau }
+    wedding: { date: 1740-05-15, place: Mellau }
+    parents: [237, 238]       # Peter Fink, Christina Nussbaumer
+    spouse: 159               # Magdalena Natter
+    bio: >-
+      Magdalena Natter était sa seconde femme.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a83ae85c-2810-4c69-814c-d804f6bcdcb2
+
+  - id: 159
+    name: Magdalena Natter
+    sex: F
+    birth: { date: 1705, place: Mellau }
+    death: { date: 1778-03-05, place: Mellau }
+    parents: [239, 240]       # Johann Natter, Margaretha Felder
+    spouse: 158               # Jodok Fink
+    bio: >-
+      Déjà veuve d'un premier mari lorsqu'elle se remarie en 1740.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bf657568-10e9-4987-af79-f163012f2a39
+
+  - id: 160
+    name: Andreas Mayer "Georgs"
+    sex: M
+    birth: { date: 1599 }
+    parents: [241, 242]       # Georg Mayer, Agatha Mäser
+    spouse: 161               # Katharina Rusch
+    bio: >-
+      Menuisier.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=055c43d8-4ea6-403e-a755-d8b92327b691
+
+  - id: 161
+    name: Katharina Rusch
+    sex: F
+    birth: { date: 1622 }
+    spouse: 160               # Andreas Mayer "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4eb478a3-fee5-4fc7-a2ce-d547087212d6
+
+  - id: 162
+    name: Jakob Mäser "Kristas"
+    sex: M
+    birth: { date: 1621 }
+    parents: [243, 244]       # Christian Mäser "Georgs", Ursula Jung
+    spouse: 163               # Eva Huber
+    bio: >-
+      Vivait à Watzenegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d7268885-dbc4-48f8-b35a-d1907e508aa4
+
+  - id: 163
+    name: Eva Huber
+    sex: F
+    birth: { date: 1621 }
+    spouse: 162               # Jakob Mäser "Kristas"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c08d3732-774f-4115-bb8d-bf6a32943f3e
+
+  - id: 164
+    name: Johann Albrich
+    sex: M
+    birth: { date: 1610 }
+    spouse: 165               # Salamea Gisinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=aae5b956-d70c-4802-9004-e3d70e8e4f1e
+
+  - id: 165
+    name: Salamea Gisinger
+    sex: F
+    birth: { date: 1610 }
+    spouse: 164               # Johann Albrich
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=341565e3-59d4-4691-87dd-9723bebfdb25
+
+  - id: 166
+    name: Martin Keckle "Georgs"
+    sex: M
+    birth: { date: 1612 }
+    parents: [245]            # Georg Keckle "Baschas"
+    spouse: 167               # Barbara Kohler
+    bio: >-
+      Vivait à Kehlegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b8bf4041-db80-4c1b-a234-4d942c4ff35c
+
+  - id: 167
+    name: Barbara Kohler
+    sex: F
+    birth: { date: 1618 }
+    spouse: 166               # Martin Keckle "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=78e2cbeb-cb80-4e48-8a68-fdb67d4f92d2
+
+  - id: 168
+    name: Andreas Wehinger
+    sex: M
+    birth: { date: 1590 }
+    spouse: 169               # Katharina Hämmerle
+    remarkable: true
+    bio: >-
+      Landammann de Dornbirn (premier magistrat de la communauté) de 1651 à
+      1653. Vivait probablement à Hatlerdorf.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9603fa25-c4fb-4e3e-a239-0f2b2e624a49
+
+  - id: 169
+    name: Katharina Hämmerle
+    sex: F
+    birth: { date: 1600 }
+    spouse: 168               # Andreas Wehinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a10d2efa-aba0-4549-8ab5-ed490d8b4ede
+
+  - id: 170
+    name: Ulrich Salzmann "Ammann Konrads"
+    sex: M
+    birth: { date: 1615 }
+    parents: [246, 247]       # Konrad Salzmann "Georgs", Magdalena Albrich
+    spouse: 171               # Anna Gilm
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f1527ac5-31ee-469a-a0a1-68067ac6e2ae
+
+  - id: 171
+    name: Anna Gilm
+    sex: F
+    birth: { date: 1615 }
+    spouse: 170               # Ulrich Salzmann "Ammann Konrads"
+    bio: >-
+      Venue d'ailleurs s'installer à Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c6dd612f-44cc-46c5-b158-69c1c1699796
+
+  - id: 172
+    name: Thomas Salzmann "Hansus"
+    sex: M
+    birth: { date: 1575 }
+    parents: [248, 249]       # Hans Salzmann, Agatha Wilhelm
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=901fcdd1-4b3a-47f7-a558-0f839e053389
+
+  - id: 173
+    name: Lorenz Huber
+    sex: M
+    birth: { date: 1581 }
+    death: { date: 1656 }
+    parents: [250, 251]       # Simon Huber "Hilariuses", Magdalena Franz
+    spouse: 174               # Anna Diem "Felixus"
+    remarkable: true
+    bio: >-
+      Landammann de Dornbirn (premier magistrat de la communauté) à de
+      nombreuses reprises : 1626-1630, 1636, 1641, 1647-1649 et 1654-1655. Il
+      vivait à Oberdorf, où des actes de 1603, 1635, 1652 et 1653 le citent
+      comme propriétaire riverain.
+
+      Sa mère est incertaine : il peut être issu du premier ou du second mariage
+      de son père.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4ef5279a-f6e6-4f88-b513-1dab963463d9
+
+  - id: 174
+    name: Anna Diem "Felixus"
+    sex: F
+    birth: { date: 1590, place: Dornbirn }
+    parents: [252, 253]       # Felix Diem "Felixus", Anna Luger "Martins" (ou Barbara ?)
+    spouse: 173               # Lorenz Huber
+    bio: >-
+      Née à Oberdorf (Dornbirn). Citée enfant dans la liste des serfs de 1605.
+      L'attribution de ses enfants est incertaine.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=fab83f01-b663-443d-b713-945ba68ec7eb
+
+  - id: 175
+    name: Andreas Ilg
+    sex: M
+    birth: { date: 1590 }
+    spouse: 176               # N. Keckle "Michels"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4efc23b7-c7b8-4d29-b910-515df19498cc
+
+  - id: 176
+    name: N. Keckle "Michels"
+    sex: F
+    birth: { date: 1590 }
+    spouse: 175               # Andreas Ilg
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0b89ee8e-f73f-49cf-8e3a-26dfd9ce09d3
+
+  - id: 177
+    name: Jakob Kaufmann "Sebastins"
+    sex: M
+    birth: { date: 1591 }
+    parents: [254, 255]       # Sebastian Kaufmann "Thomas", Katharina Sieber
+    spouse: 178               # N. Mäser "Georgs"
+    bio: >-
+      Vivait à Kehlegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=745ecff0-ab55-4447-b9fe-9d21f5c778a8
+
+  - id: 178
+    name: N. Mäser "Georgs"
+    sex: F
+    birth: { date: 1595 }
+    parents: [256, 257]       # Georg Mäser "Oswalds", Anna Thurnher
+    spouse: 177               # Jakob Kaufmann "Sebastins"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a8075fdd-2d38-410e-ad0d-934a3fe96f2b
+
+  - id: 179
+    name: Martin Natterer
+    sex: M
+    birth: { date: 1579 }
+    spouse: 180               # Anna Jenning "Oswalds"
+    bio: >-
+      Vivait à Hatlerdorf (Dornbirn). Il souscrit en 1597 une lettre de rente au
+      profit du comte Kaspar von Hohenems, est cité plusieurs fois dans le
+      terrier de 1605 et figure dans la « lettre de la fontaine » de Hatlerdorf
+      en 1616. Natterer est une forme ancienne de Natter.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2f1a641a-03ce-45c5-829a-a0489ed2d57f
+
+  - id: 180
+    name: Anna Jenning "Oswalds"
+    sex: F
+    birth: { date: 1579 }
+    spouse: 179               # Martin Natterer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a481ed49-f88e-43c2-b305-e71a68382bcc
+
+  - id: 181
+    name: Georg Spiegel
+    sex: M
+    birth: { date: 1615 }
+    spouse: 182               # Maria Ölz
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=711fb115-8b8c-4b68-b0ce-3d8425176e11
+
+  - id: 182
+    name: Maria Ölz
+    sex: F
+    birth: { date: 1615 }
+    spouse: 181               # Georg Spiegel
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=23d76681-6692-4134-ba0b-639560533ee9
+
+  - id: 183
+    name: Johannes Bröll
+    sex: M
+    birth: { date: 1624 }
+    spouse: 184               # Katharina Salzmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d38b324c-02e9-4e33-9e8f-df635cbb3b4f
+
+  - id: 184
+    name: Katharina Salzmann
+    sex: F
+    birth: { date: 1624 }
+    spouse: 183               # Johannes Bröll
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b07f13f7-1c92-4c21-9782-0bd9ef3885bd
+
+  - id: 185
+    name: Jakob Fussenegger
+    sex: M
+    birth: { date: 1612 }
+    spouse: 186               # Anna Schmid
+    bio: >-
+      Vivait à Achmühle (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9da0d536-667c-41fb-a68a-304251f1069e
+
+  - id: 186
+    name: Anna Schmid
+    sex: F
+    birth: { date: 1612 }
+    spouse: 185               # Jakob Fussenegger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4e97f5ab-ccf4-4e7e-9db3-f35a7dc1bbcf
+
+  - id: 187
+    name: Michael Rusch "Georgs"
+    sex: M
+    birth: { date: 1630 }
+    parents: [258, 259]       # Georg Rusch "Bartlis", Agatha Salzmann "Amman Konrads"
+    spouse: 188               # Anna Baumgartner "Martins"
+    bio: >-
+      Vivait à Hatlerdorf (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e707e405-bfaa-4f46-8c55-99a233a80bc7
+
+  - id: 188
+    name: Anna Baumgartner "Martins"
+    sex: F
+    birth: { date: 1636 }
+    parents: [260, 261]       # Martin Baumgartner, Katharina Salzmann
+    spouse: 187               # Michael Rusch "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9f9e9340-4d59-46af-9a1d-235fe46aab95
+
+  - id: 189
+    name: Konrad Feurstein
+    sex: M
+    birth: { date: 1639-02-12 }
+    parents: [262, 263]       # Georg Feurstein, Anna Kohler
+    spouse: 190               # Katharina Salzmann "Johanns"
+    bio: >-
+      Vivait à Steinebach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9febad69-8aa5-4342-961b-f888c47671dc
+
+  - id: 190
+    name: Katharina Salzmann "Johanns"
+    sex: F
+    birth: { date: 1642 }
+    parents: [264, 265]       # Johann Salzmann "Baltusus", Magdalena Schmitter "Martins"
+    spouse: 189               # Konrad Feurstein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5e403805-7763-45a7-919a-c0c5efe37185
+
+  - id: 191
+    name: Georg Rein
+    sex: M
+    birth: { date: 1630 }
+    spouse: 192               # Katharina Salzmann
+    bio: >-
+      Vivait au Markt, le bourg de Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=968ab869-8564-4eaf-b7a3-830e69bed10c
+
+  - id: 192
+    name: Katharina Salzmann
+    sex: F
+    birth: { date: 1630 }
+    spouse: 191               # Georg Rein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=66a6754d-9d24-4809-a2df-71aaed48daba
+
+  - id: 193
+    name: Konrad Salzmann "Ulrichs"
+    sex: M
+    birth: { date: 1640 }
+    parents: [170, 171]       # Ulrich Salzmann "Ammann Konrads", Anna Gilm
+    spouse: 194               # Maria Salzmann "Felixus"
+    bio: >-
+      Vivait à Haselstauden (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=384ed83a-9cfe-4364-9b90-7f224969c31c
+
+  - id: 194
+    name: Maria Salzmann "Felixus"
+    sex: F
+    birth: { date: 1640 }
+    parents: [266]            # Felix Salzmann
+    spouse: 193               # Konrad Salzmann "Ulrichs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c75a2d50-c0c7-45ab-9de3-0b7733347a63
+
+  - id: 195
+    name: Jakob Dünser "Kristas"
+    sex: M
+    birth: { date: 1631 }
+    parents: [267, 268]       # Christian Dünser "Michels", Elisabetha Feurstein
+    spouse: 196               # Maria Feurstein
+    bio: >-
+      Vivait à Ammenegg (Dornbirn). Sa mère est incertaine : premier ou second
+      mariage de son père.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ac0a8506-9e95-44ad-8bf8-c624b171e102
+
+  - id: 196
+    name: Maria Feurstein
+    sex: F
+    birth: { date: 1631 }
+    spouse: 195               # Jakob Dünser "Kristas"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e7b798e2-43ae-4065-b577-f7220d6de95a
+
+  - id: 197
+    name: Michael Drexel
+    sex: M
+    birth: { date: 1530 }
+    death: { date: 1610 }
+    bio: >-
+      Vivait à Hohenems.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=cb140b79-5a7f-4b3a-bcfb-f8ff33d75f0c
+
+  - id: 198
+    name: Hans Hämmerle "Uelers"
+    sex: M
+    birth: { date: 1500 }
+    parents: [269]            # Ulrich Hämmerle "Ueler"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5dddf26e-031f-4268-b395-2bb3bdfe48d9
+
+  - id: 199
+    name: Jakob Diem
+    sex: M
+    birth: { date: 1540 }
+    death: { date: 1596 }
+    parents: [270]            # Felix Diem "der Alt"
+    bio: >-
+      Fils de Felix, cité à Oberdorf dans la liste des serfs de 1564. Le 24
+      janvier 1595, il reçoit du comte Kaspar von Hohenems une ferme en fief à
+      Mühlebach (archives municipales de Dornbirn, charte 585). À sa mort, en
+      1596, le droit de mainmorte s'élève à 15 florins.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b2c0f644-752b-468e-8be5-0f45d2cb0469
+
+  - id: 200
+    name: Georg Schwendinger
+    sex: M
+    birth: { date: 1615 }
+    parents: [271, 272]       # Mathias Schwendinger, Gertrud Luger "Johanns"
+    spouse: 201               # Margaretha Dorer
+    bio: >-
+      Vivait à Beckenmann (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d96bded8-07c4-43ec-ace4-e5274c79410c
+
+  - id: 201
+    name: Margaretha Dorer
+    sex: F
+    birth: { date: 1615 }
+    spouse: 200               # Georg Schwendinger
+    bio: >-
+      Nom de famille incertain (« ou Dürr »).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=02270a91-9eba-48e6-b7db-315edc8c5ad5
+
+  - id: 202
+    name: Georg Ilg
+    sex: M
+    birth: { date: 1610 }
+    spouse: 203               # Maria Rein
+    bio: >-
+      Vivait à Hatlerdorf (Dornbirn). Fils de Johann Ilg d'après le registre des
+      familles, mais ce lien est douteux. Marié deux fois.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=14ef648e-2393-4060-be6e-4f869b62ed52
+
+  - id: 203
+    name: Maria Rein
+    sex: F
+    birth: { date: 1610 }
+    spouse: 202               # Georg Ilg
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f5ac1a4e-4e12-45f8-b2a9-f404e0a69605
+
+  - id: 204
+    name: Jakob Natter
+    sex: M
+    birth: { date: 1670 }
+    death: { date: 1738-11-04, place: Mellau }
+    spouse: 205               # Maria Egender
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=093224f9-1184-47c2-9d28-8e5a6b64dcdb
+
+  - id: 205
+    name: Maria Egender
+    sex: F
+    birth: { date: 1670 }
+    death: { date: 1734-10-03, place: Mellau }
+    spouse: 204               # Jakob Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5b1257c1-9f40-4c1a-8486-fce2eeff7c7d
+
+  - id: 206
+    name: Josef Schwarzmann
+    sex: M
+    birth: { date: 1670 }
+    death: { date: 1742-01-12, place: Mellau }
+    spouse: 207               # Katharina Felder
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=247d2b13-81df-448e-9157-df914a693237
+
+  - id: 207
+    name: Katharina Felder
+    sex: F
+    birth: { date: 1670 }
+    death: { date: 1715-11-24, place: Mellau }
+    spouse: 206               # Josef Schwarzmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c0fe7019-a821-4ead-9cda-2cfcd338b996
+
+  - id: 208
+    name: Gabriel Metzler
+    sex: M
+    deceased: true
+    spouse: 209               # Katharina Kaufmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=814baa4b-af1b-4adb-8260-58c0a38cc692
+
+  - id: 209
+    name: Katharina Kaufmann
+    sex: F
+    deceased: true
+    spouse: 208               # Gabriel Metzler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=50d6c0b5-e0d6-4681-a683-bf976d0cf180
+
+  - id: 210
+    name: Mathias Vogler
+    sex: M
+    death: { date: 1754-12-29, place: Mellau }
+    spouse: 211               # Maria Kündig
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bc1f8a2d-9f86-4478-a944-ad8ea801acdd
+
+  - id: 211
+    name: Maria Kündig
+    sex: F
+    death: { date: 1744-07-04, place: Mellau }
+    spouse: 210               # Mathias Vogler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1f1ad8ce-603c-489c-8703-37eceb7984b0
+
+  - id: 212
+    name: Kaspar Fetz
+    sex: M
+    birth: { date: 1687-01-19, place: Bezau }
+    death: { date: 1752-09-03, place: Reuthe }
+    wedding: { date: 1712-04-10, place: Bezau }
+    parents: [273, 274]       # Georg Fetz, Barbara Aberer
+    spouse: 213               # Agatha Kempter
+    bio: >-
+      Vécut et mourut à Reuthe, Platten.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5ece30ec-52b9-44c4-8b6f-4bc683ae77b2
+
+  - id: 213
+    name: Agatha Kempter
+    sex: F
+    birth: { date: 1690 }
+    parents: [275, 276]       # Andreas Kempter, Katharina Natter
+    spouse: 212               # Kaspar Fetz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=f58d6bc2-da60-488c-a9be-344d98f22425
+
+  - id: 214
+    name: Johann Feuerstein
+    sex: M
+    birth: { date: 1680 }
+    death: { date: 1753-10-14, place: Bezau }
+    spouse: 215               # Agatha Feuerstein
+    bio: >-
+      « Senator » (assesseur au tribunal du Bregenzerwald), il vivait à Bezau et
+      mourut à Schönenbach. Trois de ses enfants, nés en 1714, 1725 et 1728,
+      meurent en bas âge.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bf42ea1c-7c60-4691-9c7b-ea64fc2e11f3
+
+  - id: 215
+    name: Agatha Feuerstein
+    sex: F
+    birth: { date: 1685 }
+    death: { date: 1750-03-05, place: Bezau }
+    spouse: 214               # Johann Feuerstein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=07df35bc-858c-41d4-904f-c432c74c35b0
+
+  - id: 216
+    name: Franz Nußbaumer
+    sex: M
+    birth: { date: 1713-09-01, place: Andelsbuch }
+    death: { date: 1796-06-22, place: Reuthe }
+    parents: [277, 278]       # Johann Nußbaumer, Rosina Hiller
+    spouse: 217               # Anna Ritter
+    bio: >-
+      Vécut à Schwarzenberg (Hollstein), puis à Hinterreuthe. Mort de vieillesse
+      à Reuthe, Hof 8.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e29cb009-d676-4004-87e2-0cdcd873d03c
+
+  - id: 217
+    name: Anna Ritter
+    sex: F
+    birth: { place: Schwarzenberg }
+    death: { date: 1784-02-08, place: Reuthe }
+    spouse: 216               # Franz Nußbaumer
+    bio: >-
+      Vécut à Hollstein, à Hinterreuthe puis à Hof, où elle meurt.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=39987434-0aa8-482e-8ded-844373d31846
+
+  - id: 218
+    name: Jakob Moosmann
+    sex: M
+    birth: { date: 1650 }
+    spouse: 219               # Katharina Thaler
+    bio: >-
+      Vivait à Bizau. Mort en 1705 ou en 1715.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e71b6a33-1034-4a98-9453-294b3caafeb8
+
+  - id: 219
+    name: Katharina Thaler
+    sex: F
+    birth: { date: 1650 }
+    spouse: 218               # Jakob Moosmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1dcb56a4-edcc-4f11-a538-0107d9aa7d4d
+
+  - id: 220
+    name: Johann Beer
+    sex: M
+    deceased: true
+    spouse: 221               # Margaretha Greber
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=508477e1-bbc3-48f9-b808-71df18e64242
+
+  - id: 221
+    name: Margaretha Greber
+    sex: F
+    deceased: true
+    spouse: 220               # Johann Beer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=530a536c-3beb-49b4-9bdf-f13253b7165a
+
+  - id: 222
+    name: Kaspar Willam
+    sex: M
+    birth: { place: Mellau }
+    deceased: true
+    wedding: { date: 1688-02-29, place: Mellau }
+    spouse: 223               # Maria Weißhaupt
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2ddd16d5-cdf6-41d8-b2fe-03a4a361d74c
+
+  - id: 223
+    name: Maria Weißhaupt
+    sex: F
+    birth: { date: 1659-03-18, place: Schnepfau }
+    death: { date: 1725-01-13, place: Mellau }
+    parents: [279, 280]       # Peter Weißhaupt, Barbara Künzler
+    spouse: 222               # Kaspar Willam
+    bio: >-
+      Originaire de Hirschau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e980d50a-891e-468d-89f2-845159ac0953
+
+  - id: 224
+    name: Agatha Kündig
+    sex: F
+    deceased: true
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=64b377d8-cdec-4dbc-ba27-427278529394
+
+  - id: 225
+    name: Josef Natter
+    sex: M
+    birth: { date: 1670 }
+    spouse: 226               # Anna Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7c0f7f22-07b0-40c5-950b-07247683942e
+
+  - id: 226
+    name: Anna Natter
+    sex: F
+    birth: { date: 1670 }
+    spouse: 225               # Josef Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c8aee2b4-5dfb-49b5-b454-4618f3c8d370
+
+  - id: 227
+    name: Johann Moosbrugger
+    sex: M
+    birth: { date: 1660, place: Au }
+    death: { date: 1719-12-01, place: Au }
+    spouse: 228               # Christina Greber
+    bio: >-
+      Qualifié de « maître » (Meister) au mariage de sa fille à Mellau, ainsi
+      que dans le registre des décès d'Au.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c2123106-de70-4676-9cc0-18867c66a374
+
+  - id: 228
+    name: Christina Greber
+    sex: F
+    birth: { date: 1666-08-10, place: Au }
+    death: { date: 1735-07-04, place: Schnepfau }
+    parents: [281, 282]       # Johann Greber, Barbara Feuerstein
+    spouse: 227               # Johann Moosbrugger
+    bio: >-
+      Originaire d'Au. Morte chez ses filles à Schnepfau, où elle est enterrée.
+      Son décès est inscrit deux fois : le 4 juillet 1735 à Schnepfau, puis le
+      1er décembre à Au, le temps que le curé prévienne son confrère.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3aa61712-b247-49af-9540-a5bb6eceb24e
+
+  - id: 229
+    name: Johann Moosbrugger
+    sex: M
+    birth: { date: 1659-12-27, place: Au }
+    death: { date: 1710-06-24, place: Kalchrain }
+    wedding: { date: 1693-01-18, place: Schoppernau }
+    parents: [283, 284]       # Johann Moosbrugger, Anna Sailer
+    spouse: 230               # Barbara Natter
+    bio: >-
+      Maître maçon. Mort loin du Bregenzerwald, à Kalchrain (Thurgovie, Suisse).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=53dab5df-34ff-408f-a77f-fea29dbe8b97
+
+  - id: 230
+    name: Barbara Natter
+    sex: F
+    birth: { date: 1669-03-02, place: Au }
+    death: { date: 1732-10-11, place: Schoppernau }
+    parents: [285, 286]       # Jodok Natter, Christina Feuerstein
+    spouse: 229               # Johann Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=03892a2c-ad19-4f71-82e7-fe4b40b23dfb
+
+  - id: 231
+    name: Michael Kohler
+    sex: M
+    birth: { date: 1670-06-03, place: Au }
+    death: { date: 1748-07-01, place: Schoppernau }
+    wedding: { date: 1703-01-07, place: Schoppernau }
+    parents: [287, 288]       # Simon Kohler, Elisabeth Reutinger
+    spouse: 232               # Margarethe Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=8c8f92b8-8f54-4654-85a9-376771e7f3ea
+
+  - id: 232
+    name: Margarethe Moosbrugger
+    sex: F
+    birth: { date: 1664-06-25, place: Au }
+    death: { date: 1732-11-02, place: Schoppernau }
+    parents: [289, 290]       # Peter Moosbrugger, Agatha Braun
+    spouse: 231               # Michael Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2fca9c2a-a2c1-41d3-a465-cd9c3397f312
+
+  - id: 233
+    name: Matthias Wüstner
+    sex: M
+    birth: { date: 1660 }
+    spouse: 234               # Anna Maria Wilbazhauser
+    bio: >-
+      Vivait à Mellau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a31d3026-2ff1-4b92-8716-0bf62c1cf7ca
+
+  - id: 234
+    name: Anna Maria Wilbazhauser
+    sex: F
+    birth: { date: 1665 }
+    spouse: 233               # Matthias Wüstner
+    bio: >-
+      Son nom était probablement « Waldhauser ».
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0f10092b-428e-47b0-a0dc-07fad62eea14
+
+  - id: 235
+    name: Kaspar Natter
+    sex: M
+    birth: { date: 1670 }
+    death: { date: 1726-05-23, place: Mellau }
+    spouse: 236               # Anna Feuerstein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ef97b824-0d0b-4bb7-86de-657734543fc9
+
+  - id: 236
+    name: Anna Feuerstein
+    sex: F
+    birth: { date: 1670 }
+    death: { date: 1739-12-20, place: Mellau }
+    spouse: 235               # Kaspar Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=45a41377-e63a-4eca-994d-8f658cddbad5
+
+  - id: 237
+    name: Peter Fink
+    sex: M
+    birth: { date: 1655-12-23, place: Krumbach }
+    wedding: { date: 1674-10-31, place: Krumbach }
+    parents: [291, 292]       # Jakob Fink, Maria Zengerle
+    spouse: 238               # Christina Nussbaumer
+    bio: >-
+      Paysan et « Senator » (assesseur au tribunal du Bregenzerwald).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=142cfc97-0838-446b-a9b1-db4340e502ce
+
+  - id: 238
+    name: Christina Nussbaumer
+    sex: F
+    birth: { date: 1655-01-10, place: Krumbach }
+    parents: [293, 294]       # Kaspar Nussbaumer, Maria Schelling
+    spouse: 237               # Peter Fink
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=882c691b-18a3-476a-b806-312fd4335e77
+
+  - id: 239
+    name: Johann Natter
+    sex: M
+    birth: { date: 1670 }
+    death: { date: 1752-09-02, place: Mellau }
+    spouse: 240               # Margaretha Felder
+    bio: >-
+      « Senator » (assesseur au tribunal du Bregenzerwald). Mort à 82 ans à
+      Mellau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=abcdd064-fbdb-4553-a4d3-8163ffd7b784
+
+  - id: 240
+    name: Margaretha Felder
+    sex: F
+    birth: { date: 1675 }
+    death: { date: 1723-06-19, place: Mellau }
+    spouse: 239               # Johann Natter
+    remarkable: true
+    bio: >-
+      D'après le registre des décès, elle fut blessée par un taureau sur
+      l'alpage, au lieu-dit Schneeloch, et retrouvée morte. Personne n'avait été
+      témoin de l'accident.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=178efaa5-7259-42bb-88ac-c31c8d86314b
+
+  - id: 241
+    name: Georg Mayer
+    sex: M
+    birth: { date: 1569 }
+    spouse: 242               # Agatha Mäser
+    bio: >-
+      Menuisier.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=be727a76-5e0e-4398-b780-e52b75c306f9
+
+  - id: 242
+    name: Agatha Mäser
+    sex: F
+    birth: { date: 1569 }
+    spouse: 241               # Georg Mayer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=822628bb-c5c0-4604-891c-f92ed317e2bf
+
+  - id: 243
+    name: Christian Mäser "Georgs"
+    sex: M
+    birth: { date: 1590 }
+    parents: [256, 257]       # Georg Mäser "Oswalds", Anna Thurnher
+    spouse: 244               # Ursula Jung
+    bio: >-
+      Vivait à Gechelbach (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=03544a0d-0bfc-4270-9ef0-1e835514ee4f
+
+  - id: 244
+    name: Ursula Jung
+    sex: F
+    birth: { date: 1590 }
+    spouse: 243               # Christian Mäser "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d4b8edf2-ca7e-4d6a-af28-a0981f324017
+
+  - id: 245
+    name: Georg Keckle "Baschas"
+    sex: M
+    birth: { date: 1581 }
+    parents: [295, 296]       # Sebastian Keckle, Anna Wilhelm
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=48e4babd-2468-44f0-9103-7dd766b500ca
+
+  - id: 246
+    name: Konrad Salzmann "Georgs"
+    sex: M
+    birth: { date: 1575 }
+    parents: [297, 298]       # Georg Salzmann "Hansus", Gertrud Luger
+    spouse: 247               # Magdalena Albrich
+    remarkable: true
+    bio: >-
+      Landammann de Dornbirn (premier magistrat de la communauté) en 1618, déjà
+      appelé « Ammann » dans une charte du 20 août 1616. Vivait à Hatlerdorf.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=72386ce1-6e2c-467f-98fb-6477a9a8fa30
+
+  - id: 247
+    name: Magdalena Albrich
+    sex: F
+    birth: { date: 1570 }
+    spouse: 246               # Konrad Salzmann "Georgs"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9ff2c49b-abbb-4465-aa2b-343e1c989168
+
+  - id: 248
+    name: Hans Salzmann
+    sex: M
+    birth: { date: 1530 }
+    spouse: 249               # Agatha Wilhelm
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2dcdc8a3-e22f-4435-8bbf-013482351791
+
+  - id: 249
+    name: Agatha Wilhelm
+    sex: F
+    birth: { date: 1530 }
+    spouse: 248               # Hans Salzmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=98639d12-c7bd-426c-9cd5-56d764e2f7e6
+
+  - id: 250
+    name: Simon Huber "Hilariuses"
+    sex: M
+    birth: { date: 1551 }
+    parents: [299, 300]       # Hilarius Huber, Verena Bohs
+    spouse: 251               # Magdalena Franz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bb2a558b-9679-4f1c-9be5-ac67f033c523
+
+  - id: 251
+    name: Magdalena Franz
+    sex: F
+    birth: { date: 1560 }
+    spouse: 250               # Simon Huber "Hilariuses"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5cff5b7a-dc79-4e0f-a2aa-6830dea56ca9
+
+  - id: 252
+    name: Felix Diem "Felixus"
+    sex: M
+    birth: { date: 1570, place: Dornbirn }
+    parents: [301]            # Felix Diem "des Alten, der Jung (1564)"
+    spouse: 253               # Anna Luger "Martins" (ou Barbara ?)
+    bio: >-
+      Né et établi à Oberdorf (Dornbirn). La liste des serfs de 1605 le dit
+      marié à une Barbara.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6f08b73e-573f-48bb-ac9b-f9d1bd5ce840
+
+  - id: 253
+    name: Anna Luger "Martins" (ou Barbara ?)
+    sex: F
+    birth: { date: 1575 }
+    parents: [302]            # Martin Luger
+    spouse: 252               # Felix Diem "Felixus"
+    bio: >-
+      Épouse de Felix Diem d'après le registre des familles, mais absente de la
+      liste des serfs de 1605.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=47aba15d-2e2a-45c5-bb46-769587ebde8d
+
+  - id: 254
+    name: Sebastian Kaufmann "Thomas"
+    sex: M
+    birth: { date: 1560 }
+    parents: [303, 304]       # Thomas Kaufmann, Anna Huber
+    spouse: 255               # Katharina Sieber
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=09715bfd-0b03-4ba3-9827-8c38548b9bd5
+
+  - id: 255
+    name: Katharina Sieber
+    sex: F
+    birth: { date: 1560 }
+    spouse: 254               # Sebastian Kaufmann "Thomas"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=69dbeac3-369a-4bdc-aad2-700161c899fa
+
+  - id: 256
+    name: Georg Mäser "Oswalds"
+    sex: M
+    birth: { date: 1565 }
+    parents: [305, 306]       # Oswald Mäser, Margaretha Huber "Glozin"
+    spouse: 257               # Anna Thurnher
+    bio: >-
+      Vivait à Fußenegg (Dornbirn). Cité dans des chartes de 1587 et 1589.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=25dbe2a3-278c-45cc-8817-269e81314b26
+
+  - id: 257
+    name: Anna Thurnher
+    sex: F
+    birth: { date: 1570 }
+    spouse: 256               # Georg Mäser "Oswalds"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=21625d8d-2c17-4c8f-ae0f-c6f3adeed597
+
+  - id: 258
+    name: Georg Rusch "Bartlis"
+    sex: M
+    birth: { date: 1600 }
+    parents: [307]            # Bartholomä Rusch "Georgs"
+    spouse: 259               # Agatha Salzmann "Amman Konrads"
+    bio: >-
+      Vivait à Hatlerdorf (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5ca9ffe7-4db0-44e3-b17b-47d0e9fec7d6
+
+  - id: 259
+    name: Agatha Salzmann "Amman Konrads"
+    sex: F
+    birth: { date: 1600 }
+    parents: [246, 247]       # Konrad Salzmann "Georgs", Magdalena Albrich
+    spouse: 258               # Georg Rusch "Bartlis"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=84ba538c-0d85-4dc1-b0de-470e91102f1f
+
+  - id: 260
+    name: Martin Baumgartner
+    sex: M
+    birth: { date: 1610 }
+    spouse: 261               # Katharina Salzmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=98ff8f6d-da63-4062-968f-736d56874a20
+
+  - id: 261
+    name: Katharina Salzmann
+    sex: F
+    birth: { date: 1610 }
+    spouse: 260               # Martin Baumgartner
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e7c9e2d8-402a-480a-9c0f-4322fd8ec54e
+
+  - id: 262
+    name: Georg Feurstein
+    sex: M
+    birth: { date: 1610 }
+    spouse: 263               # Anna Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1139c158-8f00-4c4f-87ee-23ae1c012e8c
+
+  - id: 263
+    name: Anna Kohler
+    sex: F
+    birth: { date: 1610 }
+    spouse: 262               # Georg Feurstein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=71715726-e84e-43ff-baa1-12a1f9f0be2d
+
+  - id: 264
+    name: Johann Salzmann "Baltusus"
+    sex: M
+    birth: { date: 1610 }
+    parents: [308, 309]       # Baltus Salzmann "Josus", Katharina Schutzer "Bernharts"
+    spouse: 265               # Magdalena Schmitter "Martins"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=8a002fd7-d94f-4c9e-80cb-e233f8d6b7ee
+
+  - id: 265
+    name: Magdalena Schmitter "Martins"
+    sex: F
+    birth: { date: 1615 }
+    spouse: 264               # Johann Salzmann "Baltusus"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=831f94d4-39fb-44e7-ac1e-5a65a8df805a
+
+  - id: 266
+    name: Felix Salzmann
+    sex: M
+    birth: { date: 1600 }
+    parents: [246, 247]       # Konrad Salzmann "Georgs", Magdalena Albrich
+    bio: >-
+      Filiation incertaine d'après les archives de Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a684664c-f68e-44fb-890e-1b75ff892d83
+
+  - id: 267
+    name: Christian Dünser "Michels"
+    sex: M
+    birth: { date: 1599 }
+    parents: [310, 311]       # Michel Dünser, Agatha Geiger
+    spouse: 268               # Elisabetha Feurstein
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=419eec6b-97d4-4599-a6cd-e7646c921261
+
+  - id: 268
+    name: Elisabetha Feurstein
+    sex: F
+    birth: { date: 1599 }
+    spouse: 267               # Christian Dünser "Michels"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a25250d2-9e46-4684-804d-b148ccee4b87
+
+  - id: 269
+    name: Ulrich Hämmerle "Ueler"
+    sex: M
+    birth: { date: 1475 }
+    death: { date: 1530 }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=77cdb846-5985-48f6-88a7-2debcdc53030
+
+  - id: 270
+    name: Felix Diem "der Alt"
+    sex: M
+    birth: { date: 1510 }
+    bio: >-
+      Vivait à Oberdorf (Dornbirn). Appelé « l'Ancien » (der Alt) pour la
+      première fois le 12 novembre 1560 ; il figure dans la liste des serfs de
+      1564.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=832b4f47-3a37-48a6-add0-00bbeeca307e
+
+  - id: 271
+    name: Mathias Schwendinger
+    sex: M
+    birth: { date: 1585 }
+    spouse: 272               # Gertrud Luger "Johanns"
+    bio: >-
+      Vivait à Beckenmann (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7b999f6d-2cf0-4f30-8634-c0d968836dea
+
+  - id: 272
+    name: Gertrud Luger "Johanns"
+    sex: F
+    birth: { date: 1570 }
+    parents: [312]            # Johann Luger
+    spouse: 271               # Mathias Schwendinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=04adf00e-c1a0-4f7b-857b-d2896e92c401
+
+  - id: 273
+    name: Georg Fetz
+    sex: M
+    birth: { date: 1648-06-18, place: Bezau }
+    death: { date: 1722-06-22, place: Bezau }
+    wedding: { date: 1684-02-13 }
+    parents: [313, 314]       # Kaspar Fetz, Anna Kohler
+    spouse: 274               # Barbara Aberer
+    remarkable: true
+    bio: >-
+      Meunier, marié quatre fois, mort veuf. Six de ses enfants meurent en bas
+      âge. L'enfant mort-né de 1685 fut porté jusqu'à Imst, au Tyrol, dans
+      l'espoir que les frères du couvent le ramènent un instant à la vie pour
+      pouvoir le baptiser.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7de3bcf6-e156-46be-a5e3-2bda09b33265
+
+  - id: 274
+    name: Barbara Aberer
+    sex: F
+    birth: { date: 1645-10-22, place: Bezau }
+    death: { date: 1692-04-17, place: Bezau }
+    parents: [315, 316]       # Kaspar Aberer, Elisabeth Felder
+    spouse: 273               # Georg Fetz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3ccb9cc3-1a0f-45d4-bcf9-1071055c4fdc
+
+  - id: 275
+    name: Andreas Kempter
+    sex: M
+    birth: { date: 1645 }
+    spouse: 276               # Katharina Natter
+    bio: >-
+      Vivait à Mellau. Déjà mort en 1699, d'après le registre des impôts.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=450951ca-6643-42b5-82d0-df2aff272b50
+
+  - id: 276
+    name: Katharina Natter
+    sex: F
+    birth: { date: 1650 }
+    spouse: 275               # Andreas Kempter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c1db6df0-c966-4546-b6bc-9c120476eeb9
+
+  - id: 277
+    name: Johann Nußbaumer
+    sex: M
+    birth: { date: 1688-11, place: Andelsbuch }
+    parents: [317, 318]       # Paul Nußbaumer, Elisabeth Düringer
+    spouse: 278               # Rosina Hiller
+    bio: >-
+      Vécut à Andelsbuch (Hollstein), puis à Hof, où il se trouve en 1753.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c0d00473-e52e-47cb-843e-5eb54c378799
+
+  - id: 278
+    name: Rosina Hiller
+    sex: F
+    birth: { date: 1685 }
+    death: { date: 1751-02-17, place: Reuthe }
+    spouse: 277               # Johann Nußbaumer
+    bio: >-
+      Vécut à Andelsbuch (Hollstein), puis à Reuthe (Hof), où elle meurt.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d9962de1-6389-4160-b931-0475fe59fa60
+
+  - id: 279
+    name: Peter Weißhaupt
+    sex: M
+    death: { date: 1688-05-18, place: Schnepfau }
+    spouse: 280               # Barbara Künzler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2d2a50c2-e069-427c-a6f0-084fb7ba094d
+
+  - id: 280
+    name: Barbara Künzler
+    sex: F
+    death: { date: 1690-02-19, place: Schnepfau }
+    spouse: 279               # Peter Weißhaupt
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=40589041-e689-48e8-a783-34570ce7331b
+
+  - id: 281
+    name: Johann Greber
+    sex: M
+    birth: { date: 1634-12-23, place: Schnepfau }
+    death: { date: 1710-11-02, place: Au }
+    wedding: { date: 1656-10-01, place: Au }
+    parents: [319, 320]       # Georg Greber, Maria Schystinacker
+    spouse: 282               # Barbara Feuerstein
+    bio: >-
+      Meunier à Au (Rain).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ea65c6df-f00d-489b-ad61-00656c3ab1ae
+
+  - id: 282
+    name: Barbara Feuerstein
+    sex: F
+    birth: { date: 1635 }
+    death: { date: 1699-04-19, place: Au }
+    spouse: 281               # Johann Greber
+    bio: >-
+      Sans doute originaire de Bezau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=946eecf9-ae40-4316-831d-fb89ce1df4f6
+
+  - id: 283
+    name: Johann Moosbrugger
+    sex: M
+    birth: { date: 1615, place: Au }
+    wedding: { date: 1640-05-13, place: Au }
+    parents: [321]            # Michael Moosbrugger
+    spouse: 284               # Anna Sailer
+    bio: >-
+      Vivait à Au, Argenau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=51272b08-1290-4b58-8252-75407dad882c
+
+  - id: 284
+    name: Anna Sailer
+    sex: F
+    birth: { date: 1620, place: Au }
+    parents: [322, 323]       # Johann Sailer, Anna Kohler
+    spouse: 283               # Johann Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a4be0281-9bbb-498f-83b5-7ebcfadebd3c
+
+  - id: 285
+    name: Jodok Natter
+    sex: M
+    birth: { date: 1634-10-06, place: Au }
+    death: { date: 1705-08-13, place: Schoppernau }
+    wedding: { date: 1660-05-10, place: Au }
+    parents: [324, 325]       # Jakob Natter, Maria Sailer
+    spouse: 286               # Christina Feuerstein
+    bio: >-
+      Aubergiste et « Senator » du Bregenzerwald (assesseur au tribunal).
+      C'était un homme très fortuné.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c12ef39a-4458-4ae5-b2f6-8c01e611a682
+
+  - id: 286
+    name: Christina Feuerstein
+    sex: F
+    birth: { date: 1633-06-17, place: Au }
+    death: { date: 1688-05-12, place: Schoppernau }
+    parents: [326, 327]       # Kaspar Feuerstein, Barbara Felder
+    spouse: 285               # Jodok Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1915d439-1a63-4539-aa87-f14e053e3361
+
+  - id: 287
+    name: Simon Kohler
+    sex: M
+    birth: { date: 1639-09-15, place: Au }
+    death: { date: 1706-05-20, place: Schoppernau }
+    wedding: { date: 1665-01-22, place: Au }
+    parents: [328, 329]       # Michael Kohler, Anna Albrecht
+    spouse: 288               # Elisabeth Reutinger
+    bio: >-
+      Maçon, né à Au, où il vivait (Halde).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d3dfbf96-ec33-47af-97cc-71fc6fb9dc7e
+
+  - id: 288
+    name: Elisabeth Reutinger
+    sex: F
+    birth: { date: 1636-01-01, place: Au }
+    death: { date: 1723-05-13, place: Schoppernau }
+    parents: [330, 331]       # Leonhard Reutinger, Elisabeth Natter
+    spouse: 287               # Simon Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9eda425b-41fb-4151-b97f-7e2ab5b9b89a
+
+  - id: 289
+    name: Peter Moosbrugger
+    sex: M
+    birth: { date: 1619-04-09, place: Au }
+    death: { date: 1687-06-27, place: Schoppernau }
+    wedding: { date: 1656-10-15, place: Au }
+    parents: [332, 333]       # Peter Moosbrugger, Katharina Elmenreich
+    spouse: 290               # Agatha Braun
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=85dcfa5e-2bf8-48fd-ac63-025e8dd0df5d
+
+  - id: 290
+    name: Agatha Braun
+    sex: F
+    birth: { date: 1622-08-28, place: Au }
+    death: { date: 1707-01-29, place: Schoppernau }
+    parents: [334, 335]       # Johann Braun, Elisabeth Greussing
+    spouse: 289               # Peter Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=811ecf78-627b-4786-9875-00df4424674d
+
+  - id: 291
+    name: Jakob Fink
+    sex: M
+    birth: { date: 1620 }
+    spouse: 292               # Maria Zengerle
+    bio: >-
+      Vivait à Krumbach.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=fb859b0e-b20b-4838-b1cc-d684cceb2c68
+
+  - id: 292
+    name: Maria Zengerle
+    sex: F
+    birth: { date: 1625 }
+    spouse: 291               # Jakob Fink
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e71f6cad-5178-4ca7-a9cf-ff341e1a5b40
+
+  - id: 293
+    name: Kaspar Nussbaumer
+    sex: M
+    birth: { date: 1624-05-06, place: Lingenau }
+    parents: [336, 337]       # Melchior Nussbaumer, Christina Zengerle
+    spouse: 294               # Maria Schelling
+    bio: >-
+      Vécut à Lingenau et à Krumbach.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0186ca68-00e8-4d52-899c-586a44ef23a7
+
+  - id: 294
+    name: Maria Schelling
+    sex: F
+    birth: { date: 1625 }
+    death: { date: 1701-02-21, place: Lingenau }
+    spouse: 293               # Kaspar Nussbaumer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=841950a1-9aa6-4a84-b00a-faed66424859
+
+  - id: 295
+    name: Sebastian Keckle
+    sex: M
+    birth: { date: 1551 }
+    spouse: 296               # Anna Wilhelm
+    bio: >-
+      Ammann (magistrat de la communauté). Vivait à Kehlegg (Dornbirn).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=eaf2ca45-5c26-426a-aedf-e3d864d16f78
+
+  - id: 296
+    name: Anna Wilhelm
+    sex: F
+    birth: { date: 1551 }
+    spouse: 295               # Sebastian Keckle
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=375b048e-e74f-4ecc-bf34-ce7fb3a2c517
+
+  - id: 297
+    name: Georg Salzmann "Hansus"
+    sex: M
+    birth: { date: 1550 }
+    parents: [248, 249]       # Hans Salzmann, Agatha Wilhelm
+    spouse: 298               # Gertrud Luger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e9517aa5-567b-406f-8eb9-92f253e40e56
+
+  - id: 298
+    name: Gertrud Luger
+    sex: F
+    birth: { date: 1550 }
+    spouse: 297               # Georg Salzmann "Hansus"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d246c771-3c2e-4cfe-a4e9-8652fe9af150
+
+  - id: 299
+    name: Hilarius Huber
+    sex: M
+    birth: { date: 1521 }
+    spouse: 300               # Verena Bohs
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=86d5bcb1-5d17-46c9-a9b7-7d968858e5f3
+
+  - id: 300
+    name: Verena Bohs
+    sex: F
+    birth: { date: 1521 }
+    spouse: 299               # Hilarius Huber
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7ef04a7a-1da0-483d-9001-f0cd8ced0dcc
+
+  - id: 301
+    name: Felix Diem "des Alten, der Jung (1564)"
+    sex: M
+    birth: { date: 1540 }
+    parents: [270]            # Felix Diem "der Alt"
+    bio: >-
+      Vivait à Oberdorf (Dornbirn). Marié et père d'un fils dans la liste des
+      serfs de 1564 ; membre du tribunal (« des Gerichts ») en 1605.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=7cc89288-89ff-42c4-8be3-71033bbcf349
+
+  - id: 302
+    name: Martin Luger
+    sex: M
+    birth: { date: 1540 }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e6886aa5-5704-4458-a72d-0c5fd68f5c9f
+
+  - id: 303
+    name: Thomas Kaufmann
+    sex: M
+    birth: { date: 1530 }
+    spouse: 304               # Anna Huber
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1b20f6d8-3b44-4738-8730-131e247fbd15
+
+  - id: 304
+    name: Anna Huber
+    sex: F
+    birth: { date: 1530 }
+    spouse: 303               # Thomas Kaufmann
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=968e8fc3-9234-4146-9527-6cd2ddd5f870
+
+  - id: 305
+    name: Oswald Mäser
+    sex: M
+    birth: { date: 1540 }
+    spouse: 306               # Margaretha Huber "Glozin"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=afe9af58-fd82-4ecf-b740-95d34731b8f0
+
+  - id: 306
+    name: Margaretha Huber "Glozin"
+    sex: F
+    birth: { date: 1540 }
+    death: { date: 1597 }
+    spouse: 305               # Oswald Mäser
+    remarkable: true
+    bio: >-
+      Exécutée comme « sorcière » en 1597 (M. Tschaikner, dans Geschichte der
+      Stadt Dornbirn, 2002, p. 198).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e5327d60-4a81-45f2-9502-10453655b5bd
+
+  - id: 307
+    name: Bartholomä Rusch "Georgs"
+    sex: M
+    birth: { date: 1570 }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=707a0562-1ac1-4402-a40d-56ef68e3cc7d
+
+  - id: 308
+    name: Baltus Salzmann "Josus"
+    sex: M
+    birth: { date: 1585 }
+    parents: [338]            # Joß Salzmann "Hansus"
+    spouse: 309               # Katharina Schutzer "Bernharts"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5b8aab2c-38be-4924-b5f8-2a9ff3ae95dc
+
+  - id: 309
+    name: Katharina Schutzer "Bernharts"
+    sex: F
+    birth: { date: 1585 }
+    parents: [339]            # Bernhard Schutzer
+    spouse: 308               # Baltus Salzmann "Josus"
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c53814ae-5a27-4745-a075-535558fcefb5
+
+  - id: 310
+    name: Michel Dünser
+    sex: M
+    birth: { date: 1569 }
+    spouse: 311               # Agatha Geiger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=b419297e-8b70-4726-babc-b5297bdb2134
+
+  - id: 311
+    name: Agatha Geiger
+    sex: F
+    birth: { date: 1569 }
+    spouse: 310               # Michel Dünser
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a117bd71-9e85-4b50-bfb0-3144376e6878
+
+  - id: 312
+    name: Johann Luger
+    sex: M
+    birth: { date: 1530 }
+    death: { date: 1594 }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=aa882714-809c-4e8b-b54d-f4e53045743e
+
+  - id: 313
+    name: Kaspar Fetz
+    sex: M
+    birth: { date: 1624-11-03, place: Bezau }
+    death: { date: 1700-09-06, place: Bezau }
+    wedding: { date: 1642-11-30, place: Bezau }
+    parents: [340, 341]       # Johann Fetz, Ursula Braun
+    spouse: 314               # Anna Kohler
+    bio: >-
+      Vivait à Bezau. Appelé « fils de Hans » au baptême de son fils Georg, en
+      1648. En 1683, cinq de ses enfants vivent encore sous son toit. Deux
+      autres, nés en 1659 et 1663, meurent en bas âge.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=da1c4510-ec59-4054-a62b-62d0a08b4087
+
+  - id: 314
+    name: Anna Kohler
+    sex: F
+    birth: { date: 1618-10-09, place: Bezau }
+    death: { date: 1681-03-18, place: Bizau }
+    parents: [342, 343]       # Georg Kohler, Anna Dietrich
+    spouse: 313               # Kaspar Fetz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=481198f6-0f17-43ec-b562-ba4f0095cfa0
+
+  - id: 315
+    name: Kaspar Aberer
+    sex: M
+    birth: { date: 1612-12-28, place: Bezau }
+    death: { date: 1687-10-12, place: Bezau }
+    wedding: { date: 1641-03-20, place: Bezau }
+    parents: [344]            # Johann Aberer
+    spouse: 316               # Elisabeth Felder
+    bio: >-
+      Né et établi à Bezau. Le curé Jakob Aberer, qui célèbre son mariage, se
+      dit frère du marié. Cinq de ses enfants, nés en 1642, 1643, 1644, 1657 et
+      1663, meurent en bas âge.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e6b624f6-2f52-4ee0-a767-e58e201bb5e2
+
+  - id: 316
+    name: Elisabeth Felder
+    sex: F
+    birth: { date: 1622-10-10, place: Bezau }
+    death: { date: 1692-04-09, place: Bezau }
+    parents: [345]            # Melchior Felder
+    spouse: 315               # Kaspar Aberer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c675065f-a82c-4f17-bbc8-ceffb1ade075
+
+  - id: 317
+    name: Paul Nußbaumer
+    sex: M
+    birth: { date: 1650 }
+    death: { date: 1702, place: Andelsbuch }
+    spouse: 318               # Elisabeth Düringer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1391863f-72ed-4986-843d-820282f68417
+
+  - id: 318
+    name: Elisabeth Düringer
+    sex: F
+    birth: { date: 1660 }
+    spouse: 317               # Paul Nußbaumer
+    bio: >-
+      Vivait à Andelsbuch.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a6d3af76-1d9c-401f-826e-6d46dafaef74
+
+  - id: 319
+    name: Georg Greber
+    sex: M
+    birth: { date: 1600 }
+    spouse: 320               # Maria Schystinacker
+    bio: >-
+      Origine inconnue. Vivait à Schnepfau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=fdbb7133-b1e0-4140-8593-79e0d3d0b50a
+
+  - id: 320
+    name: Maria Schystinacker
+    sex: F
+    birth: { date: 1605 }
+    spouse: 319               # Georg Greber
+    bio: >-
+      Vivait à Schnepfau. Nom de famille incertain.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=e4934c95-9c94-4946-b0f3-89ba98aec5c2
+
+  - id: 321
+    name: Michael Moosbrugger
+    sex: M
+    birth: { date: 1580 }
+    death: { date: 1663-01-06, place: Au }
+    bio: >-
+      Vivait à Schoppernau. Mort veuf, à un âge avancé.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=2363dac3-474d-447a-af51-40ca4c590fd2
+
+  - id: 322
+    name: Johann Sailer
+    sex: M
+    deceased: true
+    spouse: 323               # Anna Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=ec1e6dd4-369f-4c94-919f-c48bbfbfc4c0
+
+  - id: 323
+    name: Anna Kohler
+    sex: F
+    deceased: true
+    spouse: 322               # Johann Sailer
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bcda11c7-6778-4f7a-a6e9-e1c66782fe9b
+
+  - id: 324
+    name: Jakob Natter
+    sex: M
+    birth: { date: 1600 }
+    wedding: { date: 1629-05-16, place: Au }
+    spouse: 325               # Maria Sailer
+    bio: >-
+      Vivait à Schoppernau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=465ced9c-33fc-49f1-8c64-6da318734981
+
+  - id: 325
+    name: Maria Sailer
+    sex: F
+    birth: { date: 1600 }
+    spouse: 324               # Jakob Natter
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=8bab27d6-5de0-4be1-acea-485885f3afd5
+
+  - id: 326
+    name: Kaspar Feuerstein
+    sex: M
+    birth: { date: 1595 }
+    death: { date: 1661-03-04, place: Au }
+    wedding: { date: 1624-05-27, place: Au }
+    parents: [346]            # Johann Feuerstein
+    spouse: 327               # Barbara Felder
+    bio: >-
+      En 1639, avec une contribution de 545 livres, il comptait parmi les
+      habitants aisés de Schoppernau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4569e078-34ca-4fb0-8f53-6f603769ac5d
+
+  - id: 327
+    name: Barbara Felder
+    sex: F
+    birth: { date: 1595 }
+    death: { date: 1657-04-10, place: Au }
+    spouse: 326               # Kaspar Feuerstein
+    bio: >-
+      Vivait à Schoppernau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=45b805ec-4cc9-40c8-add7-077d35c963c9
+
+  - id: 328
+    name: Michael Kohler
+    sex: M
+    birth: { date: 1605 }
+    wedding: { date: 1632-04-25, place: Au }
+    spouse: 329               # Anna Albrecht
+    bio: >-
+      Vivait à Schoppernau. Déjà mort en 1664.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=8c57fe95-f070-493b-827a-a5cab29bb429
+
+  - id: 329
+    name: Anna Albrecht
+    sex: F
+    birth: { date: 1610 }
+    spouse: 328               # Michael Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a040f259-673f-41b0-8093-6d5548e6d2b4
+
+  - id: 330
+    name: Leonhard Reutinger
+    sex: M
+    birth: { date: 1580 }
+    death: { date: 1650-05-20, place: Au }
+    wedding: { date: 1632-10-24, place: Au }
+    parents: [347]            # Georg Reutinger
+    spouse: 331               # Elisabeth Natter
+    bio: >-
+      Vivait à Wieden.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=51de29dc-e000-4d99-9206-6a92f87568e7
+
+  - id: 331
+    name: Elisabeth Natter
+    sex: F
+    birth: { date: 1605 }
+    spouse: 330               # Leonhard Reutinger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a040c60f-c6e2-470f-9df0-42adb645512b
+
+  - id: 332
+    name: Peter Moosbrugger
+    sex: M
+    birth: { date: 1580 }
+    spouse: 333               # Katharina Elmenreich
+    bio: >-
+      Vivait à Schoppernau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=872f8b30-3949-4d56-b156-cfc64f87feb4
+
+  - id: 333
+    name: Katharina Elmenreich
+    sex: F
+    birth: { date: 1585 }
+    spouse: 332               # Peter Moosbrugger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4c087cd1-11fc-4832-9770-a84a519f0b6a
+
+  - id: 334
+    name: Johann Braun
+    sex: M
+    birth: { date: 1585 }
+    spouse: 335               # Elisabeth Greussing
+    bio: >-
+      Vivait à Au.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a933dd2f-f62e-4900-a955-f259007a3431
+
+  - id: 335
+    name: Elisabeth Greussing
+    sex: F
+    birth: { date: 1590 }
+    spouse: 334               # Johann Braun
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a6ad6f79-2c66-4664-9e26-5de6e1512d88
+
+  - id: 336
+    name: Melchior Nussbaumer
+    sex: M
+    birth: { date: 1590 }
+    spouse: 337               # Christina Zengerle
+    bio: >-
+      Vivait à Lingenau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1285c5aa-5216-44d8-a83a-8548731b2a49
+
+  - id: 337
+    name: Christina Zengerle
+    sex: F
+    birth: { date: 1590 }
+    spouse: 336               # Melchior Nussbaumer
+    bio: >-
+      Vivait à Lingenau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=6076ec56-c8ad-4eba-8381-481505f5930e
+
+  - id: 338
+    name: Joß Salzmann "Hansus"
+    sex: M
+    birth: { date: 1560 }
+    parents: [248, 249]       # Hans Salzmann, Agatha Wilhelm
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=76b324ce-1db1-4281-86fd-07e70dbefca0
+
+  - id: 339
+    name: Bernhard Schutzer
+    sex: M
+    birth: { date: 1530 }
+    bio: >-
+      Vivait à Oberdorf (Dornbirn). Cité le 25 mai 1555 comme propriétaire d'une
+      vigne dite « Schmidberg », au Schattau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=5807c291-fb57-4bcd-bd5c-2d3b9ddec2ca
+
+  - id: 340
+    name: Johann Fetz
+    sex: M
+    birth: { date: 1590 }
+    death: { date: 1661-11-20, place: Bezau }
+    wedding: { date: 1620-02-09, place: Bezau }
+    parents: [348]            # Johann Fetz
+    spouse: 341               # Ursula Braun
+    bio: >-
+      Meunier à Bezau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=511615c6-744d-4c95-bac0-3cc5592dcf29
+
+  - id: 341
+    name: Ursula Braun
+    sex: F
+    birth: { date: 1600 }
+    death: { date: 1665-02-16, place: Bezau }
+    parents: [349]            # Simon Braun
+    spouse: 340               # Johann Fetz
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=da6e7737-6a11-47ac-938e-7d3fb1d530b0
+
+  - id: 342
+    name: Georg Kohler
+    sex: M
+    birth: { date: 1585 }
+    death: { date: 1639-12-30, place: Bezau }
+    parents: [350, 351]       # Johann Kohler, Anna Erhart
+    spouse: 343               # Anna Dietrich
+    remarkable: true
+    bio: >-
+      Vivait à Bezau. Six de ses enfants meurent en bas âge ; cinq d'entre eux,
+      victimes de la peste, sont enterrés le même jour, le 5 février 1636.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0818127e-7f40-4614-8862-e73d4d1cc63f
+
+  - id: 343
+    name: Anna Dietrich
+    sex: F
+    birth: { date: 1590 }
+    parents: [352]            # Johann Dietrich
+    spouse: 342               # Georg Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3d241bca-4775-4d84-a993-a0f15ab78425
+
+  - id: 344
+    name: Johann Aberer
+    sex: M
+    birth: { date: 1565 }
+    death: { date: 1636-01-16, place: Bezau }
+    bio: >-
+      Cité en 1617 avec son fils Jakob dans le registre des impôts.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=0f49d39d-e3f6-41f3-b643-323e24766527
+
+  - id: 345
+    name: Melchior Felder
+    sex: M
+    birth: { date: 1575 }
+    death: { date: 1635-03-15, place: Bezau }
+    parents: [353, 354]       # Kaspar Felder, Elisabeth N.
+    bio: >-
+      Meunier (Briden).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a6404623-a2ef-460f-b2c7-22129c8327e7
+
+  - id: 346
+    name: Johann Feuerstein
+    sex: M
+    birth: { date: 1570 }
+    death: { date: 1642-02-02, place: Au }
+    bio: >-
+      Aubergiste à Schoppernau.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=4d5a447b-d0b6-4490-8816-078e3a9abcc9
+
+  - id: 347
+    name: Georg Reutinger
+    sex: M
+    birth: { date: 1550 }
+    bio: >-
+      Vivait à l'Argenzipfel.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=15e6c692-437a-4694-ab5d-38e595a23732
+
+  - id: 348
+    name: Johann Fetz
+    sex: M
+    birth: { date: 1550 }
+    death: { date: 1618-06-23, place: Bezau }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=a3deec8f-98fe-4bf9-b2c2-604e704363aa
+
+  - id: 349
+    name: Simon Braun
+    sex: M
+    deceased: true
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=de624988-64e3-4481-9087-27caa2674ddd
+
+  - id: 350
+    name: Johann Kohler
+    sex: M
+    birth: { date: 1555 }
+    death: { date: 1630-01-27, place: Bezau }
+    spouse: 351               # Anna Erhart
+    bio: >-
+      Un de ses enfants, né en 1602, meurt à cinq ans en 1607. Son identité est
+      un peu incertaine dans le registre des décès.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=c98a69d2-2397-497f-86c4-aa7062536207
+
+  - id: 351
+    name: Anna Erhart
+    sex: F
+    birth: { date: 1565 }
+    death: { date: 1636-07-27, place: Bezau }
+    spouse: 350               # Johann Kohler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=be01751c-b38c-423a-8d97-fba28cc4f205
+
+  - id: 352
+    name: Johann Dietrich
+    sex: M
+    birth: { date: 1550 }
+    death: { date: 1612-01, place: Bezau }
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=3ae26932-1194-478f-9059-9693d795494c
+
+  - id: 353
+    name: Kaspar Felder
+    sex: M
+    birth: { date: 1535 }
+    spouse: 354               # Elisabeth N.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=22bab883-7ba0-4ab3-a002-bfdd0cb019b2
+
+  - id: 354
+    name: Elisabeth N.
+    sex: F
+    birth: { date: 1535 }
+    spouse: 353               # Kaspar Felder
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=489b8ccf-1905-412f-b76d-4251a4d6535b
