@@ -515,7 +515,7 @@ async function main() {
   const canvas = document.getElementById('canvas');
 
   if (!family.people.length) {
-    return showFatal('Aucune personne dans data/famille.yaml : ajoutez une entrée dans « people ».');
+    return showFatal('Aucune personne dans data/family.yaml : ajoutez une entrée dans « people ».');
   }
   const size = renderTree(family, canvas);
   const nav = createViewport(viewport, canvas, size);
