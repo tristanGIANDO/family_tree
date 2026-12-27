@@ -1,42 +1,48 @@
 # ─────────────────────────────────────────────────────────────────────────────
-#  Arbre généalogique — fichier de configuration
+#  Family tree — data file
 #
-#  Tout le site (arbre + carte) est généré à partir de ce fichier.
-#  Pour ajouter quelqu'un : copier un bloc dans « people », lui donner un
-#  nouveau numéro, puis recharger la page.
+#  The whole site (tree + map) is generated from this file.
+#  To add someone: copy a block under "people", give it a new number, reload.
 #
-#  Champs d'une personne
-#    id         (obligatoire) numéro unique — c'est lui qu'on cite dans
-#               « parents » et « spouse »
-#    name       (obligatoire) « Prénoms Nom » : le dernier mot est le nom de
-#               famille (particules de, von, van… comprises). Un surnom entre
-#               guillemets, une variante entre parenthèses ou après une virgule
-#               s'affichent dans la fiche, pas dans l'arbre.
-#    sex        M ou F — choisit le portrait par défaut (homme ou femme)
-#    photo      inutile si l'image est dans photos/ et porte le numéro de la
-#               personne (photos/12.jpg, .jpeg, .png ou .webp). Sinon : chemin
-#               ou URL. Sans photo, un portrait par défaut est affiché.
+#  Fields of a person
+#    id         (required) unique number — the one quoted in "parents" and
+#               "spouse"
+#    name       (required) "First names Surname": the last word is the surname
+#               (particles such as de, von, van included). A nickname in quotes,
+#               a variant in parentheses or after a comma shows in the person's
+#               card, not in the tree.
+#    sex        M or F — picks the default portrait (man or woman)
+#    photo      not needed if the picture is in photos/ and named after the
+#               person's number (photos/12.jpg).
+#               Otherwise: a path or URL. Without a photo, a default portrait
+#               is shown.
 #    birth      { date, place }
-#    death      { date, place }   — absent = personne en vie
-#    wedding    { date, place }   — il suffit de l'indiquer chez l'un des époux
-#    parents    [id, id]          — un ou deux numéros. Les frères et sœurs se
-#                                   déduisent des parents communs.
-#    spouse     id                — ou [id, id] pour plusieurs unions
-#    residence  lieu de vie actuel (personnes en vie), utilisé par la carte
-#    moves      étapes de vie pour la carte : [{ 1979: Vif }, { 1991: Moirans }]
-#               (année d'arrivée : lieu)
-#    bio        petit texte libre
+#    death      { date, place }   — absent = person is alive
+#    deceased   true              — person has died, date and place unknown
+#    wedding    { date, place }   — enough to set it on one of the two spouses
+#    parents    [id, id]          — one or two numbers. Siblings are deduced
+#                                   from shared parents.
+#    spouse     id                — or [id, id] for several marriages
+#    residence  where the person lives now (living people), used by the map
+#    moves      life stages for the map: [{ 1979: Vif }, { 1991: Moirans }]
+#               (year of arrival: place)
+#    bio        short free text
 #
-#  Dates : 1898, 1898-05 ou 1898-05-06 (année seule acceptée).
-#  Lieux : chaque lieu cité doit exister dans « places » avec [latitude, longitude].
-#  Une information inconnue s'omet tout simplement (ou se note « - »).
+#  Dates: 1898, 1898-05 or 1898-05-06 (a year alone is fine).
+#  Places: every place quoted must exist under "places" as [latitude, longitude].
+#  Unknown information is simply left out (or written "-").
+#
+#  Optional top-level keys
+#    defaultPhoto   a path replacing the default portraits, or { M: path, F: path }
+#    map            { tiles: "https://…/{z}/{x}/{y}.png", attribution: "…" } to
+#                   use a tile background instead of the built-in country outlines
 # ─────────────────────────────────────────────────────────────────────────────
 
 title: Arbre généalogique
 subtitle: d'un bout de la famille
 
 places:
-  # Vorarlberg (Autriche)
+  # Vorarlberg (Austria)
   Dornbirn:             [47.4125, 9.7417]
   Hohenems:             [47.3667, 9.6833]
   Mellau:               [47.3500, 9.8833]
@@ -54,8 +60,8 @@ places:
   Gillonnay:            [45.3936, 5.2978]
   Commelle:             [45.4292, 5.2269]
   Viriville:            [45.3167, 5.2050]
-  Chambaran:            [45.2500, 5.2500]   # plateau de Chambaran — position approximative
-  # Ailleurs
+  Chambaran:            [45.2500, 5.2500]   # Chambaran plateau — approximate position
+  # Elsewhere
   Montrouge:            [48.8172, 2.3219]
   Montpellier:          [43.6119, 3.8772]
   Cannes:               [43.5513, 7.0128]
@@ -141,15 +147,18 @@ people:
     sex: F
     birth: { date: 1948-05-05, place: Bourgoin-Jallieu }
     wedding: { date: 1971-08-07, place: La Côte-Saint-André }
-    parents: [66, 67]         # Marie-Antonine Robin, Fernand Désormeau
+    parents: [66, 67]         # Antonine Léa Robin, Fernand Désormeau
     spouse: 1                 # Bernard Poclet
-    moves:
-      - { 1979: Vif }
     residence: Vif
+    moves: [{ 1979: Vif }, { 1950: La Côte-Saint-André }]
 
   - id: 9
     name: Herman Gassner
     sex: M
+    birth: { date: 1906 }
+    death: { date: 1960, place: Dornbirn }
+    bio: >-
+      Envoyé sur le front russe pendant la Seconde Guerre Mondiale.
 
   - id: 10
     name: Josef Hämmerle
@@ -447,6 +456,7 @@ people:
     name: Rosa Josefa Moosman
     sex: F
     birth: { date: 1926-04-10, place: Dornbirn }
+    deceased: true
     parents: [54, 55]         # Adolf Moosman, Aloisia Frei
 
   - id: 57
@@ -455,7 +465,7 @@ people:
     birth: { date: 1930-08-03, place: Dornbirn }
     death: { date: 2013-03-19, place: Dornbirn }
     parents: [54, 55]         # Adolf Moosman, Aloisia Frei
-    # 1955 : Klara Maria Kilga — était noté dans « moves », mais ce n'est pas un lieu (mariage ?)
+    # 1955: Klara Maria Kilga — was listed under "moves", but is not a place (a wedding?)
 
   - id: 58
     name: Reinelde Moosman
@@ -526,6 +536,8 @@ people:
       - { 2013: Commelle }
       - { 2019: Montpellier }
       - { 2024: Montrouge }
+    bio: >-
+      blabla
 
   - id: 65
     name: Elena Giandoriggio
@@ -539,6 +551,8 @@ people:
       - { 2013: Commelle }
       - { 2021: Nice }
       - { 2023: Montpellier }
+    bio: >-
+      bloublou
 
   - id: 66
     name: Antonine Léa Robin
@@ -552,4 +566,16 @@ people:
     sex: M
     birth: { date: 1923-05-14, place: La Côte-Saint-André }
     death: { date: 1990-04-06, place: La Côte-Saint-André }
-    spouse: 66                # Marie-Antonine Robin
+    spouse: 66                # Antonine Léa Robin
+
+  - id: 68
+    name: Françoise Désormeau
+    sex: F
+    birth: { date: 1954-09-15, place: Bourgoin-Jallieu }
+    parents: [66, 67]         # Antonine Léa Robin, Fernand Désormeau
+    residence: La Côte-Saint-André
+
+  - id: 69
+    name: Frédéric Désormeau
+    parents: [68]             # Françoise Désormeau
+    residence: La Côte-Saint-André

@@ -1,4 +1,4 @@
-// Chargement et normalisation de data/famille.yaml — partagé par l'arbre et la carte.
+// Chargement et normalisation de data/family.yaml — partagé par l'arbre et la carte.
 
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
   'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -279,7 +279,7 @@ function normalize(raw) {
   };
 }
 
-export async function loadFamily(url = 'data/famille.yaml') {
+export async function loadFamily(url = 'data/family.yaml') {
   let text;
   try {
     const res = await fetch(url, { cache: 'no-cache' });
