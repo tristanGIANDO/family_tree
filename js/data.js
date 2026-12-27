@@ -137,65 +137,54 @@ export function readMoves(raw) {
  * sans avoir à les déclarer dans le fichier : photos/12.jpg est le portrait de
  * la personne 12, photos/12-2.jpg, photos/12-3.jpg… ses autres photos.
  * Remplit `p.photos` (portrait en premier) et `p.photo`.
+ *
+ * La liste des fichiers vient de photos/index.json (tools/photos_index.py) : une
+ * seule requête, quel que soit le nombre de personnes. Essayer les noms un à un
+ * coûtait plus de mille requêtes par visite, que l'hébergeur finissait par refuser.
  */
 async function findPhotos(people) {
-  const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+  const IMAGE = /^(.+)\.(jpe?g|png|webp|gif|avif)$/i;
+  let files = null;
+  try {
+    const res = await fetch('photos/index.json', { cache: 'no-cache' });
+    const list = res.ok ? await res.json() : null;
+    if (Array.isArray(list)) files = list.map(String).filter(f => IMAGE.test(f));
+  } catch { /* pas de liste publiée */ }
+
+  // En local, le serveur liste le dossier : c'est lui qui fait foi, et on signale
+  // une liste à refaire avant de publier.
+  if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    try {
+      const res = await fetch('photos/', { cache: 'no-cache' });
+      const html = res.ok ? await res.text() : '';
+      if (/index of|directory listing/i.test(html)) {
+        const present = [...html.matchAll(/href="([^"?#]+)"/g)]
+          .map(([, href]) => decodeURIComponent(href.split('/').pop()))
+          .filter(f => IMAGE.test(f));
+        const known = new Set(files ?? []);
+        if (known.size !== present.length || present.some(f => !known.has(f))) {
+          document.body.insertAdjacentHTML('beforeend',
+            '<p class="notice">La liste des photos n\'est plus à jour : lancez <code>python tools/photos_index.py</code> avant de publier.</p>');
+        }
+        files = present;
+      }
+    } catch { /* pas de liste de dossier : on garde photos/index.json */ }
+  }
+
   const ids = new Set(people.map(p => p.id));
   const found = new Map();          // id → [[rang, url], …]
-  let listed = false;
-  try {
-    // Le serveur local renvoie la liste des fichiers du dossier.
-    const res = await fetch('photos/', { cache: 'no-cache' });
-    const html = res.ok ? await res.text() : '';
-    listed = /index of|directory listing/i.test(html);
-    for (const [, href] of html.matchAll(/href="([^"?#]+)"/g)) {
-      const file = decodeURIComponent(href.split('/').pop());
-      const m = file.match(/^(.+)\.(jpe?g|png|webp|gif|avif)$/i);
-      if (!m) continue;
-      // « 12-3 » : troisième photo de la personne 12 — sauf si quelqu'un porte cet identifiant.
-      const extra = ids.has(m[1]) ? null : m[1].match(/^(.+)-(\d+)$/);
-      const [id, rank] = extra ? [extra[1], Number(extra[2])] : [m[1], 1];
-      if (!found.has(id)) found.set(id, []);
-      found.get(id).push([rank, `photos/${encodeURIComponent(file)}`]);
-    }
-  } catch { /* pas de liste : on essaie les noms un à un ci-dessous */ }
-
-  let byId = {};
-  if (found.size || listed) {
-    for (const [id, list] of found) byId[id] = list.sort((a, b) => a[0] - b[0]).map(([, url]) => url);
-  } else {
-    // Hébergement qui ne liste pas les dossiers (GitHub Pages…) : on essaie les
-    // extensions courantes, une fois par visite — le résultat est gardé pour l'autre page.
-    let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem('famille-photos-2')); } catch { /* stockage indisponible */ }
-    if (!cached) {
-      cached = {};
-      const probe = async stem => {
-        for (const ext of EXTENSIONS) {
-          const url = `photos/${encodeURIComponent(stem)}.${ext}`;
-          try { if ((await fetch(url, { method: 'HEAD' })).ok) return url; } catch { /* extension suivante */ }
-        }
-        return null;
-      };
-      await Promise.all(people.map(async p => {
-        const list = [];
-        const main = await probe(p.id);
-        if (main) list.push(main);
-        // Les photos suivantes sont numérotées sans trou : on s'arrête à la première absente.
-        for (let n = 2; (main || p.photo) && n <= 30; n++) {
-          const url = await probe(`${p.id}-${n}`);
-          if (!url) break;
-          list.push(url);
-        }
-        if (list.length) cached[p.id] = list;
-      }));
-      try { sessionStorage.setItem('famille-photos-2', JSON.stringify(cached)); } catch { /* idem */ }
-    }
-    byId = cached;
+  for (const file of files ?? []) {
+    const stem = file.match(IMAGE)[1];
+    // « 12-3 » : troisième photo de la personne 12 — sauf si quelqu'un porte cet identifiant.
+    const extra = ids.has(stem) ? null : stem.match(/^(.+)-(\d+)$/);
+    const [id, rank] = extra ? [extra[1], Number(extra[2])] : [stem, 1];
+    if (!found.has(id)) found.set(id, []);
+    found.get(id).push([rank, `photos/${encodeURIComponent(file)}`]);
   }
   for (const p of people) {
+    const mine = (found.get(p.id) ?? []).sort((x, y) => x[0] - y[0]).map(([, url]) => url);
     // Une photo indiquée dans le fichier reste le portrait ; celles du dossier suivent.
-    p.photos = [...new Set([p.photo, ...(byId[p.id] ?? [])].filter(Boolean))];
+    p.photos = [...new Set([p.photo, ...mine].filter(Boolean))];
     p.photo = p.photos[0] ?? null;
   }
 }

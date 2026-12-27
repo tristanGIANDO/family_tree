@@ -11,7 +11,7 @@ It is a static site with no build step. Everything is generated from one file.
 
 All the data lives in [data/family.yaml](data/family.yaml). The fields are documented at the top of that file.
 
-Photos go in `photos/`, named after the person's number: `photos/12.jpg` for the portrait, then `photos/12-2.jpg`, `photos/12-3.jpg`… for more pictures of the same person. Keep them around 800 px.
+Photos go in `photos/`, named after the person's number: `photos/12.jpg` for the portrait, then `photos/12-2.jpg`, `photos/12-3.jpg`… for more pictures of the same person. Keep them around 800 px. After adding or removing a picture, run `python tools/photos_index.py`: it rewrites `photos/index.json`, the list of pictures the site reads.
 
 ## Suggesting changes from the website
 

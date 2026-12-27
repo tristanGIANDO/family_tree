@@ -15,7 +15,8 @@
 #    photo      not needed if the picture is in photos/ and named after the
 #               person's number (photos/12.jpg). More pictures of the same
 #               person: photos/12-2.jpg, photos/12-3.jpg… (no gap in the
-#               numbers); they show in the person's card.
+#               numbers); they show in the person's card. After adding or
+#               removing a picture, run: python tools/photos_index.py
 #               Otherwise: a path or URL. Without a photo, a default portrait
 #               is shown.
 #    birth      { date, place }
