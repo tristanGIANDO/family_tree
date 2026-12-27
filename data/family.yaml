@@ -491,6 +491,7 @@ people:
     name: Salvatore Giandoriggio
     sex: M
     birth: { date: 1957-02-20, place: Reggio Calabria }
+    parents: [70, 71]         # Rosa Surace, Giuseppe Giandoriggio
     spouse: 59                # Leatitia Poclet
     residence: Uriage-les-Bains
     moves:
@@ -500,6 +501,7 @@ people:
       - { 2013: Commelle }
       - { 2016: Cannes }
       - { 2017: Uriage-les-Bains }
+      - { 1970: Grenoble }
 
   - id: 61
     name: Alexandra Poclet
@@ -580,3 +582,16 @@ people:
     sex: M
     parents: [68]             # Françoise Désormeau
     residence: La Côte-Saint-André
+
+  - id: 70
+    name: Rosa Surace
+    sex: F
+    birth: { place: Reggio Calabria }
+    death: { date: 2015, place: Grenoble }
+
+  - id: 71
+    name: Giuseppe Giandoriggio
+    sex: M
+    birth: { place: Reggio Calabria }
+    death: { place: Grenoble }
+    spouse: 70                # Rosa Surace
