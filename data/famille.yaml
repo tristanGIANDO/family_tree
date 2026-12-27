@@ -1,0 +1,555 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Arbre généalogique — fichier de configuration
+#
+#  Tout le site (arbre + carte) est généré à partir de ce fichier.
+#  Pour ajouter quelqu'un : copier un bloc dans « people », lui donner un
+#  nouveau numéro, puis recharger la page.
+#
+#  Champs d'une personne
+#    id         (obligatoire) numéro unique — c'est lui qu'on cite dans
+#               « parents » et « spouse »
+#    name       (obligatoire) « Prénoms Nom » : le dernier mot est le nom de
+#               famille (particules de, von, van… comprises). Un surnom entre
+#               guillemets, une variante entre parenthèses ou après une virgule
+#               s'affichent dans la fiche, pas dans l'arbre.
+#    sex        M ou F — choisit le portrait par défaut (homme ou femme)
+#    photo      inutile si l'image est dans photos/ et porte le numéro de la
+#               personne (photos/12.jpg, .jpeg, .png ou .webp). Sinon : chemin
+#               ou URL. Sans photo, un portrait par défaut est affiché.
+#    birth      { date, place }
+#    death      { date, place }   — absent = personne en vie
+#    wedding    { date, place }   — il suffit de l'indiquer chez l'un des époux
+#    parents    [id, id]          — un ou deux numéros. Les frères et sœurs se
+#                                   déduisent des parents communs.
+#    spouse     id                — ou [id, id] pour plusieurs unions
+#    residence  lieu de vie actuel (personnes en vie), utilisé par la carte
+#    moves      étapes de vie pour la carte : [{ 1979: Vif }, { 1991: Moirans }]
+#               (année d'arrivée : lieu)
+#    bio        petit texte libre
+#
+#  Dates : 1898, 1898-05 ou 1898-05-06 (année seule acceptée).
+#  Lieux : chaque lieu cité doit exister dans « places » avec [latitude, longitude].
+#  Une information inconnue s'omet tout simplement (ou se note « - »).
+# ─────────────────────────────────────────────────────────────────────────────
+
+title: Arbre généalogique
+subtitle: d'un bout de la famille
+
+places:
+  # Vorarlberg (Autriche)
+  Dornbirn:             [47.4125, 9.7417]
+  Hohenems:             [47.3667, 9.6833]
+  Mellau:               [47.3500, 9.8833]
+  # Isère
+  Grenoble:             [45.1885, 5.7245]
+  La Tronche:           [45.2072, 5.7411]
+  Saint-Martin-d'Hères: [45.1672, 5.7653]
+  Uriage-les-Bains:     [45.1374, 5.8255]
+  Vif:                  [45.0561, 5.6708]
+  Le Gua:               [45.0261, 5.6483]
+  Voiron:               [45.3642, 5.5906]
+  Moirans:              [45.3258, 5.5653]
+  Bourgoin-Jallieu:     [45.5861, 5.2736]
+  La Côte-Saint-André:  [45.3944, 5.2614]
+  Gillonnay:            [45.3936, 5.2978]
+  Commelle:             [45.4292, 5.2269]
+  Viriville:            [45.3167, 5.2050]
+  Chambaran:            [45.2500, 5.2500]   # plateau de Chambaran — position approximative
+  # Ailleurs
+  Montrouge:            [48.8172, 2.3219]
+  Montpellier:          [43.6119, 3.8772]
+  Cannes:               [43.5513, 7.0128]
+  Nice:                 [43.6959, 7.2714]
+  Reggio Calabria:      [38.1114, 15.6619]
+
+people:
+  - id: 1
+    name: Bernard Poclet
+    sex: M
+    birth: { date: 1948-07-21, place: Dornbirn }
+    wedding: { date: 1971-08-07, place: La Côte-Saint-André }
+    parents: [2, 7]           # Ilse Barbara Gassner, René Poclet
+    spouse: 8                 # Jeannine Désormeau
+    moves:
+      - { 1952: Grenoble }
+      - { 1979: Vif }
+    residence: Vif
+    bio: >-
+      Grand marin très célèbre, a traversé le monde entier avant de s'installer
+      à Vif pour regarder des DVDs
+
+  - id: 2
+    name: Ilse Barbara Gassner
+    sex: F
+    birth: { date: 1927-10-14, place: Dornbirn }
+    death: { date: 2013-08, place: Grenoble }
+    parents: [3, 9]           # Hermine Moosman, Herman Gassner
+    spouse: 7                 # René Poclet
+    moves:
+      - { 1948: Grenoble }
+      - { 1952: Grenoble }
+
+  - id: 3
+    name: Hermine Moosman
+    sex: F
+    birth: { date: 1901-09-03, place: Dornbirn }
+    death: { date: 2004-08-30, place: Dornbirn }
+    parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+    spouse: 9                 # Herman Gassner
+    bio: >-
+      Grande fêtarde ayant traversé deux guerres. Elle a vu la chute de l'Empire Austro-Hongrois et les bouleversements du XXe siècle.
+      Doyenne de Dornbirn dans les années 2000, elle passait chaque année à la radio.
+      En 2026, après 1h de recherche, Leatitia a pu se recueillir sur sa tombe qui n'était pas à l'endroit indiqué pendant que Tristan faisait "coucou" depuis le haut du Karren.
+
+  - id: 4
+    name: Karolina Hämmerle
+    sex: F
+    birth: { date: 1865-10-09, place: Dornbirn }
+    death: { date: 1904-03-10, place: Dornbirn }
+    wedding: { date: 1895-05-27, place: Dornbirn }
+    parents: [6, 10]          # Katarina Linder, Josef Hämmerle
+    spouse: 5                 # Johann Kaspar Moosmann
+
+  - id: 5
+    name: Johann Kaspar Moosmann
+    sex: M
+    birth: { date: 1864-06-24, place: Mellau }
+    death: { date: 1908-03-26, place: Dornbirn }
+    parents: [14, 15]         # Maria Katarina Natter, Josef Kolumban Moosmann
+    spouse: 4                 # Karolina Hämmerle
+
+  - id: 6
+    name: Katarina Linder
+    sex: F
+    birth: { date: 1828-09-21, place: Hohenems }
+    death: { date: 1891-03-08, place: Dornbirn }
+    wedding: { date: 1856-04-01 }
+    parents: [11, 12]         # Maria Kreszentia Amann, Johann Linder
+    spouse: 10                # Josef Hämmerle
+
+  - id: 7
+    name: René Poclet
+    sex: M
+    birth: { date: 1923 }
+    death: { date: 1994}
+    moves:
+      - { 1952: Grenoble }
+    spouse: 2                 # Ilse Barbara Gassner
+
+  - id: 8
+    name: Jeannine Désormeau
+    sex: F
+    birth: { date: 1948-05-05, place: Bourgoin-Jallieu }
+    wedding: { date: 1971-08-07, place: La Côte-Saint-André }
+    parents: [66, 67]         # Marie-Antonine Robin, Fernand Désormeau
+    spouse: 1                 # Bernard Poclet
+    moves:
+      - { 1979: Vif }
+    residence: Vif
+
+  - id: 9
+    name: Herman Gassner
+    sex: M
+
+  - id: 10
+    name: Josef Hämmerle
+    sex: M
+    birth: { date: 1827-08-19, place: Dornbirn }
+    death: { date: 1903-02-18, place: Dornbirn }
+    wedding: { date: 1854-10-16 }
+    parents: [16, 17]         # Anna Maria Schwendinger, Lorenz Hammerle "Kristes"
+    spouse: 6                 # Katarina Linder
+
+  - id: 11
+    name: Maria Kreszentia Amann
+    sex: F
+    birth: { date: 1800-02-23, place: Hohenems }
+    death: { date: 1833-11-02 }
+    parents: [18, 19]         # Josefa Mathis, Josef Anton Amann
+    spouse: 12                # Johann Linder
+
+  - id: 12
+    name: Johann Linder
+    sex: M
+    birth: { date: 1803-05-06, place: Hohenems }
+    death: { date: 1889-02-27 }
+    parents: [21, 22]         # Anastasia Kuhn (ou Klien), Josef Linder
+    spouse: [11, 20]          # Maria Kreszentia Amann, Catherina Kuhn
+
+  - id: 14
+    name: Maria Katarina Natter
+    sex: F
+    birth: { date: 1831-08-08, place: Mellau }
+    death: { date: 1867-06-10, place: Mellau }
+    wedding: { date: 1854-10-16 }
+    spouse: 15                # Josef Kolumban Moosmann
+
+  - id: 15
+    name: Josef Kolumban Moosmann
+    sex: M
+    birth: { date: 1832, place: Mellau }
+    death: { date: 1891-07-30, place: Mellau }
+    wedding: { date: 1854-10-16 }
+    parents: [36, 37]         # Josef Bartholomäus Moosmann, Maria Margaretha Nalter
+    spouse: 14                # Maria Katarina Natter
+
+  - id: 16
+    name: Anna Maria Schwendinger
+    sex: F
+    birth: { date: 1788-06-07 }
+    death: { date: 1858-01-23, place: Dornbirn }
+    parents: [24, 25]         # Josef Martin Schwendinger, Anna Marie Spiegel
+    spouse: [17, 23]          # Lorenz Hammerle "Kristes", Johann Spiegel
+
+  - id: 17
+    name: Lorenz Hammerle "Kristes"
+    sex: M
+    birth: { date: 1779-07-29, place: Dornbirn }
+    death: { date: 1858-06-26 }
+    parents: [26, 27]         # Christian Hämmerle, Maria Katarina Albrich
+    spouse: 16                # Anna Maria Schwendinger
+
+  - id: 18
+    name: Josefa Mathis
+    sex: F
+    birth: { date: 1769, place: Hohenems }
+    death: { date: 1838-02-25, place: Hohenems }
+
+  - id: 19
+    name: Josef Anton Amann
+    sex: M
+    birth: { date: 1765-03-04 }
+    death: { date: 1818-09-10 }
+    parents: [38, 39]         # Johann Georg Amann, Catherine Maerck
+
+  - id: 20
+    name: Catherina Kuhn
+    sex: F
+
+  - id: 21
+    name: Anastasia Kuhn (ou Klien)
+    sex: F
+    birth: { date: 1774-03-28 }
+    death: { date: 1832-11-29 }
+    parents: [42, 43]         # Johann Jacob Klien, Mary Agatha Schnetzer
+    spouse: 22                # Josef Linder
+
+  - id: 22
+    name: Josef Linder
+    sex: M
+    birth: { date: 1775-11-02, place: Hohenems }
+
+  - id: 23
+    name: Johann Spiegel
+    sex: M
+    spouse: 16                # Anna Maria Schwendinger
+
+  - id: 24
+    name: Josef Martin Schwendinger
+    sex: M
+    birth: { date: 1754-12-15 }
+    death: { date: 1817-11-25 }
+    parents: [44, 45]         # Josef Schwendinger, Anna Maria Feurstein
+    spouse: 25                # Anna Marie Spiegel
+
+  - id: 25
+    name: Anna Marie Spiegel
+    sex: F
+    birth: { date: 1754-04-20, place: Dornbirn }
+    parents: [48, 49]         # Anton Spiegel, Maria Katarina Feurstein Konnado
+    spouse: 24                # Josef Martin Schwendinger
+
+  - id: 26
+    name: Christian Hämmerle
+    sex: M
+    birth: { date: 1739-11-23 }
+    death: { date: 1802-02-20 }
+    parents: [28, 29]         # Martin Hämmerle, Anna Schwendinger
+    spouse: 27                # Maria Katarina Albrich
+
+  - id: 27
+    name: Maria Katarina Albrich
+    sex: F
+    birth: { date: 1743-06-14 }
+    death: { date: 1802 }
+    parents: [50]             # Lorenz Albrich, Johanns
+    spouse: 26                # Christian Hämmerle
+
+  - id: 28
+    name: Martin Hämmerle
+    sex: M
+    birth: { date: 1706-07-22, place: Dornbirn }
+    death: { date: 1755-03-02, place: Dornbirn }
+    parents: [30, 31]         # Christian Hämmerle, Anna Brüggeler
+    spouse: 29                # Anna Schwendinger
+
+  - id: 29
+    name: Anna Schwendinger
+    sex: F
+    birth: { date: 1708-02-07, place: Dornbirn }
+    death: { date: 1757-02-16, place: Dornbirn }
+    spouse: 28                # Martin Hämmerle
+
+  - id: 30
+    name: Christian Hämmerle
+    sex: M
+    birth: { date: 1672 }
+    death: { date: 1746 }
+    parents: [32, 33]         # Martin Hämmerle, Eva Diem
+    spouse: 31                # Anna Brüggeler
+
+  - id: 31
+    name: Anna Brüggeler
+    sex: F
+    birth: { date: 1680 }
+    death: { date: 1753 }
+    parents: [34, 35]         # Agatha Drexel, Thomas Brüggeler
+    spouse: 30                # Christian Hämmerle
+
+  - id: 32
+    name: Martin Hämmerle
+    sex: M
+    birth: { date: 1625 }
+    spouse: 33                # Eva Diem
+
+  - id: 33
+    name: Eva Diem
+    sex: F
+    spouse: 32                # Martin Hämmerle
+
+  - id: 34
+    name: Agatha Drexel
+    sex: F
+    spouse: 35                # Thomas Brüggeler
+
+  - id: 35
+    name: Thomas Brüggeler
+    sex: M
+    spouse: 34                # Agatha Drexel
+
+  - id: 36
+    name: Josef Bartholomäus Moosmann
+    sex: M
+    spouse: 37                # Maria Margaretha Nalter
+
+  - id: 37
+    name: Maria Margaretha Nalter
+    sex: F
+    spouse: 36                # Josef Bartholomäus Moosmann
+
+  - id: 38
+    name: Johann Georg Amann
+    sex: M
+    birth: { date: 1730 }
+    parents: [40, 41]         # Johann Georg Amann, Katharina Burtscher
+    spouse: 39                # Catherine Maerck
+
+  - id: 39
+    name: Catherine Maerck
+    sex: F
+    birth: { date: 1735 }
+    death: { date: 1813 }
+    spouse: 38                # Johann Georg Amann
+
+  - id: 40
+    name: Johann Georg Amann
+    sex: M
+    spouse: 41                # Katharina Burtscher
+
+  - id: 41
+    name: Katharina Burtscher
+    sex: F
+    spouse: 40                # Johann Georg Amann
+
+  - id: 42
+    name: Johann Jacob Klien
+    sex: M
+    spouse: 43                # Mary Agatha Schnetzer
+
+  - id: 43
+    name: Mary Agatha Schnetzer
+    sex: F
+    spouse: 42                # Johann Jacob Klien
+
+  - id: 44
+    name: Josef Schwendinger
+    sex: M
+    parents: [46, 47]         # Sebastian Schwendinger, Katharina Kaufmann
+    spouse: 45                # Anna Maria Feurstein
+
+  - id: 45
+    name: Anna Maria Feurstein
+    sex: F
+    spouse: 44                # Josef Schwendinger
+
+  - id: 46
+    name: Sebastian Schwendinger
+    sex: M
+    spouse: 47                # Katharina Kaufmann
+
+  - id: 47
+    name: Katharina Kaufmann
+    sex: F
+    spouse: 46                # Sebastian Schwendinger
+
+  - id: 48
+    name: Anton Spiegel
+    sex: M
+    birth: { date: 1724 }
+    spouse: 49                # Maria Katarina Feurstein Konnado
+
+  - id: 49
+    name: Maria Katarina Feurstein Konnado
+    sex: F
+    birth: { date: 1731 }
+    spouse: 48                # Anton Spiegel
+
+  - id: 50
+    name: Lorenz Albrich, Johanns
+    sex: M
+
+  - id: 51
+    name: Kresenzia Hämmerle
+    sex: F
+    birth: { date: 1863-07-11 }
+    parents: [6, 10]          # Katarina Linder, Josef Hämmerle
+
+  - id: 52
+    name: Josef Moosman
+    sex: M
+    birth: { date: 1897-05-29, place: Dornbirn }
+    death: { date: 1918-06-15 }
+    parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+    bio: >-
+      Décédé jeune pendant la Première Guerre mondiale. Voir Bernard Poclet pour plus de détails.
+
+  - id: 53
+    name: Katarina Moosman
+    sex: F
+    birth: { date: 1896-06-12, place: Dornbirn }
+    death: { date: 1926-01-20 }
+    parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+
+  - id: 54
+    name: Adolf Moosman
+    sex: M
+    birth: { date: 1900-01-03, place: Dornbirn }
+    death: { date: 1946-01-02, place: Dornbirn }
+    parents: [4, 5]           # Karolina Hämmerle, Johann Kaspar Moosmann
+    spouse: 55                # Aloisia Frei
+
+  - id: 55
+    name: Aloisia Frei
+    sex: F
+    spouse: 54                # Adolf Moosman
+
+  - id: 56
+    name: Rosa Josefa Moosman
+    sex: F
+    birth: { date: 1926-04-10, place: Dornbirn }
+    parents: [54, 55]         # Adolf Moosman, Aloisia Frei
+
+  - id: 57
+    name: Josef Moosman
+    sex: M
+    birth: { date: 1930-08-03, place: Dornbirn }
+    death: { date: 2013-03-19, place: Dornbirn }
+    parents: [54, 55]         # Adolf Moosman, Aloisia Frei
+    # 1955 : Klara Maria Kilga — était noté dans « moves », mais ce n'est pas un lieu (mariage ?)
+
+  - id: 58
+    name: Reinelde Moosman
+    sex: F
+    birth: { date: 1920-11-13, place: Dornbirn }
+    parents: [53]             # Katarina Moosman
+
+  - id: 59
+    name: Leatitia Poclet
+    sex: F
+    birth: { date: 1973-03-06, place: La Tronche }
+    parents: [1, 8]           # Bernard Poclet, Jeannine Désormeau
+    spouse: 60                # Salvatore Giandoriggio
+    residence: Commelle
+    moves:
+      - { 1979: Vif }
+      - { 1991: Moirans }
+      - { 1999: Chambaran }
+      - { 2011: Viriville }
+      - { 2013: Commelle }
+
+  - id: 60
+    name: Salvatore Giandoriggio
+    sex: M
+    birth: { date: 1957-02-20, place: Reggio Calabria }
+    spouse: 59                # Leatitia Poclet
+    residence: Uriage-les-Bains
+    moves:
+      - { 1991: Moirans }
+      - { 1999: Chambaran }
+      - { 2011: Viriville }
+      - { 2013: Commelle }
+      - { 2016: Cannes }
+      - { 2017: Uriage-les-Bains }
+
+  - id: 61
+    name: Alexandra Poclet
+    sex: F
+    birth: { date: 1976-05-30, place: Grenoble }
+    parents: [1, 8]           # Bernard Poclet, Jeannine Désormeau
+    spouse: 62                # Frédéric Bronda
+    residence: Le Gua
+    moves: [{ 1979: Vif }, { 2007: Le Gua }]
+
+  - id: 62
+    name: Frédéric Bronda
+    sex: M
+    birth: { date: 1974-04-18, place: Grenoble }
+    spouse: 61                # Alexandra Poclet
+    residence: Le Gua
+
+  - id: 63
+    name: Thomas Bronda
+    sex: M
+    birth: { date: 2007-02-23, place: Saint-Martin-d'Hères }
+    parents: [61, 62]         # Alexandra Poclet, Frédéric Bronda
+    residence: Le Gua
+
+  - id: 64
+    name: Tristan Giandoriggio
+    sex: M
+    birth: { date: 2000-02-29, place: Voiron }
+    parents: [59, 60]         # Leatitia Poclet, Salvatore Giandoriggio
+    residence: Montrouge
+    moves:
+      - { 2000: Chambaran }
+      - { 2011: Viriville }
+      - { 2013: Commelle }
+      - { 2019: Montpellier }
+      - { 2024: Montrouge }
+
+  - id: 65
+    name: Elena Giandoriggio
+    sex: F
+    birth: { date: 2003-09-28, place: Voiron }
+    parents: [59, 60]         # Leatitia Poclet, Salvatore Giandoriggio
+    residence: Montpellier
+    moves:
+      - { 2003: Chambaran }
+      - { 2011: Viriville }
+      - { 2013: Commelle }
+      - { 2021: Nice }
+      - { 2023: Montpellier }
+
+  - id: 66
+    name: Antonine Léa Robin
+    sex: F
+    birth: { date: 1926-08-17, place: Gillonnay }
+    death: { date: 2019-03-24, place: La Côte-Saint-André }
+    spouse: 67                # Fernand Désormeau
+
+  - id: 67
+    name: Fernand Désormeau
+    sex: M
+    birth: { date: 1923-05-14, place: La Côte-Saint-André }
+    death: { date: 1990-04-06, place: La Côte-Saint-André }
+    spouse: 66                # Marie-Antonine Robin
