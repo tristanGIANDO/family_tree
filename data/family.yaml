@@ -576,6 +576,7 @@ people:
     residence: La Côte-Saint-André
 
   - id: 69
-    name: Frédéric Désormeau
+    name: Frédéric Valentini
+    sex: M
     parents: [68]             # Françoise Désormeau
     residence: La Côte-Saint-André
