@@ -19,7 +19,7 @@ export function escapeHTML(s) {
 }
 
 /** Une valeur vide, « - » ou « ? » signifie « inconnu ». */
-const known = v => (v == null || ['', '-', '?'].includes(String(v).trim()) ? null : v);
+export const known = v => (v == null || ['', '-', '?'].includes(String(v).trim()) ? null : v);
 
 /** Accepte 1898, "1898", "1898-05" ou "1898-05-06". `end` place une année seule en fin d'année. */
 function parseDate(value, end = false) {
@@ -72,7 +72,7 @@ export function lifeLabel(p) {
  */
 const defaultPhotos = { M: 'assets/portrait-homme.svg', F: 'assets/portrait-femme.svg', other: 'assets/portrait.svg' };
 
-function readSex(value) {
+export function readSex(value) {
   const s = String(value ?? '').trim().toLowerCase();
   if (/^(m|h|homme|masculin|male)$/.test(s)) return 'M';
   if (/^(f|femme|féminin|feminin|female)$/.test(s)) return 'F';
@@ -118,7 +118,7 @@ function splitName(raw) {
 }
 
 /** Étapes de vie : [{ 1979: Vif }, …], { 1979: Vif, 1991: Moirans } ou [{ year: 1979, place: Vif }, …]. */
-function readMoves(raw) {
+export function readMoves(raw) {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? [raw] : [];
   return list.flatMap(m => {
     if (!m || typeof m !== 'object') return [];
@@ -172,6 +172,60 @@ async function findPhotos(people) {
 
 const PARTICLES = new Set(['de', 'du', 'des', "d'", 'le', 'la', 'von', 'van', 'der', 'den', 'zu']);
 
+// ─── Brouillon ──────────────────────────────────────────────────────────────
+//
+// Les fiches modifiées depuis la page restent dans le navigateur du visiteur
+// (localStorage) et s'appliquent par-dessus le fichier publié, jusqu'à ce que
+// celui-ci les contienne à son tour.
+
+const DRAFT_KEY = 'famille-brouillon';
+
+export function readDraft() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    if (d && typeof d === 'object') return { edits: d.edits ?? {}, places: d.places ?? {} };
+  } catch { /* stockage indisponible ou brouillon illisible */ }
+  return { edits: {}, places: {} };
+}
+
+export function writeDraft(draft) {
+  try {
+    if (Object.keys(draft.edits).length) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    else localStorage.removeItem(DRAFT_KEY);
+  } catch { /* stockage indisponible */ }
+}
+
+/** Forme d'une fiche indépendante de l'ordre des champs et du type des valeurs (1832 ou "1832"). */
+export function canon(v) {
+  if (v == null) return null;
+  if (Array.isArray(v)) return v.map(canon);
+  if (typeof v === 'object') return Object.fromEntries(Object.keys(v).sort().map(k => [k, canon(v[k])]));
+  return String(v);
+}
+
+function applyDraft(raw) {
+  const draft = readDraft();
+  const upstream = new Map((raw.people ?? []).filter(r => r && r.id != null).map(r => [String(r.id), r]));
+  let stale = false;
+  // Une fiche que le fichier publié a changée depuis (modification intégrée, ou autre) n'est plus à jour.
+  for (const [id, edit] of Object.entries(draft.edits)) {
+    if (JSON.stringify(canon(upstream.get(id))) !== JSON.stringify(edit.base ?? null)) {
+      delete draft.edits[id];
+      stale = true;
+    }
+  }
+  for (const name of Object.keys(draft.places)) {
+    if (name in (raw.places ?? {})) { delete draft.places[name]; stale = true; }
+  }
+  if (stale) writeDraft(draft);
+
+  const people = (raw.people ?? []).map(r => (r && r.id != null && draft.edits[String(r.id)]?.record) || r);
+  for (const [id, edit] of Object.entries(draft.edits)) if (!upstream.has(id)) people.push(edit.record);
+  const places = { ...(raw.places ?? {}) };
+  for (const [name, coords] of Object.entries(draft.places)) if (coords) places[name] = coords;
+  return { data: { ...raw, people, places }, upstream, edited: new Set(Object.keys(draft.edits)) };
+}
+
 function normalize(raw) {
   const places = new Map();
   for (const [name, coords] of Object.entries(raw.places ?? {})) {
@@ -206,7 +260,7 @@ function normalize(raw) {
     const alive = !hasDeath && !tooOld;
 
     const person = {
-      id, index, firstName, lastName, alias,
+      id, index, firstName, lastName, alias, raw: r,
       sex: readSex(r.sex ?? r.gender ?? r.sexe),
       name: [firstName, lastName].filter(Boolean).join(' '),
       initials: ((firstName[0] ?? '') + (lastName.replace(/^(de|du|von|van|le|la)\s+/i, '')[0] ?? '')).toUpperCase(),
@@ -297,7 +351,12 @@ export async function loadFamily(url = 'data/family.yaml') {
   } catch (err) {
     throw new Error(`Erreur de syntaxe dans ${url} : ${err.message}`);
   }
-  const family = normalize(raw ?? {});
+  raw ??= {};
+  const { data, upstream, edited } = applyDraft(raw);
+  const family = normalize(data);
+  // Le fichier tel qu'il est publié, pour pouvoir en produire une version modifiée.
+  family.source = { text, raw, byId: upstream };
+  for (const p of family.people) p.edited = edited.has(p.id);
   // « defaultPhoto: chemin » remplace les trois portraits ; « defaultPhoto: { M: …, F: … } » un par un.
   const custom = raw?.defaultPhoto;
   if (custom && typeof custom === 'object') {

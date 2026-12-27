@@ -13,6 +13,18 @@ All the data lives in [data/family.yaml](data/family.yaml). The fields are docum
 
 Photos go in `photos/`, named after the person's number (`photos/12.jpg`). Keep them around 800 px.
 
+## Suggesting changes from the website
+
+Anyone can edit a card or add a person on the live site, without access to this repository:
+
+1. Open a card, then choose "Modifier cette fiche" or "Ajouter une personne".
+2. Save. The change shows up immediately, but only in that browser.
+3. Click "Télécharger family.yaml" and send the file, with any new photos, to the maintainer.
+
+To publish, the maintainer replaces `data/family.yaml` with the file received, adds the photos and commits. Only the edited cards differ from the original, so `git diff` shows exactly what changed.
+
+Two files sent by different people do not merge on their own: publish one before asking for the next.
+
 ## Credits
 
 [Leaflet](https://leafletjs.com/) and [js-yaml](https://github.com/nodeca/js-yaml) are bundled in `vendor/`. Country outlines come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).

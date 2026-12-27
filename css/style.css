@@ -240,7 +240,7 @@ a { color: inherit; }
 .panel-bio {
   margin: 28px 0 0;
   font-family: var(--serif); font-size: 19.5px; line-height: 1.55; color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: pretty; white-space: pre-line;
 }
 .panel-bio::first-letter { font-size: 1.9em; line-height: .8; padding-right: 2px; color: var(--accent); }
 
@@ -271,6 +271,69 @@ a { color: inherit; }
 /* La navigation se décale pour ne pas passer sous la fiche. */
 @media (min-width: 800px) {
   .panel-open .tabs { transform: translateX(calc(-1 * var(--panel-w) - 8px)); }
+}
+
+/* ─── Modification des fiches ────────────────────────────────────────────── */
+
+.btn-primary, .btn-quiet {
+  padding: 10px 18px; border-radius: 999px;
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { background: #000; }
+.btn-primary:disabled { opacity: .6; cursor: progress; }
+.btn-quiet { border: 1px solid var(--line); color: var(--ink-soft); }
+.btn-quiet:hover { border-color: var(--ink-soft); color: var(--ink); }
+
+.panel-edited { margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; }
+.panel-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 22px; }
+.panel-tools button { font-size: 12px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.panel-tools button:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+.edit { display: grid; gap: 18px; }
+.edit-title { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.1; }
+.edit-note { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+.edit-field, .edit-group { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.edit-field > span, .edit-group legend { padding: 0; margin-bottom: 7px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.edit-field > span { margin-bottom: 0; }
+.edit small { letter-spacing: 0; text-transform: none; font-size: 11.5px; }
+.edit input:not([type="checkbox"]), .edit select, .edit textarea {
+  width: 100%; min-width: 0; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font: inherit; font-size: 14px; color: var(--ink);
+}
+.edit textarea { resize: vertical; line-height: 1.5; }
+.edit input:focus, .edit select:focus, .edit textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.edit-row { display: flex; gap: 8px; align-items: center; }
+.edit-row .date { flex: 0 0 46%; }
+.edit-row .short { flex: 0 0 92px; }
+[data-rows] { display: grid; gap: 7px; }
+[data-rows]:empty { display: none; }
+.row-remove { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); }
+.row-remove:hover { background: var(--paper-sunk); color: var(--ink); }
+.edit-add { justify-self: start; font-size: 12.5px; color: var(--accent); }
+.edit-add:hover { text-decoration: underline; }
+.edit-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-soft); }
+.edit-error { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--accent-soft); color: #7c3a22; font-size: 13px; }
+.edit-actions { display: flex; gap: 10px; }
+.edit-revert { justify-self: start; font-size: 12.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.edit-revert:hover { color: var(--accent); }
+
+/* Modifications en attente */
+.editbar {
+  position: fixed; left: 50%; top: 84px; z-index: 1050; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px);
+  padding: 7px 8px 7px 20px; border-radius: 999px;
+  background: rgba(251, 249, 244, .94); border: 1px solid var(--accent-soft);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-float);
+  font-size: 13px;
+}
+.editbar-text { color: var(--ink-soft); }
+.editbar-text strong { font-weight: 500; color: var(--accent); }
+@media (min-width: 800px) {
+  .panel-open .editbar { left: calc((100vw - var(--panel-w) - 32px) / 2); }
 }
 
 /* ─── Carte ──────────────────────────────────────────────────────────────── */
@@ -425,6 +488,8 @@ a { color: inherit; }
   .panel-scroll { padding: 40px 26px 28px; }
   .avatar-xl { width: 112px; height: 112px; font-size: 112px; }
   .panel-name { font-size: 33px; }
+
+  .editbar { top: 62px; flex-wrap: wrap; justify-content: center; border-radius: 22px; padding: 10px 14px; text-align: center; }
 
   .timeline { bottom: 22px; padding: 12px 16px 10px; }
   .tl-row { gap: 12px; }
