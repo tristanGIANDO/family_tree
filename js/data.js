@@ -71,6 +71,10 @@ export function lifeLabel(p) {
  * les femmes (champ « sex »), un neutre sinon. Modifiables via « defaultPhoto ».
  */
 const defaultPhotos = { M: 'assets/portrait-homme.svg', F: 'assets/portrait-femme.svg', other: 'assets/portrait.svg' };
+// Fiches pas encore vérifiées (« verified: false ») : mêmes silhouettes, autres couleurs.
+const unverifiedPhotos = {
+  M: 'assets/portrait-homme-a-verifier.svg', F: 'assets/portrait-femme-a-verifier.svg', other: 'assets/portrait-a-verifier.svg',
+};
 
 export function readSex(value) {
   const s = String(value ?? '').trim().toLowerCase();
@@ -80,7 +84,8 @@ export function readSex(value) {
 }
 
 export function avatarHTML(p, extraClass = '') {
-  const fallback = defaultPhotos[p.sex] ?? defaultPhotos.other;
+  const set = p.unverified ? unverifiedPhotos : defaultPhotos;
+  const fallback = set[p.sex] ?? set.other;
   return `<span class="avatar ${extraClass}" data-initials="${escapeHTML(p.initials)}">` +
     `<img src="${escapeHTML(p.photo ?? fallback)}" data-default="${escapeHTML(fallback)}" alt="" draggable="false" loading="lazy"></span>`;
 }
@@ -290,6 +295,9 @@ function normalize(raw) {
       name: [firstName, lastName].filter(Boolean).join(' '),
       initials: ((firstName[0] ?? '') + (lastName.replace(/^(de|du|von|van|le|la)\s+/i, '')[0] ?? '')).toUpperCase(),
       photo: known(r.photo) != null ? String(r.photo) : null,
+      unverified: /^(false|no|non)$/i.test(String(r.verified ?? '').trim()),
+      remarkable: /^(true|yes|oui)$/i.test(String(r.remarkable ?? '').trim()),
+      sources: [].concat(r.source ?? r.sources ?? []).map(s => String(s).trim()).filter(s => known(s) != null),
       bio: known(r.bio) != null ? String(r.bio).trim() : '',
       birth: { date: birthDate, ...place(r.birth?.place) },
       death: alive ? null : { date: parseDate(r.death?.date, true), ...place(r.death?.place) },
@@ -346,6 +354,38 @@ function normalize(raw) {
   for (const p of people) {
     delete p._parents;
     delete p._partners;
+  }
+  // Époux apparentés (mariages entre cousins, même éloignés) : on retient leurs
+  // ancêtres communs les plus proches (« kin ») et on marque les filiations qui
+  // relient chacun des deux à ces ancêtres (« kinLine »), colorées dans l'arbre.
+  const ancestors = new Map();
+  const ancestorsOf = (p, seen = new Set()) => {
+    if (ancestors.has(p)) return ancestors.get(p);
+    const set = new Set();
+    if (!seen.has(p)) {
+      seen.add(p);
+      for (const parent of p.parents) {
+        set.add(parent);
+        for (const a of ancestorsOf(parent, seen)) set.add(a);
+      }
+    }
+    ancestors.set(p, set);
+    return set;
+  };
+  for (const p of people) {
+    for (const partner of p.partners) {
+      if (partner.index < p.index) continue;
+      const [mine, theirs] = [ancestorsOf(p), ancestorsOf(partner)];
+      if (mine.has(partner) || theirs.has(p)) continue;
+      const common = [...mine].filter(a => theirs.has(a));
+      if (!common.length) continue;
+      const nearest = common.filter(a => !common.some(o => o !== a && ancestorsOf(o).has(a)));
+      (p.kin ??= new Map()).set(partner, nearest);
+      (partner.kin ??= new Map()).set(p, nearest);
+      for (const c of new Set([p, partner, ...mine, ...theirs])) {
+        if (!common.includes(c) && common.some(a => ancestorsOf(c).has(a))) c.kinLine = true;
+      }
+    }
   }
   const byBirth = (a, b) => (a.birth.date?.t ?? Infinity) - (b.birth.date?.t ?? Infinity) || a.index - b.index;
   for (const p of people) p.children.sort(byBirth);

@@ -28,3 +28,5 @@ Two files sent by different people do not merge on their own: publish one before
 ## Credits
 
 [Leaflet](https://leafletjs.com/) and [js-yaml](https://github.com/nodeca/js-yaml) are bundled in `vendor/`. Country outlines come from [Natural Earth](https://www.naturalearthdata.com/) (public domain).
+
+Part of the Vorarlberg ancestry (Dornbirn, Mellau) comes from [wer-wir-waren. Historische Personendatenbank Vorarlberg](https://www.wer-wir-waren.at/) — Stadtarchiv Dornbirn (Dornbirner Familienbuch) and Bregenzerwald Archiv (data by Gottfried Winkel, Mellau baptism registers) — used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

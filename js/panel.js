@@ -12,6 +12,21 @@ function fact(label, main, place, note) {
   </div>`;
 }
 
+/** Source de la fiche : un lien quand c'est une adresse, le texte tel quel sinon. */
+function sourceFact(p) {
+  if (!p.sources.length) return '';
+  const items = p.sources.map(s => {
+    if (!/^https?:\/\//i.test(s)) return escapeHTML(s);
+    let host = s;
+    try { host = new URL(s).hostname.replace(/^www\./, ''); } catch { /* adresse gardée telle quelle */ }
+    return `<a href="${escapeHTML(s)}" target="_blank" rel="noopener">${escapeHTML(host)}<span aria-hidden="true"> ↗</span></a>`;
+  });
+  return `<div class="fact">
+    <dt>${items.length > 1 ? 'Sources' : 'Source'}</dt>
+    <dd class="fact-source">${items.join('<br>')}</dd>
+  </div>`;
+}
+
 function chips(label, persons) {
   if (!persons.length) return '';
   return `<div class="relation">
@@ -56,13 +71,16 @@ function render(p, link) {
         <h2 class="panel-name">${escapeHTML(p.firstName)} <span>${escapeHTML(p.lastName)}</span></h2>
         ${p.alias ? `<p class="panel-alias">${escapeHTML(p.alias)}</p>` : ''}
         <p class="panel-life">${escapeHTML(lifeLabel(p).replace('–', '—'))}</p>
+        ${p.remarkable ? '<p class="panel-remarkable">Histoire remarquable</p>' : ''}
+        ${p.unverified ? '<p class="panel-unverified">Fiche à vérifier</p>' : ''}
         ${p.edited ? '<p class="panel-edited">Fiche modifiée, pas encore publiée</p>' : ''}
       </header>
-      <dl class="facts">${facts.join('')}</dl>
-      ${p.bio ? `<p class="panel-bio">${escapeHTML(p.bio)}</p>` : ''}
+      <dl class="facts">${facts.join('')}${sourceFact(p)}</dl>
+      ${p.bio ? `<div class="panel-bio">${p.bio.split(/\n+/).filter(s => s.trim()).map(s => `<p>${escapeHTML(s)}</p>`).join('')}</div>` : ''}
       <section class="relations">
         ${chips('Parents', p.parents)}
         ${chips(p.partners.length > 1 ? 'Mariages avec' : 'Mariage avec', p.partners)}
+        ${[...p.kin ?? []].map(([partner, shared]) => chips(`Ancêtres communs avec ${escapeHTML(partner.firstName || partner.name)}`, shared)).join('')}
         ${chips('Frères et sœurs', siblings)}
         ${chips('Enfants', p.children)}
       </section>

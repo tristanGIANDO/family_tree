@@ -103,6 +103,16 @@ function buildForest(units) {
       u.downs.forEach(e => visit(e, 'down'));
       u.ups.forEach(e => visit(e, 'up'));
     }
+    // Un ancêtre commun à deux branches de longueurs différentes (mariages entre
+    // cousins éloignés) remonte jusqu'à se trouver au-dessus de tous ses enfants.
+    for (let moved = true, guard = 0; moved && guard < 1000; guard++) {
+      moved = false;
+      for (const u of group) {
+        for (const e of u.ups) {
+          if (e.unit.gen >= u.gen) { e.unit.gen = u.gen - 1; moved = true; }
+        }
+      }
+    }
     const top = Math.min(...group.map(u => u.gen));
     group.forEach(u => { u.gen -= top; });
     roots.push(root);
@@ -215,7 +225,14 @@ function layoutBlock(u) {
     center = nearest(real, rowOf(u), center);
     items.forEach(it => { it.dx -= center; });
   }
-  const acc = addOcc(addOcc(new Map(), real, -center), rowOf(u));
+  // Un enfant placé plusieurs lignes plus bas : la colonne par où descend son trait reste libre.
+  const stems = new Map();
+  for (const it of items) {
+    for (let g = u.gen + 1; g < (it.slot ?? it.unit).gen; g++) {
+      addOcc(stems, new Map([[g, [[it.anchor - NODE_W / 2, it.anchor + NODE_W / 2]]]]));
+    }
+  }
+  const acc = addOcc(addOcc(addOcc(new Map(), real, -center), rowOf(u)), stems);
   if (slot) addOcc(acc, rowOf(slot.slot, slot.dx));
   if (u.from?.kind === 'above') {
     // Place réservée aux parents par lesquels on arrive, juste au-dessus de leur enfant.
@@ -247,7 +264,7 @@ function layoutBlock(u) {
     addOcc(acc, k.unit.occ, k.dx);
   }
 
-  u.occ = addOcc(addOcc(new Map(), real, -center), rowOf(u));
+  u.occ = addOcc(addOcc(addOcc(new Map(), real, -center), rowOf(u)), stems);
   ups.forEach(k => addOcc(u.occ, k.unit.occ, k.dx));
   u.slotX = slot ? slot.dx : 0;
   u.placed = [...items.filter(it => !it.slot), ...ups].map(k => ({ unit: k.unit, dx: k.dx }));
@@ -312,7 +329,8 @@ function buildLinks(family, units) {
         if (j <= i) continue;
         const [a, b] = [u.members[i], partner];
         const pad = j - i === 1 ? AVATAR / 2 + 7 : 0;
-        paths.push({ d: `M${a.x + pad},${cy(a)}H${b.x - pad}`, cls: 'link couple', ids: [a.id, b.id] });
+        const cls = a.kin?.has(b) ? 'link couple cousin' : 'link couple';
+        paths.push({ d: `M${a.x + pad},${cy(a)}H${b.x - pad}`, cls, ids: [a.id, b.id] });
       }
     }
   }
@@ -342,12 +360,14 @@ function buildLinks(family, units) {
     for (const child of f.children) {
       paths.push({
         d: elbow(f.from.x, f.from.y, child.x, child.y - 9, busY),
-        cls: 'link descent',
+        cls: child.kinLine ? 'link descent cousin' : 'link descent',
         ids: [...f.parents.map(p => p.id), child.id],
       });
     }
   }
-  return paths;
+  // Les traits colorés (époux apparentés) passent au-dessus des autres.
+  const cousin = l => l.cls.endsWith('cousin');
+  return [...paths.filter(l => !cousin(l)), ...paths.filter(cousin)];
 }
 
 // ─── Rendu ──────────────────────────────────────────────────────────────────
@@ -363,7 +383,7 @@ function renderTree(family, canvas) {
       ${links.map(l => `<path class="${l.cls}" d="${l.d}" data-ids="${escapeHTML(l.ids.join(' '))}"/>`).join('')}
     </svg>
     ${family.people.map(p => `
-      <button class="person" data-id="${escapeHTML(p.id)}"
+      <button class="person${p.remarkable ? ' remarkable' : ''}" data-id="${escapeHTML(p.id)}"
               style="left:${p.x - NODE_W / 2}px; top:${p.y}px; width:${NODE_W}px; --gen:${p.gen}">
         ${avatarHTML(p)}
         <span class="person-name">${escapeHTML(p.firstName)}<small>${escapeHTML(p.lastName)}</small></span>
@@ -376,7 +396,7 @@ function renderTree(family, canvas) {
 
 function createViewport(viewport, canvas, size) {
   const view = { x: 0, y: 0, k: 1 };
-  const MIN_K = 0.12, MAX_K = 2.5, HOME_K = 0.55;
+  const MIN_K = 0.03, MAX_K = 2.5, HOME_K = 0.55;
   const apply = () => { canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; };
 
   function animate() {
@@ -521,6 +541,11 @@ async function main() {
   const nav = createViewport(viewport, canvas, size);
   const nodes = new Map([...canvas.querySelectorAll('.person')].map(el => [el.dataset.id, el]));
   const paths = [...canvas.querySelectorAll('.link')];
+  const legend = [
+    family.people.some(p => p.remarkable) && '<span><i class="ring"></i>Histoire remarquable</span>',
+    paths.some(path => path.classList.contains('cousin')) && '<span><i></i>Époux apparentés (cousins)</span>',
+  ].filter(Boolean);
+  if (legend.length) document.body.insertAdjacentHTML('beforeend', `<p class="legend">${legend.join('')}</p>`);
 
   function highlight(p) {
     const kin = p ? relatives(p) : null;
