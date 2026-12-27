@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-map">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-title" data-title></span>
+      <span class="brand-sub" data-subtitle></span>
+    </a>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html">Arbre</a>
+      <a href="carte.html" class="active" aria-current="page">Carte</a>
+    </nav>
+  </header>
+
+  <main id="map" class="map"></main>
+
+  <section class="timeline" aria-label="Ligne du temps">
+    <div class="tl-info">
+      <p id="tl-event" class="tl-event" aria-live="off"></p>
+      <p id="tl-count" class="tl-count"></p>
+    </div>
+    <div class="tl-row">
+      <button id="tl-play" class="tl-play" aria-label="Lecture">
+        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></svg>
+      </button>
+      <output id="tl-year" class="tl-year" for="tl-scrub"></output>
+      <div class="tl-track">
+        <input id="tl-scrub" type="range" step="any" aria-label="Année">
+        <div id="tl-ticks" class="tl-ticks" aria-hidden="true"></div>
+      </div>
+      <button id="tl-speed" class="tl-speed" aria-label="Vitesse de lecture">×1</button>
+    </div>
+  </section>
+
+  <script src="vendor/js-yaml.min.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script type="module" src="js/map.js"></script>
+</body>
+</html>
