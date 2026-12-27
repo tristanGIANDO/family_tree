@@ -128,13 +128,15 @@ export function readMoves(raw) {
 }
 
 /**
- * Photos déposées dans photos/ et nommées d'après l'identifiant de la personne
- * (photos/12.jpg → personne 12), sans avoir à les déclarer dans le fichier.
+ * Photos déposées dans photos/ et nommées d'après l'identifiant de la personne,
+ * sans avoir à les déclarer dans le fichier : photos/12.jpg est le portrait de
+ * la personne 12, photos/12-2.jpg, photos/12-3.jpg… ses autres photos.
+ * Remplit `p.photos` (portrait en premier) et `p.photo`.
  */
 async function findPhotos(people) {
-  const missing = people.filter(p => !p.photo);
-  if (!missing.length) return;
-  const found = new Map();
+  const EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+  const ids = new Set(people.map(p => p.id));
+  const found = new Map();          // id → [[rang, url], …]
   let listed = false;
   try {
     // Le serveur local renvoie la liste des fichiers du dossier.
@@ -144,30 +146,53 @@ async function findPhotos(people) {
     for (const [, href] of html.matchAll(/href="([^"?#]+)"/g)) {
       const file = decodeURIComponent(href.split('/').pop());
       const m = file.match(/^(.+)\.(jpe?g|png|webp|gif|avif)$/i);
-      if (m) found.set(m[1], `photos/${encodeURIComponent(file)}`);
+      if (!m) continue;
+      // « 12-3 » : troisième photo de la personne 12 — sauf si quelqu'un porte cet identifiant.
+      const extra = ids.has(m[1]) ? null : m[1].match(/^(.+)-(\d+)$/);
+      const [id, rank] = extra ? [extra[1], Number(extra[2])] : [m[1], 1];
+      if (!found.has(id)) found.set(id, []);
+      found.get(id).push([rank, `photos/${encodeURIComponent(file)}`]);
     }
   } catch { /* pas de liste : on essaie les noms un à un ci-dessous */ }
+
+  let byId = {};
   if (found.size || listed) {
-    for (const p of missing) p.photo = found.get(p.id) ?? null;
-    return;
+    for (const [id, list] of found) byId[id] = list.sort((a, b) => a[0] - b[0]).map(([, url]) => url);
+  } else {
+    // Hébergement qui ne liste pas les dossiers (GitHub Pages…) : on essaie les
+    // extensions courantes, une fois par visite — le résultat est gardé pour l'autre page.
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('famille-photos-2')); } catch { /* stockage indisponible */ }
+    if (!cached) {
+      cached = {};
+      const probe = async stem => {
+        for (const ext of EXTENSIONS) {
+          const url = `photos/${encodeURIComponent(stem)}.${ext}`;
+          try { if ((await fetch(url, { method: 'HEAD' })).ok) return url; } catch { /* extension suivante */ }
+        }
+        return null;
+      };
+      await Promise.all(people.map(async p => {
+        const list = [];
+        const main = await probe(p.id);
+        if (main) list.push(main);
+        // Les photos suivantes sont numérotées sans trou : on s'arrête à la première absente.
+        for (let n = 2; (main || p.photo) && n <= 30; n++) {
+          const url = await probe(`${p.id}-${n}`);
+          if (!url) break;
+          list.push(url);
+        }
+        if (list.length) cached[p.id] = list;
+      }));
+      try { sessionStorage.setItem('famille-photos-2', JSON.stringify(cached)); } catch { /* idem */ }
+    }
+    byId = cached;
   }
-  // Hébergement qui ne liste pas les dossiers (GitHub Pages…) : on essaie les
-  // extensions courantes, une fois par visite — le résultat est gardé pour l'autre page.
-  let cached = null;
-  try { cached = JSON.parse(sessionStorage.getItem('famille-photos')); } catch { /* stockage indisponible */ }
-  if (!cached) {
-    cached = {};
-    await Promise.all(missing.map(async p => {
-      for (const ext of ['jpg', 'jpeg', 'png', 'webp']) {
-        const url = `photos/${encodeURIComponent(p.id)}.${ext}`;
-        try {
-          if ((await fetch(url, { method: 'HEAD' })).ok) { cached[p.id] = url; return; }
-        } catch { /* extension suivante */ }
-      }
-    }));
-    try { sessionStorage.setItem('famille-photos', JSON.stringify(cached)); } catch { /* idem */ }
+  for (const p of people) {
+    // Une photo indiquée dans le fichier reste le portrait ; celles du dossier suivent.
+    p.photos = [...new Set([p.photo, ...(byId[p.id] ?? [])].filter(Boolean))];
+    p.photo = p.photos[0] ?? null;
   }
-  for (const p of missing) p.photo = cached[p.id] ?? null;
 }
 
 const PARTICLES = new Set(['de', 'du', 'des', "d'", 'le', 'la', 'von', 'van', 'der', 'den', 'zu']);

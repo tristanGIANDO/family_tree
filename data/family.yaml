@@ -13,7 +13,9 @@
 #               card, not in the tree.
 #    sex        M or F — picks the default portrait (man or woman)
 #    photo      not needed if the picture is in photos/ and named after the
-#               person's number (photos/12.jpg).
+#               person's number (photos/12.jpg). More pictures of the same
+#               person: photos/12-2.jpg, photos/12-3.jpg… (no gap in the
+#               numbers); they show in the person's card.
 #               Otherwise: a path or URL. Without a photo, a default portrait
 #               is shown.
 #    birth      { date, place }
@@ -141,6 +143,25 @@ people:
     moves:
       - { 1952: Grenoble }
     spouse: 2                 # Ilse Barbara Gassner
+    bio: >-
+      Refusant de voir son pays envahi en 1940, il quitte la région où il était
+      né, passe la ligne de démarcation et s'engage au deuxième régiment
+      d'artillerie de montagne à Grenoble.
+
+      Il participe à la Libération et rejoint le 93e R.A.M. Ce sera ensuite
+      l'Italie et l'Autriche.
+
+      En 1950, il sert en Indochine où il est rapatrié. Avec le 93, il part en
+      Tunisie puis continue la guerre d'Algérie.
+
+      Décoré de la médaille militaire et de bien d'autres décorations, il quitte
+      l'armée et occupe un poste de responsabilité au C.E.N.G.
+
+      En même temps, il prend les fonctions de trésorier de l'amicale des
+      anciens du 93.
+
+      Juste, courageux, de grande conscience professionnelle, il laisse à tous
+      le souvenir d'un homme de devoir et d'amitié.
 
   - id: 8
     name: Jeannine Désormeau

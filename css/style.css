@@ -204,6 +204,17 @@ a { color: inherit; }
 .photo-open:hover { transform: scale(1.04); }
 .photo-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; }
 
+/* Autres photos de la personne, sous le portrait */
+.panel-photos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.panel-photos button {
+  width: 54px; height: 54px; padding: 0; border: 0; border-radius: 8px; overflow: hidden;
+  background: var(--paper-sunk); box-shadow: 0 0 0 1px var(--line); cursor: zoom-in;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .2s;
+}
+.panel-photos button:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--ink-soft); }
+.panel-photos button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.panel-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 /* Photo en grand */
 .viewer {
   position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
@@ -213,8 +224,9 @@ a { color: inherit; }
 }
 .viewer[open] { display: grid; place-items: center; animation: viewer-in .25s ease-out; }
 .viewer::backdrop { background: none; }
+.viewer:focus { outline: none; }
 .viewer figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.viewer img { display: block; max-width: min(92vw, 1400px); max-height: calc(100vh - 150px); border-radius: 6px; box-shadow: 0 20px 70px rgba(0, 0, 0, .45); }
+.viewer img { display: block; max-width: min(92vw, 1400px); max-height: calc(100vh - 180px); border-radius: 6px; box-shadow: 0 20px 70px rgba(0, 0, 0, .45); }
 .viewer figcaption { font-family: var(--serif); font-size: 24px; font-weight: 500; text-align: center; }
 .viewer figcaption span { display: block; margin-top: 4px; font-size: 16px; font-style: italic; font-variant-numeric: lining-nums; opacity: .7; }
 .viewer-close {
@@ -222,7 +234,17 @@ a { color: inherit; }
   display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
   background: rgba(255, 255, 255, .12); color: inherit; cursor: pointer;
 }
-.viewer-close:hover { background: rgba(255, 255, 255, .22); }
+.viewer-close:hover, .viewer-nav:hover { background: rgba(255, 255, 255, .22); }
+.viewer figcaption small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: .12em; font-variant-numeric: tabular-nums; opacity: .6; }
+.viewer-nav {
+  position: absolute; top: 50%; width: 48px; height: 48px; margin-top: -24px;
+  display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .12); color: inherit; cursor: pointer;
+}
+.viewer-nav[hidden] { display: none; }
+.viewer-prev { left: 20px; }
+.viewer-next { right: 20px; }
+.viewer-nav:focus-visible, .viewer-close:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
 
 .panel-name { margin: 28px 0 0; font-family: var(--serif); font-size: 40px; font-weight: 500; line-height: 1; }
