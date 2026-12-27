@@ -49,8 +49,10 @@ function render(p, link) {
     <div class="panel-scroll">
       <header class="panel-head">
         ${p.photo
-          ? `<button class="photo-open" data-zoom aria-label="Agrandir la photo de ${escapeHTML(p.name)}">${avatarHTML(p, 'avatar-xl')}</button>`
+          ? `<button class="photo-open" data-zoom="0" aria-label="Agrandir la photo de ${escapeHTML(p.name)}">${avatarHTML(p, 'avatar-xl')}</button>`
           : avatarHTML(p, 'avatar-xl')}
+        ${p.photos.length > 1 ? `<div class="panel-photos" aria-label="Autres photos">${p.photos.slice(1).map((url, i) =>
+          `<button data-zoom="${i + 1}" aria-label="Photo ${i + 2} sur ${p.photos.length}"><img src="${escapeHTML(url)}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div>` : ''}
         <h2 class="panel-name">${escapeHTML(p.firstName)} <span>${escapeHTML(p.lastName)}</span></h2>
         ${p.alias ? `<p class="panel-alias">${escapeHTML(p.alias)}</p>` : ''}
         <p class="panel-life">${escapeHTML(lifeLabel(p).replace('–', '—'))}</p>
@@ -85,24 +87,66 @@ export function createPanel(family, { link, onOpen, onClose } = {}) {
   el.inert = true;
   document.body.append(el);
 
-  // Photo en grand : un clic sur le portrait de la fiche l'ouvre, un clic ou Échap la referme.
+  // Photos en grand : un clic sur une photo de la fiche l'ouvre, les flèches passent
+  // de l'une à l'autre, un clic ailleurs ou Échap referme.
+  const arrow = d => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const viewer = document.createElement('dialog');
   viewer.className = 'viewer';
+  viewer.tabIndex = -1;
   viewer.innerHTML = `
     <figure><img alt=""><figcaption></figcaption></figure>
-    <button class="viewer-close" aria-label="Fermer la photo">
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>`;
+    <button class="viewer-nav viewer-prev" data-step="-1" aria-label="Photo précédente">${arrow('M15 5l-7 7 7 7')}</button>
+    <button class="viewer-nav viewer-next" data-step="1" aria-label="Photo suivante">${arrow('M9 5l7 7-7 7')}</button>
+    <button class="viewer-close" aria-label="Fermer la photo">${arrow('M6 6l12 12M18 6L6 18')}</button>`;
   document.body.append(viewer);
-  viewer.addEventListener('click', () => viewer.close());
 
-  function showPhoto(p) {
+  let shown = { photos: [], index: 0, caption: '' };
+
+  function showPhoto(p, index = 0) {
     const life = lifeLabel(p).replace('–', '—');
-    viewer.querySelector('img').src = p.photo;
-    viewer.querySelector('img').alt = `Photo de ${p.name}`;
-    viewer.querySelector('figcaption').innerHTML = `${escapeHTML(p.name)}${life ? `<span>${escapeHTML(life)}</span>` : ''}`;
+    shown = {
+      photos: p.photos,
+      index: Math.min(Math.max(index, 0), p.photos.length - 1),
+      name: p.name,
+      caption: `${escapeHTML(p.name)}${life ? `<span>${escapeHTML(life)}</span>` : ''}`,
+    };
+    drawPhoto();
     viewer.showModal();
+    viewer.focus();             // le clavier va à la visionneuse, sans cerner un bouton
   }
+
+  function drawPhoto() {
+    const { photos, index, name, caption } = shown;
+    const many = photos.length > 1;
+    const img = viewer.querySelector('img');
+    img.src = photos[index];
+    img.alt = `Photo de ${name}`;
+    viewer.querySelector('figcaption').innerHTML = caption
+      + (many ? `<small>${index + 1} / ${photos.length}</small>` : '');
+    for (const b of viewer.querySelectorAll('.viewer-nav')) b.hidden = !many;
+    // La suivante est chargée d'avance pour passer de l'une à l'autre sans attente.
+    if (many) new Image().src = photos[(index + 1) % photos.length];
+  }
+
+  function stepPhoto(step) {
+    const n = shown.photos.length;
+    if (n < 2) return;
+    shown.index = (shown.index + step + n) % n;
+    drawPhoto();
+  }
+
+  viewer.addEventListener('click', e => {
+    const nav = e.target.closest('[data-step]');
+    if (nav) stepPhoto(Number(nav.dataset.step));
+    else viewer.close();
+  });
+  viewer.addEventListener('keydown', e => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    e.stopPropagation();        // la carte et l'arbre ont leurs propres raccourcis
+    stepPhoto(step);
+  });
 
   initEditor(family);
 
@@ -141,7 +185,8 @@ export function createPanel(family, { link, onOpen, onClose } = {}) {
 
   el.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) return close();
-    if (e.target.closest('[data-zoom]') && current?.photo) return showPhoto(current);
+    const zoom = e.target.closest('[data-zoom]');
+    if (zoom && current?.photo) return showPhoto(current, Number(zoom.dataset.zoom));
     if (e.target.closest('[data-edit]')) return edit(current);
     if (e.target.closest('[data-edit-new]')) return edit(null);
     const chip = e.target.closest('[data-person]');

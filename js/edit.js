@@ -72,9 +72,13 @@ function cleanDate(input) {
 
 // ─── Formulaire ─────────────────────────────────────────────────────────────
 
+/** Ordre alphabétique, sans tenir compte des accents ni des majuscules. */
+const alpha = (a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base', numeric: true });
+
 function personOptions(family, selected, self) {
   const people = family.people.filter(p => p !== self)
-    .sort((a, b) => a.lastName.localeCompare(b.lastName, 'fr') || a.firstName.localeCompare(b.firstName, 'fr'));
+    // Par prénom : c'est par lui que commence chaque ligne de la liste.
+    .sort((a, b) => alpha(a.firstName, b.firstName) || alpha(a.lastName, b.lastName) || alpha(a.id, b.id));
   return `<option value="">—</option>` + people.map(p => {
     const life = lifeLabel(p);
     return `<option value="${escapeHTML(p.id)}"${p.id === selected ? ' selected' : ''}>${escapeHTML(p.name)}${life ? ` (${escapeHTML(life)})` : ''} · n° ${escapeHTML(p.id)}</option>`;
@@ -112,7 +116,7 @@ export function editFormHTML(family, person) {
   </fieldset>`;
   const sexOption = (value, label) => `<option value="${value}"${v.sex === value ? ' selected' : ''}>${label}</option>`;
   const places = [...new Set([...Object.keys(family.source.raw.places ?? {}), ...Object.keys(readDraft().places)])]
-    .sort((a, b) => a.localeCompare(b, 'fr'));
+    .sort(alpha);
 
   return `<form class="edit" novalidate data-id="${escapeHTML(id)}"${person ? '' : ' data-new'}>
     <h2 class="edit-title">${person ? 'Modifier la fiche' : 'Nouvelle personne'}</h2>
@@ -151,7 +155,7 @@ export function editFormHTML(family, person) {
     <label class="edit-field"><span>Quelques mots sur la personne</span>
       <textarea name="bio" rows="5">${escapeHTML(v.bio)}</textarea></label>
 
-    <p class="edit-note">Photo : à envoyer avec le fichier, nommée <strong>${escapeHTML(id)}.jpg</strong>.</p>
+    <p class="edit-note">Photos : à envoyer avec le fichier, nommées <strong>${escapeHTML(id)}.jpg</strong> pour le portrait, puis <strong>${escapeHTML(id)}-2.jpg</strong>, <strong>${escapeHTML(id)}-3.jpg</strong>… pour les suivantes.</p>
     <p class="edit-error" role="alert" hidden></p>
 
     <div class="edit-actions">
