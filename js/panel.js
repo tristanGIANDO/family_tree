@@ -1,6 +1,7 @@
 // Fiche détaillée d'une personne — panneau latéral partagé par l'arbre et la carte.
 
 import { avatarHTML, escapeHTML, formatDate, ageBetween, today, lifeLabel } from './data.js';
+import { initEditor, editFormHTML, bindEditForm } from './edit.js';
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
@@ -53,6 +54,7 @@ function render(p, link) {
         <h2 class="panel-name">${escapeHTML(p.firstName)} <span>${escapeHTML(p.lastName)}</span></h2>
         ${p.alias ? `<p class="panel-alias">${escapeHTML(p.alias)}</p>` : ''}
         <p class="panel-life">${escapeHTML(lifeLabel(p).replace('–', '—'))}</p>
+        ${p.edited ? '<p class="panel-edited">Fiche modifiée, pas encore publiée</p>' : ''}
       </header>
       <dl class="facts">${facts.join('')}</dl>
       ${p.bio ? `<p class="panel-bio">${escapeHTML(p.bio)}</p>` : ''}
@@ -63,6 +65,10 @@ function render(p, link) {
         ${chips('Enfants', p.children)}
       </section>
       ${link ? `<a class="panel-link" href="${link.href}#${encodeURIComponent(p.id)}">${link.label}<span aria-hidden="true">→</span></a>` : ''}
+      <div class="panel-tools">
+        <button data-edit>Modifier cette fiche</button>
+        <button data-edit-new>Ajouter une personne</button>
+      </div>
     </div>`;
 }
 
@@ -98,6 +104,17 @@ export function createPanel(family, { link, onOpen, onClose } = {}) {
     viewer.showModal();
   }
 
+  initEditor(family);
+
+  /** Remplace le contenu de la fiche par le formulaire (nouvelle personne si `p` est absent). */
+  function edit(p) {
+    const scroll = el.querySelector('.panel-scroll');
+    scroll.innerHTML = editFormHTML(family, p);
+    scroll.scrollTop = 0;
+    bindEditForm(scroll, family, p, { onCancel: () => open(current.id, { silent: true }) });
+    scroll.querySelector('input').focus();
+  }
+
   let current = null;
 
   function open(id, { silent = false } = {}) {
@@ -125,13 +142,16 @@ export function createPanel(family, { link, onOpen, onClose } = {}) {
   el.addEventListener('click', e => {
     if (e.target.closest('[data-close]')) return close();
     if (e.target.closest('[data-zoom]') && current?.photo) return showPhoto(current);
+    if (e.target.closest('[data-edit]')) return edit(current);
+    if (e.target.closest('[data-edit-new]')) return edit(null);
     const chip = e.target.closest('[data-person]');
     if (chip) open(chip.dataset.person);
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     // Échap referme d'abord la photo agrandie, puis la fiche.
-    if (viewer.open) { e.preventDefault(); viewer.close(); } else close();
+    if (viewer.open) { e.preventDefault(); viewer.close(); }
+    else if (!el.querySelector('form.edit')) close();   // on ne perd pas une saisie en cours
   });
 
   return {

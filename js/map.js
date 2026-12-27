@@ -262,7 +262,7 @@ async function main() {
   });
   scrub.addEventListener('input', () => { t = +scrub.value; });
   document.addEventListener('keydown', e => {
-    if (e.target.closest?.('button, input, a, dialog')) return;
+    if (e.target.closest?.('button, input, select, textarea, a, dialog')) return;
     if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
     if (e.key === 'ArrowRight') t = clamp(t + 1, tMin, tMax);
     if (e.key === 'ArrowLeft') t = clamp(t - 1, tMin, tMax);
