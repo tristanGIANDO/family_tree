@@ -46,10 +46,23 @@
 #    defaultPhoto   a path replacing the default portraits, or { M: path, F: path }
 #    map            { tiles: "https://…/{z}/{x}/{y}.png", attribution: "…" } to
 #                   use a tile background instead of the built-in country outlines
+#    families       the tree colours each "big family": a surname line of 5
+#                   people or more, with the small lines married into it. A
+#                   surname listed here always gets its own colour, with options:
+#                     Gassner: { crest: true, color: "#7fa7c9" }
+#                     Poclet: {}
+#                   crest: true shows a shield next to the name; a path shows that
+#                   image (a coat of arms) instead. color is optional.
 # ─────────────────────────────────────────────────────────────────────────────
 
 title: Arbre généalogique
 subtitle: d'un bout de la famille
+
+families:
+  Gassner: { crest: true, color: "#3f93a8" }
+  Poclet: {}
+  Désormeau: {}
+  Giandoriggio: {}
 
 places:
   # Vorarlberg (Austria)
@@ -218,8 +231,8 @@ people:
     sex: M
     birth: { date: 1906-09-01, place: Kottern }
     death: { date: 1960-01-19, place: Dornbirn }
-    moves:
-      - { 1924: Dornbirn }
+    spouse: 3                 # Hermine Moosman
+    moves: [{ 1924: Dornbirn }]
     bio: >-
       Tisserand de métier. Né en Bavière, il avait pour commune d'origine
       (Heimatgemeinde) Werfen, dans le Land de Salzbourg. Il s'installe à

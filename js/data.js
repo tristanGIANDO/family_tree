@@ -142,8 +142,9 @@ export function readMoves(raw) {
  * seule requête, quel que soit le nombre de personnes. Essayer les noms un à un
  * coûtait plus de mille requêtes par visite, que l'hébergeur finissait par refuser.
  */
-async function findPhotos(people) {
-  const IMAGE = /^(.+)\.(jpe?g|png|webp|gif|avif)$/i;
+const IMAGE = /^(.+)\.(jpe?g|png|webp|gif|avif)$/i;
+
+async function listPhotos() {
   let files = null;
   try {
     const res = await fetch('photos/index.json', { cache: 'no-cache' });
@@ -170,10 +171,13 @@ async function findPhotos(people) {
       }
     } catch { /* pas de liste de dossier : on garde photos/index.json */ }
   }
+  return files ?? [];
+}
 
+function assignPhotos(people, files) {
   const ids = new Set(people.map(p => p.id));
   const found = new Map();          // id → [[rang, url], …]
-  for (const file of files ?? []) {
+  for (const file of files) {
     const stem = file.match(IMAGE)[1];
     // « 12-3 » : troisième photo de la personne 12 — sauf si quelqu'un porte cet identifiant.
     const extra = ids.has(stem) ? null : stem.match(/^(.+)-(\d+)$/);
@@ -384,10 +388,77 @@ function normalize(raw) {
     subtitle: raw.subtitle ? String(raw.subtitle) : '',
     map: raw.map ?? {},
     people, byId, places,
+    clans: findClans(people, raw.families),
   };
 }
 
+// ─── Grandes familles ───────────────────────────────────────────────────────
+//
+// Chacun appartient à la lignée de son père (à défaut, de sa mère) : on remonte
+// jusqu'au plus ancien ancêtre connu, qui donne son nom à la lignée. Les lignées
+// d'au moins CLAN_MIN personnes, et celles nommées sous « families » dans le
+// fichier, forment une « grande famille » ; les petites lignées rejoignent la
+// grande famille la plus proche par mariage. Remplit `p.clan`.
+
+const CLAN_MIN = 5;
+const CLAN_COLORS = ['#d98f6a', '#7fa7c9', '#9bb97a', '#b594cf', '#e0b84f', '#6fb7ae',
+  '#d889a6', '#a5a26b', '#8f97d6', '#e3a15c', '#79b88c', '#c79b84',
+  '#c97f7f', '#6f9fb0', '#b7b25e', '#a48bb8'];
+export const fold = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+function findClans(people, config) {
+  const options = new Map(Object.entries(config && typeof config === 'object' ? config : {})
+    .map(([name, o]) => [fold(name), o && typeof o === 'object' ? o : {}]));
+  const lead = p => p.parents.find(q => q.sex === 'M') ?? p.parents[0] ?? null;
+  const lines = new Map();
+  for (const p of people) {
+    let root = p;
+    for (const seen = new Set(); lead(root) && !seen.has(root); root = lead(root)) seen.add(root);
+    if (!lines.has(root)) lines.set(root, { root, people: [], clan: null });
+    lines.get(root).people.push(p);
+    p.line = lines.get(root);
+  }
+  for (const line of lines.values()) {
+    // Le nom le plus porté ; à égalité (Moosman / Moosmann), celui du plus ancien.
+    const count = new Map();
+    for (const p of line.people) count.set(p.lastName, (count.get(p.lastName) ?? 0) + 1);
+    const best = Math.max(...count.values());
+    line.name = count.get(line.root.lastName) === best ? line.root.lastName
+      : [...count].find(([, n]) => n === best)[0];
+  }
+  const seeds = [...lines.values()]
+    .filter(l => l.name && (l.people.length >= CLAN_MIN || options.has(fold(l.name))))
+    .sort((a, b) => b.people.length - a.people.length || a.root.index - b.root.index);
+  const clans = seeds.map((line, i) => {
+    const o = options.get(fold(line.name)) ?? {};
+    return {
+      name: line.name, root: line.root, people: [],
+      color: known(o.color) != null ? String(o.color) : CLAN_COLORS[i % CLAN_COLORS.length],
+      crest: o.crest === true ? true : known(o.crest) != null && o.crest !== false ? String(o.crest) : null,
+    };
+  });
+  seeds.forEach((line, i) => { line.clan = clans[i]; });
+  // De proche en proche : une petite lignée suit la famille où l'un des siens s'est marié.
+  for (const queue = [...seeds]; queue.length;) {
+    const line = queue.shift();
+    for (const p of line.people) {
+      for (const partner of p.partners) {
+        if (partner.line.clan) continue;
+        partner.line.clan = line.clan;
+        queue.push(partner.line);
+      }
+    }
+  }
+  for (const p of people) {
+    p.clan = p.line.clan;
+    p.clan?.people.push(p);
+    delete p.line;
+  }
+  return clans;
+}
+
 export async function loadFamily(url = 'data/family.yaml') {
+  const photos = listPhotos();      // demandée en même temps que le fichier
   let text;
   try {
     const res = await fetch(url, { cache: 'no-cache' });
@@ -420,7 +491,7 @@ export async function loadFamily(url = 'data/family.yaml') {
   } else if (known(custom) != null) {
     defaultPhotos.M = defaultPhotos.F = defaultPhotos.other = String(custom);
   }
-  await findPhotos(family.people);
+  assignPhotos(family.people, await photos);
   document.title = `${family.title} — ${document.title}`;
   document.querySelectorAll('[data-title]').forEach(el => { el.textContent = family.title; });
   document.querySelectorAll('[data-subtitle]').forEach(el => { el.textContent = family.subtitle; });

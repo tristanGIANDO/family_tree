@@ -6,7 +6,13 @@
   <title>Arbre généalogique</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Les polices ne retardent pas l'affichage ; les données et les scripts se chargent en parallèle. -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="data/family.yaml" as="fetch" crossorigin>
+  <link rel="modulepreload" href="js/data.js">
+  <link rel="modulepreload" href="js/panel.js">
+  <link rel="modulepreload" href="js/edit.js">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page-tree">
@@ -15,6 +21,10 @@
       <span class="brand-title" data-title></span>
       <span class="brand-sub" data-subtitle></span>
     </a>
+    <div class="search" role="search">
+      <input id="search" type="search" placeholder="Rechercher une personne" aria-label="Rechercher une personne" autocomplete="off" spellcheck="false">
+      <ul id="search-results" class="search-results" hidden></ul>
+    </div>
     <nav class="tabs" aria-label="Pages">
       <a href="index.html" class="active" aria-current="page">Arbre</a>
       <a href="carte.html">Carte</a>

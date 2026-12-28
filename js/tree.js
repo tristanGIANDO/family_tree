@@ -1,6 +1,6 @@
 // Page « Arbre » : mise en page de l'arbre, navigation (glisser / zoomer) et sélection.
 
-import { loadFamily, showFatal, avatarHTML, escapeHTML, lifeLabel } from './data.js';
+import { loadFamily, showFatal, avatarHTML, escapeHTML, lifeLabel, fold } from './data.js';
 import { createPanel } from './panel.js';
 
 const NODE_W = 136;      // largeur réservée à une personne
@@ -362,6 +362,7 @@ function buildLinks(family, units) {
         d: elbow(f.from.x, f.from.y, child.x, child.y - 9, busY),
         cls: child.kinLine ? 'link descent cousin' : 'link descent',
         ids: [...f.parents.map(p => p.id), child.id],
+        child,
       });
     }
   }
@@ -372,19 +373,94 @@ function buildLinks(family, units) {
 
 // ─── Rendu ──────────────────────────────────────────────────────────────────
 
+// Grandes familles : derrière chaque membre, une tache de la couleur de sa
+// famille ; les taches se rejoignent le long des filiations et entre conjoints.
+// Couleur fondue dans une autre (le papier, ou l'encre pour les noms) : des teintes
+// opaques, bien plus légères à dessiner que des calques transparents.
+const PAPER = '#f6f2ea', INK = '#2a2622';
+function blend(color, into, share) {
+  const rgb = hex => { const m = /^#([0-9a-f]{6})$/i.exec(String(hex).trim()); return m && [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)); };
+  const [a, b] = [rgb(color), rgb(into)];
+  if (!a) return `color-mix(in srgb, ${color} ${Math.round(share * 100)}%, ${into})`;
+  return `rgb(${a.map((v, i) => Math.round(b[i] + (v - b[i]) * share)).join(' ')})`;
+}
+
+function buildClans(family, units, links) {
+  const shapes = new Map(family.clans.map(c => [c, []]));
+  const TOP = 16, H = NODE_H + 26, INSET = 5, R = 36;
+  for (const p of family.people) {
+    if (!p.clan) continue;
+    shapes.get(p.clan).push(`<rect x="${p.x - NODE_W / 2 + INSET}" y="${p.y - TOP}" width="${NODE_W - 2 * INSET}" height="${H}" rx="${R}"/>`);
+  }
+  for (const u of units) {
+    for (let i = 1; i < u.members.length; i++) {
+      const [a, b] = [u.members[i - 1], u.members[i]];
+      if (!a.clan || a.clan !== b.clan) continue;
+      shapes.get(a.clan).push(`<rect x="${a.x}" y="${a.y - TOP}" width="${b.x - a.x}" height="${H}"/>`);
+    }
+  }
+  for (const l of links) {
+    if (!l.child?.clan || !l.child.parents.some(q => q.clan === l.child.clan)) continue;
+    shapes.get(l.child.clan).push(`<path d="${l.d}"/>`);
+  }
+  // Deux teintes par famille : de près, et plus franche pour la vue d'ensemble.
+  const groups = family.clans.map(c => `<g class="clan" style="--near:${escapeHTML(blend(c.color, PAPER, c.crest ? 0.4 : 0.26))}; --far:${escapeHTML(blend(c.color, PAPER, c.crest ? 0.7 : 0.5))}">${shapes.get(c).join('')}</g>`);
+  const shield = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2h20v11c0 7-4.5 11-10 13C6.500 24 2 20 2 13z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 3v22M3 11h18" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const labels = family.clans.map(c => {
+    // Le nom se pose au-dessus du plus ancien ancêtre (et de son conjoint, s'il est de la famille).
+    const mates = [c.root, ...c.root.partners.filter(q => q.clan === c)];
+    const x = mates.reduce((sum, q) => sum + q.x, 0) / mates.length;
+    const crest = c.crest === true ? shield : c.crest ? `<img src="${escapeHTML(c.crest)}" alt="">` : '';
+    return `<div class="clan-label${c.crest ? ' crested' : ''}" style="left:${x}px; top:${c.root.y - TOP - 6}px; color:${escapeHTML(blend(c.color, INK, 0.62))}">${crest}<span>${escapeHTML(c.name)}</span></div>`;
+  });
+  return { groups, labels };
+}
+
+// Vus de loin, les noms de famille grossissent pour rester lisibles : ceux qui se
+// chevaucheraient dans la vue d'ensemble montent d'un cran (« --lift »).
+const LABEL_FAR = 13, LABEL_MIN = 24, LABEL_STEP = 1.15;   // px à l'écran, px sur l'arbre, en « em »
+
+function liftLabels(viewport, canvas, size) {
+  const labels = [...canvas.querySelectorAll('.clan-label')];
+  const k = Math.min(1, viewport.clientWidth / size.width, viewport.clientHeight / size.height);
+  const font = Math.max(LABEL_MIN, LABEL_FAR / k);
+  const boxes = [];
+  const items = labels.map(el => {
+    const em = parseFloat(getComputedStyle(el).fontSize) || LABEL_MIN;
+    return { el, x: parseFloat(el.style.left), y: parseFloat(el.style.top), w: el.offsetWidth / em * font };
+  }).sort((a, b) => b.y - a.y || a.x - b.x);
+  for (const it of items) {
+    let lift = 0;
+    const box = () => ({
+      l: it.x - it.w / 2 - font * 0.4, r: it.x + it.w / 2 + font * 0.4,
+      b: it.y - lift * LABEL_STEP * font, t: it.y - (lift + 1) * LABEL_STEP * font,
+    });
+    while (lift < 6 && boxes.some(o => box().l < o.r && box().r > o.l && box().t < o.b && box().b > o.t)) lift++;
+    boxes.push(box());
+    it.el.style.setProperty('--lift', lift);
+  }
+}
+
 function renderTree(family, canvas) {
   const { units, width, height, focusX } = layout(family);
   const links = buildLinks(family, units);
+  const clans = buildClans(family, units, links);
+  // Seules les générations récentes, celles qu'on voit en arrivant, entrent en scène
+  // (de la plus jeune à la plus ancienne) ; les autres sont déjà en place.
+  const ENTER_ROWS = 6;
+  const last = Math.max(...family.people.map(p => p.gen));
 
   canvas.style.width = `${width}px`;
   canvas.style.height = `${height}px`;
   canvas.innerHTML = `
     <svg class="links" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      <g class="clans">${clans.groups.join('')}</g>
       ${links.map(l => `<path class="${l.cls}" d="${l.d}" data-ids="${escapeHTML(l.ids.join(' '))}"/>`).join('')}
     </svg>
+    ${clans.labels.join('')}
     ${family.people.map(p => `
-      <button class="person${p.remarkable ? ' remarkable' : ''}" data-id="${escapeHTML(p.id)}"
-              style="left:${p.x - NODE_W / 2}px; top:${p.y}px; width:${NODE_W}px; --gen:${p.gen}">
+      <button class="person${p.remarkable ? ' remarkable' : ''}${last - p.gen <= ENTER_ROWS ? ' enter' : ''}" data-id="${escapeHTML(p.id)}"
+              style="left:${p.x - NODE_W / 2}px; top:${p.y}px; width:${NODE_W}px; --d:${last - p.gen}">
         ${avatarHTML(p)}
         <span class="person-name">${escapeHTML(p.firstName)}<small>${escapeHTML(p.lastName)}</small></span>
         <span class="person-life">${escapeHTML(lifeLabel(p))}</span>
@@ -397,7 +473,11 @@ function renderTree(family, canvas) {
 function createViewport(viewport, canvas, size) {
   const view = { x: 0, y: 0, k: 1 };
   const MIN_K = 0.03, MAX_K = 2.5, HOME_K = 0.55;
-  const apply = () => { canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`; };
+  const apply = () => {
+    canvas.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.k})`;
+    canvas.style.setProperty('--k', view.k);     // les noms de famille gardent une taille lisible à l'écran
+    canvas.classList.toggle('far', view.k < 0.3);   // vue d'ensemble : couleurs des familles plus franches
+  };
 
   function animate() {
     canvas.classList.add('animating');
@@ -529,6 +609,80 @@ function relatives(p) {
   return set;
 }
 
+// ─── Recherche ──────────────────────────────────────────────────────────────
+
+function initSearch(family, open) {
+  const input = document.getElementById('search');
+  const list = document.getElementById('search-results');
+  if (!input || !list) return;
+  const index = family.people.map(p => ({ p, words: fold(`${p.name} ${p.alias ?? ''}`).split(/[^a-z0-9]+/).filter(Boolean) }));
+  let results = [], active = 0;
+
+  function search(query) {
+    const tokens = fold(query).split(/[^a-z0-9]+/).filter(Boolean);
+    if (!tokens.length) return [];
+    const scored = [];
+    for (const { p, words } of index) {
+      let score = 0;
+      for (const t of tokens) {
+        const s = words.some(w => w === t) ? 3 : words.some(w => w.startsWith(t)) ? 2 : words.some(w => w.includes(t)) ? 1 : 0;
+        if (!s) { score = 0; break; }
+        score += s;
+      }
+      if (score) scored.push({ p, score });
+    }
+    // À score égal, les plus récents d'abord.
+    return scored.sort((a, b) => b.score - a.score || (b.p.birth.date?.t ?? -Infinity) - (a.p.birth.date?.t ?? -Infinity) || a.p.index - b.p.index)
+      .slice(0, 8).map(r => r.p);
+  }
+  function draw() {
+    list.hidden = !input.value.trim();
+    list.innerHTML = results.length
+      ? results.map((p, i) => `<li role="option" aria-selected="${i === active}"><button type="button" data-id="${escapeHTML(p.id)}"${i === active ? ' class="active"' : ''}>
+          ${avatarHTML(p)}<span>${escapeHTML(p.name)}<small>${escapeHTML([lifeLabel(p), p.alias].filter(Boolean).join(' · '))}</small></span></button></li>`).join('')
+      : '<li class="search-empty">Personne à ce nom</li>';
+  }
+  function choose(p) {
+    if (!p) return;
+    input.value = '';
+    results = [];
+    list.hidden = true;
+    input.blur();
+    open(p.id);
+  }
+  input.addEventListener('input', () => { results = search(input.value); active = 0; draw(); });
+  input.addEventListener('focus', () => { if (input.value.trim()) draw(); });
+  input.addEventListener('blur', () => { list.hidden = true; });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!results.length) return;
+      active = (active + (e.key === 'ArrowDown' ? 1 : results.length - 1)) % results.length;
+      draw();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      choose(results[active]);
+    } else if (e.key === 'Escape') {
+      input.value = '';
+      input.blur();
+    }
+    e.stopPropagation();
+  });
+  // Le clic ne doit pas faire perdre le champ avant d'avoir choisi.
+  list.addEventListener('pointerdown', e => e.preventDefault());
+  list.addEventListener('click', e => {
+    const item = e.target.closest('[data-id]');
+    if (item) choose(family.byId.get(item.dataset.id));
+  });
+  // « / » : aller droit à la recherche.
+  document.addEventListener('keydown', e => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable) return;
+    e.preventDefault();
+    input.focus();
+  });
+}
+
 async function main() {
   const family = await loadFamily();
   const viewport = document.getElementById('viewport');
@@ -539,6 +693,8 @@ async function main() {
   }
   const size = renderTree(family, canvas);
   const nav = createViewport(viewport, canvas, size);
+  liftLabels(viewport, canvas, size);
+  window.addEventListener('resize', () => liftLabels(viewport, canvas, size));
   const nodes = new Map([...canvas.querySelectorAll('.person')].map(el => [el.dataset.id, el]));
   const paths = [...canvas.querySelectorAll('.link')];
   const legend = [
@@ -575,6 +731,8 @@ async function main() {
     if (node) panel.open(node.dataset.id);
   });
   viewport.addEventListener('click', e => { if (!e.target.closest('.person')) panel.close(); });
+
+  initSearch(family, id => panel.open(id));
 
   document.getElementById('zoom-in').addEventListener('click', nav.zoomIn);
   document.getElementById('zoom-out').addEventListener('click', nav.zoomOut);

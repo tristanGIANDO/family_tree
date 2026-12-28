@@ -68,6 +68,39 @@ a { color: inherit; }
   box-shadow: var(--shadow-soft);
   transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
+/* Recherche d'une personne */
+.search { position: relative; margin-left: auto; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.search input {
+  width: 230px; padding: 9px 16px 9px 36px;
+  font: 400 13px/1.2 var(--sans); color: var(--ink);
+  background: rgba(251, 249, 244, .82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2392887b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.600-3.600'/%3E%3C/svg%3E") 13px 50% / 15px no-repeat;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(205, 195, 179, .6); border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  outline: none; -webkit-appearance: none; appearance: none;
+  transition: border-color .2s, width .3s;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { border-color: var(--ink-soft); width: 280px; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-results {
+  position: absolute; top: calc(100% + 8px); right: 0; width: 320px; max-width: calc(100vw - 36px);
+  margin: 0; padding: 6px; list-style: none;
+  max-height: min(60vh, 460px); overflow-y: auto;
+  background: var(--paper-raised);
+  border: 1px solid rgba(205, 195, 179, .6); border-radius: 18px;
+  box-shadow: var(--shadow-float);
+}
+.search-results button {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 7px 10px; border-radius: 12px; text-align: left;
+}
+.search-results button:hover, .search-results button.active { background: var(--paper-sunk); }
+.search-results .avatar { width: 36px; height: 36px; font-size: 36px; }
+.search-results span { font-size: 13.5px; line-height: 1.25; }
+.search-results small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+.search-empty { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+
 .tabs a {
   padding: 7px 20px; border-radius: 999px;
   font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
@@ -118,7 +151,24 @@ a { color: inherit; }
   fill: none; stroke: var(--line); stroke-width: 1.25; stroke-linecap: round;
   transition: stroke .4s, opacity .4s;
 }
-.ready .link { animation: fade .9s .25s both; }
+.ready .links { animation: fade .7s .1s both; }
+
+/* Grandes familles : taches de couleur derrière les personnes, et leur nom. */
+.clan { fill: var(--near); stroke: var(--near); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.far .clan { fill: var(--far); stroke: var(--far); }
+.clan path { fill: none; }
+.clan rect { stroke: none; }
+.has-selection .clans { opacity: .55; }
+.clan-label {
+  position: absolute; transform: translate(-50%, calc(-100% - var(--lift, 0) * 1.15em));
+  display: flex; align-items: center; gap: .45em;
+  font-family: var(--serif); font-weight: 600; line-height: 1; white-space: nowrap;
+  font-size: max(24px, calc(13px / var(--k, 1)));
+  letter-spacing: .14em; text-transform: uppercase;
+  pointer-events: none;
+}
+.clan-label svg, .clan-label img { height: 1.5em; width: auto; }
+.ready .clan-label { animation: fade .7s .1s both; }
 
 .person {
   position: absolute;
@@ -127,7 +177,7 @@ a { color: inherit; }
   text-align: center;
   transition: opacity .4s;
 }
-.ready .person { animation: rise .7s calc(var(--gen) * 90ms) cubic-bezier(.2, .8, .2, 1) both; }
+.ready .person.enter { animation: rise .55s calc(var(--d) * 55ms) cubic-bezier(.2, .8, .2, 1) both; }
 
 .person .avatar {
   box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px var(--line);
@@ -319,7 +369,7 @@ a { color: inherit; }
 
 /* La navigation se décale pour ne pas passer sous la fiche. */
 @media (min-width: 800px) {
-  .panel-open .tabs { transform: translateX(calc(-1 * var(--panel-w) - 8px)); }
+  .panel-open .tabs, .panel-open .search { transform: translateX(calc(-1 * var(--panel-w) - 8px)); }
 }
 
 /* ─── Modification des fiches ────────────────────────────────────────────── */
@@ -529,10 +579,14 @@ a { color: inherit; }
 .fatal p { margin: 0; color: var(--ink-soft); }
 
 @media (max-width: 799px) {
-  .topbar { padding: 16px 18px; }
+  .topbar { padding: 16px 18px; flex-wrap: wrap; gap: 10px 16px; }
+  .brand { flex: 1 1 0; min-width: 0; }
   .brand-title { font-size: 23px; }
   .brand-sub { display: none; }
   .tabs a { padding: 6px 14px; }
+  .search { order: 3; flex: 1 0 100%; margin: 0; }
+  .search input, .search input:focus { width: 100%; font-size: 16px; }
+  .search-results { left: 0; right: 0; width: auto; max-width: none; }
   .zoom { left: 16px; bottom: 16px; }
   .legend { left: 70px; bottom: 16px; max-width: calc(100vw - 86px); }
 
@@ -541,7 +595,7 @@ a { color: inherit; }
   .avatar-xl { width: 112px; height: 112px; font-size: 112px; }
   .panel-name { font-size: 33px; }
 
-  .editbar { top: 62px; flex-wrap: wrap; justify-content: center; border-radius: 22px; padding: 10px 14px; text-align: center; }
+  .editbar { top: 128px; flex-wrap: wrap; justify-content: center; border-radius: 22px; padding: 10px 14px; text-align: center; }
 
   .timeline { bottom: 22px; padding: 12px 16px 10px; }
   .tl-row { gap: 12px; }
