@@ -65,7 +65,6 @@ families:
   Gassner: { crest: assets/armoiries-gassner.png, color: "#3f93a8" }
   Poclet: {}
   Désormeau: {}
-  Giandoriggio: {}
 
 places:
   # Vorarlberg (Austria)
@@ -88,13 +87,9 @@ places:
   Grenoble:             [45.1885, 5.7245]
   La Tronche:           [45.2072, 5.7411]
   Saint-Martin-d'Hères: [45.1672, 5.7653]
-  Uriage-les-Bains:     [45.1374, 5.8255]
   Vif:                  [45.0561, 5.6708]
   Le Gua:               [45.0261, 5.6483]
-  Voiron:               [45.3642, 5.5906]
   Moirans:              [45.3258, 5.5653]
-  Sassenage:            [45.2058, 5.6633]
-  Le Grand-Lemps:       [45.3989, 5.4200]
   Bourgoin-Jallieu:     [45.5861, 5.2736]
   La Côte-Saint-André:  [45.3944, 5.2614]
   Gillonnay:            [45.3936, 5.2978]
@@ -103,14 +98,9 @@ places:
   Chambaran:            [45.2500, 5.2500]   # Chambaran plateau — approximate position
   Château-Bernard:      [44.9742, 5.5806]   # Vercors
   # Elsewhere
-  Montrouge:            [48.8172, 2.3219]
-  Montpellier:          [43.6119, 3.8772]
   Soissons:             [49.3817, 3.3236]   # Aisne
   Cannes:               [43.5513, 7.0128]
-  Nice:                 [43.6959, 7.2714]
   Bois-Guillaume:       [49.4622, 1.1203]   # Seine-Maritime
-  Reggio Calabria:      [38.1114, 15.6619]
-  Gallico:              [38.1681, 15.6500]   # northern district of Reggio Calabria
   Breitenwang:          [47.4889, 10.7278]   # Tyrol (Austria)
   Kottern:              [47.7114, 10.3294]   # district of Kempten, Bavaria
   Lenzfried:            [47.7292, 10.3447]   # district of Kempten, Bavaria — parish of Kottern
@@ -715,7 +705,6 @@ people:
     sex: F
     birth: { date: 1973-03-06, place: La Tronche }
     parents: [1, 8]           # Bernard Poclet, Jeannine Désormeau
-    spouse: 60                # Salvatore Giandoriggio
     residence: Commelle
     moves:
       - { 1979: Vif }
@@ -723,22 +712,6 @@ people:
       - { 1999: Chambaran }
       - { 2011: Viriville }
       - { 2013: Commelle }
-
-  - id: 60
-    name: Salvatore Giandoriggio
-    sex: M
-    birth: { date: 1957-02-20, place: Reggio Calabria }
-    parents: [70, 71]         # Rosa Surace, Giuseppe Giandoriggio
-    spouse: 59                # Leatitia Poclet
-    residence: Uriage-les-Bains
-    moves:
-      - { 1991: Moirans }
-      - { 1999: Chambaran }
-      - { 2011: Viriville }
-      - { 2013: Commelle }
-      - { 2016: Cannes }
-      - { 2017: Uriage-les-Bains }
-      - { 1970: Grenoble }
 
   - id: 61
     name: Alexandra Poclet
@@ -762,36 +735,6 @@ people:
     birth: { date: 2007-02-23, place: Saint-Martin-d'Hères }
     parents: [61, 62]         # Alexandra Poclet, Frédéric Bronda
     residence: Le Gua
-
-  - id: 64
-    name: Tristan Giandoriggio
-    sex: M
-    birth: { date: 2000-02-29, place: Voiron }
-    parents: [59, 60]         # Leatitia Poclet, Salvatore Giandoriggio
-    residence: Montrouge
-    moves:
-      - { 2000: Chambaran }
-      - { 2011: Viriville }
-      - { 2013: Commelle }
-      - { 2019: Montpellier }
-      - { 2024: Montrouge }
-    bio: >-
-      blabla
-
-  - id: 65
-    name: Elena Giandoriggio
-    sex: F
-    birth: { date: 2003-09-28, place: Voiron }
-    parents: [59, 60]         # Leatitia Poclet, Salvatore Giandoriggio
-    residence: Montpellier
-    moves:
-      - { 2003: Chambaran }
-      - { 2011: Viriville }
-      - { 2013: Commelle }
-      - { 2021: Nice }
-      - { 2023: Montpellier }
-    bio: >-
-      bloublou
 
   - id: 66
     name: Antonine Léa Robin
@@ -819,27 +762,6 @@ people:
     sex: M
     parents: [68]             # Françoise Désormeau
     residence: La Côte-Saint-André
-
-  - id: 70
-    name: Rosa Surace
-    sex: F
-    birth: { date: 1928-01-28, place: Gallico }
-    death: { date: 2015-11-20, place: Le Grand-Lemps }
-    moves:
-      - { 1970: Grenoble }
-    source: https://deces.matchid.io/id/2mU6m9hECkXj
-
-  - id: 71
-    name: Giuseppe Giandoriggio
-    sex: M
-    birth: { date: 1918-01-22, place: Gallico }
-    death: { date: 1997-08-06, place: La Tronche }
-    spouse: 70                # Rosa Surace
-    moves:
-      - { 1970: Grenoble }
-    source:
-      - https://deces.matchid.io/id/rTazgkd58Dr1
-      - Lieu de naissance écrit « Gallio » dans le fichier des décès
 
   - id: 72
     name: Franz Josef Natter
@@ -4035,18 +3957,3 @@ people:
     uncertain: true
     verified: false
     source: https://deces.matchid.io/id/Gy3RkxHzPTRA
-
-  - id: 377
-    name: Vincenza Giandoreggio
-    sex: F
-    birth: { date: 1947-12-15, place: Gallico }
-    death: { date: 2005-01-07, place: Sassenage }
-    parents: [70, 71]         # Rosa Surace, Giuseppe Giandoriggio
-    moves:
-      - { 1970: Grenoble }
-    bio: >-
-      Sœur de Salvatore, née à Gallico comme ses parents et morte près de
-      Grenoble. Son nom est écrit Giandoreggio, avec un e, dans le fichier des
-      décès.
-    verified: false
-    source: https://deces.matchid.io/id/xtvm2LksH5ld
