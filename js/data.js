@@ -290,6 +290,7 @@ function normalize(raw) {
       photo: known(r.photo) != null ? String(r.photo) : null,
       unverified: /^(false|no|non)$/i.test(String(r.verified ?? '').trim()),
       remarkable: /^(true|yes|oui)$/i.test(String(r.remarkable ?? '').trim()),
+      uncertain: /^(true|yes|oui)$/i.test(String(r.uncertain ?? '').trim()),
       sources: [].concat(r.source ?? r.sources ?? []).map(s => String(s).trim()).filter(s => known(s) != null),
       bio: known(r.bio) != null ? String(r.bio).trim() : '',
       birth: { date: birthDate, ...place(r.birth?.place) },

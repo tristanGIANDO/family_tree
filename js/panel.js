@@ -72,6 +72,7 @@ function render(p, link) {
         ${p.alias ? `<p class="panel-alias">${escapeHTML(p.alias)}</p>` : ''}
         <p class="panel-life">${escapeHTML(lifeLabel(p).replace('–', '—'))}</p>
         ${p.remarkable ? '<p class="panel-remarkable">Histoire remarquable</p>' : ''}
+        ${p.uncertain ? '<p class="panel-uncertain">? Identité ou filiation incertaine</p>' : ''}
         ${p.unverified ? '<p class="panel-unverified">Fiche à vérifier</p>' : ''}
         ${p.edited ? '<p class="panel-edited">Fiche modifiée, pas encore publiée</p>' : ''}
       </header>

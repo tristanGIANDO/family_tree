@@ -168,6 +168,7 @@ a { color: inherit; }
   pointer-events: none;
 }
 .clan-label svg, .clan-label img { height: 1.5em; width: auto; }
+.clan-label img { height: 3.6em; }
 .ready .clan-label { animation: fade .7s .1s both; }
 
 .person {
@@ -189,6 +190,14 @@ a { color: inherit; }
 .person.remarkable .avatar { box-shadow: 0 0 0 4px var(--paper), 0 0 0 9px var(--gold); }
 .person.remarkable:hover .avatar { box-shadow: 0 0 0 4px var(--paper), 0 0 0 9px var(--gold), var(--shadow-float); }
 .person.remarkable.selected .avatar { box-shadow: 0 0 0 4px var(--paper), 0 0 0 9px var(--gold), 0 0 0 12px var(--paper), 0 0 0 14px var(--accent), var(--shadow-float); }
+/* Doute sur l'identité ou la filiation (« uncertain: true ») : point d'interrogation sur le portrait. */
+.person .doubt {
+  position: absolute; top: -9px; left: calc(50% + 18px); z-index: 1;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: #fff; box-shadow: 0 0 0 3px var(--paper);
+  font: 600 20px/1 var(--sans); pointer-events: none;
+}
+.far .person .doubt { transform: scale(1.7); transform-origin: 30% 100%; }
 
 .person-name {
   margin-top: 15px;
@@ -241,6 +250,7 @@ a { color: inherit; }
 .legend span { display: flex; align-items: center; gap: 9px; }
 .legend i { width: 22px; height: 2px; border-radius: 2px; background: var(--kin); }
 .legend i.ring { width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--gold); background: none; box-sizing: border-box; }
+.legend i.doubt { width: 17px; height: 17px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 11px/17px var(--sans); text-align: center; }
 .zoom button, .leaflet-bar a {
   display: grid; place-items: center;
   width: 38px !important; height: 38px !important;
@@ -386,6 +396,7 @@ a { color: inherit; }
 .btn-quiet:hover { border-color: var(--ink-soft); color: var(--ink); }
 
 .panel-remarkable { margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; background: #f6ead0; color: #8a6412; font-size: 11.5px; }
+.panel-uncertain { margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; }
 .panel-unverified { margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; background: #e4e2de; color: #6b6964; font-size: 11.5px; }
 .panel-edited { margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 11.5px; }
 .panel-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-top: 22px; }

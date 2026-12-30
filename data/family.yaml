@@ -34,6 +34,9 @@
 #                                 coloured ring in the tree
 #    source     where the information comes from (a link or a short note), so
 #               that anyone can check it — shown as a link in the card
+#    uncertain  true            — a doubt about who this person is, or about how
+#                                 they are linked to the family: a question mark
+#                                 shows on the portrait and a note in the card
 #    verified   false           — not checked yet: the person gets a differently
 #                                 coloured default portrait and a "to check" note
 #                                 in the card. Remove the line once checked.
@@ -59,7 +62,7 @@ title: Arbre généalogique
 subtitle: d'un bout de la famille
 
 families:
-  Gassner: { crest: true, color: "#3f93a8" }
+  Gassner: { crest: assets/armoiries-gassner.png, color: "#3f93a8" }
   Poclet: {}
   Désormeau: {}
   Giandoriggio: {}
@@ -80,6 +83,7 @@ places:
   Schwarzenberg:        [47.4133, 9.8531]
   Lingenau:             [47.4500, 9.9200]
   Krumbach:             [47.4831, 9.9358]
+  Bartholomäberg:       [47.0917, 9.9056]   # Montafon
   # Isère
   Grenoble:             [45.1885, 5.7245]
   La Tronche:           [45.2072, 5.7411]
@@ -104,6 +108,9 @@ places:
   Reggio Calabria:      [38.1114, 15.6619]
   Breitenwang:          [47.4889, 10.7278]   # Tyrol (Austria)
   Kottern:              [47.7114, 10.3294]   # district of Kempten, Bavaria
+  Lenzfried:            [47.7292, 10.3447]   # district of Kempten, Bavaria — parish of Kottern
+  Werfen:               [47.4758, 13.1903]   # Salzburg (Austria)
+  Mürzzuschlag:         [47.6064, 15.6728]   # Styria (Austria)
   Corno di Cavento:     [46.1356, 10.5864]   # Adamello massif, Trentino (Italy)
   Kalchrain:            [47.6110, 8.8895]   # former convent in Hüttwilen, Thurgau (Switzerland)
 
@@ -145,9 +152,11 @@ people:
     remarkable: true
     bio: >-
       Grande fêtarde ayant traversé deux guerres. Elle a vu la chute de l'Empire Austro-Hongrois et les bouleversements du XXe siècle.
+      Elle a vécu plus de trente ans avec son mari et sa fille Ilse dans une maison de la Hatlerstraße, à Dornbirn.
       Doyenne de Dornbirn dans les années 2000, elle passait chaque année à la radio.
-      En 2026, après 1h de recherche, Leatitia a pu se recueillir sur sa tombe qui n'était pas à l'endroit indiqué pendant que Tristan faisait "coucou" depuis le haut du Karren.
-    source: https://www.wer-wir-waren.at/daten?guid=5901517e-7562-4465-a03b-9bf6cab0b316
+    source:
+      - https://www.wer-wir-waren.at/daten?guid=5901517e-7562-4465-a03b-9bf6cab0b316
+      - Maison de la Hatlerstraße — indication d'Elmar Luger (message à la famille)
 
   - id: 4
     name: Karolina Hämmerle
@@ -187,7 +196,7 @@ people:
     source: https://www.wer-wir-waren.at/daten?guid=b5848f46-32f3-4d5e-b0a5-9f34c4f46ca1
 
   - id: 7
-    name: René Poclet
+    name: René Charles Albert Poclet
     sex: M
     birth: { date: 1922-09-26, place: Soissons }
     death: { date: 1994}
@@ -231,15 +240,22 @@ people:
     sex: M
     birth: { date: 1906-09-01, place: Kottern }
     death: { date: 1960-01-19, place: Dornbirn }
+    parents: [355, 356]       # Matthias Gassner, Barbara Faber
     spouse: 3                 # Hermine Moosman
     moves: [{ 1924: Dornbirn }]
     bio: >-
       Tisserand de métier. Né en Bavière, il avait pour commune d'origine
-      (Heimatgemeinde) Werfen, dans le Land de Salzbourg. Il s'installe à
-      Dornbirn le 3 février 1924.
+      (Heimatgemeinde) Werfen, dans le Land de Salzbourg, d'où venait son père.
+      Il s'installe à Dornbirn le 3 février 1924.
+
+      Son acte de mariage le nomme Hermann Heinrich, ouvrier tisserand
+      (Fabrikweber) à Dornbirn. Le registre paroissial de Bregenz date ce
+      mariage du 15 avril 1929 ; le registre familial de Dornbirn indique le 16.
 
       Envoyé sur le front russe pendant la Seconde Guerre Mondiale.
-    source: https://www.wer-wir-waren.at/daten?guid=a21c94d8-f2b6-4980-83bb-208493e553d6
+    source:
+      - https://www.wer-wir-waren.at/daten?guid=a21c94d8-f2b6-4980-83bb-208493e553d6
+      - https://data.matricula-online.eu/de/oesterreich/vorarlberg/bregenz/AT-ADF+Bregenz-St.+Gallus+Trauungsbuch+11/?pg=35
 
   - id: 10
     name: Josef Hämmerle
@@ -447,6 +463,7 @@ people:
       Hämmerle, tout en signalant que ce lien est douteux.
 
       Vivait à Mühlebach (Dornbirn).
+    uncertain: true
     source: https://www.wer-wir-waren.at/daten?guid=cee35627-d46b-4656-9f19-eaf4a43660a6
 
   - id: 33
@@ -1926,6 +1943,7 @@ people:
 
       Sa mère est incertaine : il peut être issu du premier ou du second mariage
       de son père.
+    uncertain: true
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=4ef5279a-f6e6-4f88-b513-1dab963463d9
 
@@ -2137,6 +2155,7 @@ people:
     bio: >-
       Vivait à Ammenegg (Dornbirn). Sa mère est incertaine : premier ou second
       mariage de son père.
+    uncertain: true
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=ac0a8506-9e95-44ad-8bf8-c624b171e102
 
@@ -2209,6 +2228,7 @@ people:
     bio: >-
       Vivait à Hatlerdorf (Dornbirn). Fils de Johann Ilg d'après le registre des
       familles, mais ce lien est douteux. Marié deux fois.
+    uncertain: true
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=14ef648e-2393-4060-be6e-4f869b62ed52
 
@@ -2825,6 +2845,7 @@ people:
     parents: [246, 247]       # Konrad Salzmann "Georgs", Magdalena Albrich
     bio: >-
       Filiation incertaine d'après les archives de Dornbirn.
+    uncertain: true
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=a684664c-f68e-44fb-890e-1b75ff892d83
 
@@ -3655,6 +3676,7 @@ people:
     bio: >-
       Un de ses enfants, né en 1602, meurt à cinq ans en 1607. Son identité est
       un peu incertaine dans le registre des décès.
+    uncertain: true
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=c98a69d2-2397-497f-86c4-aa7062536207
 
@@ -3690,3 +3712,263 @@ people:
     spouse: 353               # Kaspar Felder
     verified: false
     source: https://www.wer-wir-waren.at/daten?guid=489b8ccf-1905-412f-b76d-4251a4d6535b
+
+  - id: 355
+    name: Matthias Gassner
+    sex: M
+    birth: { date: 1868-03-31, place: Werfen }
+    wedding: { date: 1892-01-25, place: Lenzfried }
+    parents: [357, 358]       # Mathias Gassner, Maria Gumpold
+    spouse: 356               # Barbara Faber
+    bio: >-
+      Né à Imlau (maison n° 3), près de Werfen, dans le Land de Salzbourg ; le
+      registre écrit « Mathias Gaßner ». Il épouse Barbara Faber le 25 janvier
+      1892 dans la paroisse de Lenzfried, dont dépendait Kottern (Bavière), où
+      tous deux vivaient et où naît leur fils Hermann en 1906.
+
+      Identification à confirmer : l'acte de mariage de Hermann nomme son père
+      Matthias Gassner, de Werfen, sans date de naissance. Un autre Matthäus
+      Gaßner est né à Werfen le 18 septembre 1871 (fils de Josef Gaßner et de
+      Maria Obermoser). L'acte de mariage de 1892 ou le baptême de Hermann
+      permettrait de trancher.
+    uncertain: true
+    verified: false
+    source:
+      - https://data.matricula-online.eu/de/oesterreich/vorarlberg/bregenz/AT-ADF+Bregenz-St.+Gallus+Trauungsbuch+11/?pg=35
+      - https://data.matricula-online.eu/de/deutschland/augsburg/lenzfried/10-H-R/?pg=28
+      - https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=173
+
+  - id: 356
+    name: Barbara Faber
+    sex: F
+    deceased: true
+    spouse: 355               # Matthias Gassner
+    bio: >-
+      Dite « de Kottern » lors de son mariage en 1892 ; l'index des mariages lui
+      donne un second prénom, peut-être Creszentia. Sa petite-fille Ilse Barbara
+      porte son prénom.
+
+      Ses parents et son lieu de naissance restent inconnus. Aucune Barbara
+      Faber ne figure dans l'index des baptêmes de Lenzfried (paroisse de
+      Kottern) entre 1834 et 1881 : elle est sans doute née ailleurs. On y
+      trouve des Färber ou Ferber à Lenzfried et une famille Fabler à Kottern
+      en 1876, originaire de Schruns (Vorarlberg), sans lien établi avec elle.
+      Le registre des familles de Lenzfried ne mentionne pas le foyer
+      Gassner–Faber.
+
+      Piste à suivre : l'acte de mariage du 25 janvier 1892, qui n'est pas en
+      ligne. L'acte civil (état civil de Sankt Mang, probablement conservé aux
+      archives municipales de Kempten) devrait donner la date et le lieu de
+      naissance des deux époux ainsi que leurs parents ; l'acte religieux se
+      trouve aux archives du diocèse d'Augsbourg. Il permettrait aussi de
+      confirmer l'identité de son mari Matthias.
+    verified: false
+    source:
+      - https://data.matricula-online.eu/de/oesterreich/vorarlberg/bregenz/AT-ADF+Bregenz-St.+Gallus+Trauungsbuch+11/?pg=35
+      - https://data.matricula-online.eu/de/deutschland/augsburg/lenzfried/10-H-R/?pg=28
+      - https://data.matricula-online.eu/de/deutschland/augsburg/lenzfried/9-T-R/?pg=32
+      - https://data.matricula-online.eu/de/deutschland/augsburg/lenzfried/15-FB/?pg=232
+
+  - id: 357
+    name: Mathias Gassner
+    sex: M
+    deceased: true
+    spouse: 358               # Maria Gumpold
+    bio: >-
+      Forgeron à Imlau (maison n° 3), près de Werfen. Les registres, qui
+      écrivent « Gaßner », le nomment « Schlöglschmid », probablement du nom de
+      sa forge.
+
+      Rattachement à confirmer : il dépend de l'identification de Matthias
+      Gassner, le père de Hermann (voir sa fiche).
+    uncertain: true
+    verified: false
+    source: https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=173
+
+  - id: 358
+    name: Maria Gumpold
+    sex: F
+    deceased: true
+    parents: [360, 361]       # Andrä Gumpold, Theresia Auer
+    spouse: 357               # Mathias Gassner
+    bio: >-
+      Fille d'Andrä Gumpold, de Höring à St. Johann (Land de Salzbourg), et de
+      Theresia Auer.
+
+      Rattachement à confirmer : il dépend de l'identification de Matthias
+      Gassner, le père de Hermann (voir sa fiche).
+    uncertain: true
+    verified: false
+    source: https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=173
+
+  - id: 359
+    name: Heinrich Gassner
+    sex: M
+    birth: { date: 1869-07-10, place: Werfen }
+    parents: [357, 358]       # Mathias Gassner, Maria Gumpold
+    bio: >-
+      Né à Imlau (maison n° 3), près de Werfen ; le registre écrit « Gaßner ».
+      Son neveu Hermann porte Heinrich en second prénom.
+
+      Rattachement à confirmer : il dépend de l'identification de Matthias
+      Gassner, le père de Hermann (voir sa fiche).
+    uncertain: true
+    verified: false
+    source: https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=184
+
+  - id: 360
+    name: Andrä Gumpold
+    sex: M
+    deceased: true
+    spouse: 361               # Theresia Auer
+    bio: >-
+      Établi à Höring, à St. Johann (Land de Salzbourg).
+
+      Rattachement à confirmer : il dépend de l'identification de Matthias
+      Gassner, le père de Hermann (voir sa fiche).
+    uncertain: true
+    verified: false
+    source: https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=173
+
+  - id: 361
+    name: Theresia Auer
+    sex: F
+    deceased: true
+    spouse: 360               # Andrä Gumpold
+    bio: >-
+      Rattachement à confirmer : il dépend de l'identification de Matthias
+      Gassner, le père de Hermann (voir sa fiche).
+    uncertain: true
+    verified: false
+    source: https://data.matricula-online.eu/de/oesterreich/salzburg/werfen/TFBVII/?pg=173
+
+  - id: 362
+    name: Johann Martin Hämmerle
+    sex: M
+    birth: { date: 1816-01-08 }
+    death: { date: 1892-01-27 }
+    parents: [16, 17]         # Anna Maria Schwendinger, Lorenz Hammerle "Kristes"
+    spouse: 363               # Maria Rosina Drexel
+    bio: >-
+      Frère aîné de Josef Hämmerle. C'est par lui que la famille Luger de
+      Dornbirn se rattache à l'arbre.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=d23ee966-71b8-4d8c-8ac2-b9d2e1be0482
+
+  - id: 363
+    name: Maria Rosina Drexel
+    sex: F
+    birth: { date: 1815-01-05 }
+    spouse: 362               # Johann Martin Hämmerle
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=1fff125d-356c-4444-9da5-403a71cadbca
+
+  - id: 364
+    name: Anna Maria Hämmerle
+    sex: F
+    birth: { date: 1847-01-03 }
+    death: { date: 1916-02-27 }
+    wedding: { date: 1874-05-18 }
+    parents: [362, 363]       # Johann Martin Hämmerle, Maria Rosina Drexel
+    spouse: 365               # Johann Diem
+    bio: >-
+      Cousine germaine de Karolina Hämmerle.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=46d0109b-83e7-4e67-8d35-536e78a087de
+
+  - id: 365
+    name: Johann Diem
+    sex: M
+    birth: { date: 1842-10-18, place: Dornbirn }
+    death: { date: 1907-11-19 }
+    spouse: 364               # Anna Maria Hämmerle
+    bio: >-
+      Ouvrier du bois (Holzarbeiter).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=050110a1-44a0-49c0-b781-85c0790601a1
+
+  - id: 366
+    name: Maria Agatha Diem
+    sex: F
+    birth: { date: 1875-12-11, place: Dornbirn }
+    death: { date: 1938-05-12 }
+    wedding: { date: 1903-11-23, place: Dornbirn }
+    parents: [364, 365]       # Anna Maria Hämmerle, Johann Diem
+    spouse: 367               # Albert Luger
+    bio: >-
+      Brodeuse (Stickerin). Cousine au deuxième degré de Hermine Moosmann :
+      toutes deux sont arrière-petites-filles de Lorenz Hämmerle. Mariée à
+      l'église St. Leopold de Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=596a33f5-4f1c-47e1-a6ec-d1ddadf031fc
+
+  - id: 367
+    name: Albert Luger
+    sex: M
+    birth: { date: 1878-08-27, place: Dornbirn }
+    death: { date: 1958-02-13, place: Dornbirn }
+    spouse: 366               # Maria Agatha Diem
+    bio: >-
+      Tourneur sur fer (Eisendreher).
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=44dc07dc-ab49-4a33-81d1-32a37c21cc63
+
+  - id: 368
+    name: Ferdinand Luger
+    sex: M
+    birth: { date: 1906-11-25, place: Dornbirn }
+    death: { date: 1974-09-29, place: Bartholomäberg }
+    wedding: { date: 1932-10-17, place: Dornbirn }
+    parents: [366, 367]       # Maria Agatha Diem, Albert Luger
+    spouse: 369               # Barbara Blank
+    bio: >-
+      Maître cordonnier (Schuhmachermeister) à Dornbirn.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=bbc3d1b8-216b-4747-9f68-251f0125fb69
+
+  - id: 369
+    name: Barbara Blank
+    sex: F
+    birth: { date: 1908-02-14, place: Dornbirn }
+    death: { date: 1984-08-28, place: Dornbirn }
+    spouse: 368               # Ferdinand Luger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=9b57cac0-e144-4f70-be73-8aacb484e584
+
+  - id: 370
+    name: Walter Johann Luger
+    sex: M
+    birth: { date: 1947-08-01, place: Dornbirn }
+    wedding: { date: 1969-03-14 }
+    parents: [368, 369]       # Ferdinand Luger, Barbara Blank
+    spouse: 371               # Zäzilia Therese Kogler
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=75a3bb17-2a5b-4ba8-9267-7f51c9e9c97e
+
+  - id: 371
+    name: Zäzilia Therese Kogler
+    sex: F
+    birth: { date: 1949-08-22, place: Mürzzuschlag }
+    spouse: 370               # Walter Johann Luger
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=8b0140d9-0c6a-44b6-8310-09da2be799f9
+
+  - id: 372
+    name: Elmar Luger
+    sex: M
+    birth: { date: 1951-02-26, place: Dornbirn }
+    parents: [368, 369]       # Ferdinand Luger, Barbara Blank
+    bio: >-
+      Oncle de l'autre Elmar Luger de l'arbre, le fils de son frère Walter.
+    verified: false
+    source: https://www.wer-wir-waren.at/daten?guid=460dc3c4-405f-4548-9446-bcbcaa693725
+
+  - id: 373
+    name: Elmar Luger
+    sex: M
+    parents: [370, 371]       # Walter Johann Luger, Zäzilia Therese Kogler
+    residence: Dornbirn
+    bio: >-
+      C'est lui qui, par ses recherches généalogiques, a retrouvé le lien entre
+      sa famille et celle de Hermine Moosmann.
+    source: Indications d'Elmar Luger lui-même (message à la famille)
