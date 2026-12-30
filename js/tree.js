@@ -410,8 +410,11 @@ function buildClans(family, units, links) {
     // Le nom se pose au-dessus du plus ancien ancêtre (et de son conjoint, s'il est de la famille).
     const mates = [c.root, ...c.root.partners.filter(q => q.clan === c)];
     const x = mates.reduce((sum, q) => sum + q.x, 0) / mates.length;
+    // … ou au-dessus de la belle-famille rattachée, quand elle est placée juste au-dessus.
+    let top = c.root.y;
+    while (c.people.some(q => q.y === top - ROW_H && Math.abs(q.x - x) < NODE_W * 2.5)) top -= ROW_H;
     const crest = c.crest === true ? shield : c.crest ? `<img src="${escapeHTML(c.crest)}" alt="">` : '';
-    return `<div class="clan-label${c.crest ? ' crested' : ''}" style="left:${x}px; top:${c.root.y - TOP - 6}px; color:${escapeHTML(blend(c.color, INK, 0.62))}">${crest}<span>${escapeHTML(c.name)}</span></div>`;
+    return `<div class="clan-label${c.crest ? ' crested' : ''}" style="left:${x}px; top:${top - TOP - 6}px; color:${escapeHTML(blend(c.color, INK, 0.62))}">${crest}<span>${escapeHTML(c.name)}</span></div>`;
   });
   return { groups, labels };
 }
@@ -461,7 +464,7 @@ function renderTree(family, canvas) {
     ${family.people.map(p => `
       <button class="person${p.remarkable ? ' remarkable' : ''}${last - p.gen <= ENTER_ROWS ? ' enter' : ''}" data-id="${escapeHTML(p.id)}"
               style="left:${p.x - NODE_W / 2}px; top:${p.y}px; width:${NODE_W}px; --d:${last - p.gen}">
-        ${avatarHTML(p)}
+        ${avatarHTML(p)}${p.uncertain ? '<span class="doubt" aria-label="Identité ou filiation incertaine">?</span>' : ''}
         <span class="person-name">${escapeHTML(p.firstName)}<small>${escapeHTML(p.lastName)}</small></span>
         <span class="person-life">${escapeHTML(lifeLabel(p))}</span>
       </button>`).join('')}`;
@@ -699,6 +702,7 @@ async function main() {
   const paths = [...canvas.querySelectorAll('.link')];
   const legend = [
     family.people.some(p => p.remarkable) && '<span><i class="ring"></i>Histoire remarquable</span>',
+    family.people.some(p => p.uncertain) && '<span><i class="doubt">?</i>Identité ou filiation incertaine</span>',
     paths.some(path => path.classList.contains('cousin')) && '<span><i></i>Époux apparentés (cousins)</span>',
   ].filter(Boolean);
   if (legend.length) document.body.insertAdjacentHTML('beforeend', `<p class="legend">${legend.join('')}</p>`);
