@@ -93,19 +93,24 @@ places:
   Le Gua:               [45.0261, 5.6483]
   Voiron:               [45.3642, 5.5906]
   Moirans:              [45.3258, 5.5653]
+  Sassenage:            [45.2058, 5.6633]
+  Le Grand-Lemps:       [45.3989, 5.4200]
   Bourgoin-Jallieu:     [45.5861, 5.2736]
   La Côte-Saint-André:  [45.3944, 5.2614]
   Gillonnay:            [45.3936, 5.2978]
   Commelle:             [45.4292, 5.2269]
   Viriville:            [45.3167, 5.2050]
   Chambaran:            [45.2500, 5.2500]   # Chambaran plateau — approximate position
+  Château-Bernard:      [44.9742, 5.5806]   # Vercors
   # Elsewhere
   Montrouge:            [48.8172, 2.3219]
   Montpellier:          [43.6119, 3.8772]
   Soissons:             [49.3817, 3.3236]   # Aisne
   Cannes:               [43.5513, 7.0128]
   Nice:                 [43.6959, 7.2714]
+  Bois-Guillaume:       [49.4622, 1.1203]   # Seine-Maritime
   Reggio Calabria:      [38.1114, 15.6619]
+  Gallico:              [38.1681, 15.6500]   # northern district of Reggio Calabria
   Breitenwang:          [47.4889, 10.7278]   # Tyrol (Austria)
   Kottern:              [47.7114, 10.3294]   # district of Kempten, Bavaria
   Lenzfried:            [47.7292, 10.3447]   # district of Kempten, Bavaria — parish of Kottern
@@ -116,11 +121,11 @@ places:
 
 people:
   - id: 1
-    name: Bernard Poclet
+    name: Bernard Poclet (Bernard Marcel Georges)
     sex: M
     birth: { date: 1948-07-21, place: Dornbirn }
     wedding: { date: 1971-08-07, place: La Côte-Saint-André }
-    parents: [2, 7]           # Ilse Barbara Gassner, René Poclet
+    parents: [2, 7]           # Ilse Barbara Gassner, René Charles Albert Poclet
     spouse: 8                 # Jeannine Désormeau
     moves:
       - { 1952: Grenoble }
@@ -199,7 +204,8 @@ people:
     name: René Charles Albert Poclet
     sex: M
     birth: { date: 1922-09-26, place: Soissons }
-    death: { date: 1994}
+    death: { date: 1994-08-10, place: Château-Bernard }
+    parents: [374]            # N. Poclet
     moves:
       - { 1952: Grenoble }
     spouse: 2                 # Ilse Barbara Gassner
@@ -223,7 +229,9 @@ people:
 
       Juste, courageux, de grande conscience professionnelle, il laisse à tous
       le souvenir d'un homme de devoir et d'amitié.
-    source: https://www.wer-wir-waren.at/daten?guid=6bec99fe-3cf6-40a5-9a97-c5a723d289aa
+    source:
+      - https://www.wer-wir-waren.at/daten?guid=6bec99fe-3cf6-40a5-9a97-c5a723d289aa
+      - https://deces.matchid.io/id/lo90Oe-QVgd5
 
   - id: 8
     name: Jeannine Désormeau
@@ -815,15 +823,23 @@ people:
   - id: 70
     name: Rosa Surace
     sex: F
-    birth: { place: Reggio Calabria }
-    death: { date: 2015, place: Grenoble }
+    birth: { date: 1928-01-28, place: Gallico }
+    death: { date: 2015-11-20, place: Le Grand-Lemps }
+    moves:
+      - { 1970: Grenoble }
+    source: https://deces.matchid.io/id/2mU6m9hECkXj
 
   - id: 71
     name: Giuseppe Giandoriggio
     sex: M
-    birth: { place: Reggio Calabria }
-    death: { place: Grenoble }
+    birth: { date: 1918-01-22, place: Gallico }
+    death: { date: 1997-08-06, place: La Tronche }
     spouse: 70                # Rosa Surace
+    moves:
+      - { 1970: Grenoble }
+    source:
+      - https://deces.matchid.io/id/rTazgkd58Dr1
+      - Lieu de naissance écrit « Gallio » dans le fichier des décès
 
   - id: 72
     name: Franz Josef Natter
@@ -3972,3 +3988,65 @@ people:
       C'est lui qui, par ses recherches généalogiques, a retrouvé le lien entre
       sa famille et celle de Hermine Moosmann.
     source: Indications d'Elmar Luger lui-même (message à la famille)
+
+  - id: 374
+    name: N. Poclet
+    sex: M
+    deceased: true
+    bio: >-
+      Père de René, dont le prénom reste à trouver. Le nom Poclet est rare et
+      vient surtout du Pas-de-Calais ; cinq Poclet seulement sont nés à Soissons
+      entre 1891 et 1940.
+
+      Pistes : Raymond Gabriel Poclet (Soissons, 7 mai 1900 – Soissons, 16 juin
+      1981) pourrait être ce père, ou un oncle ; Augustine Adeline Eugénie
+      Poclet (Soissons, 18 octobre 1891 – Soissons, 21 juin 1976) serait alors
+      une tante. L'acte de naissance de René (Soissons, 26 septembre 1922), à
+      demander à la mairie de Soissons, donnera le nom de ses parents.
+    verified: false
+    source:
+      - https://deces.matchid.io/search?q=Poclet
+      - https://www.filae.com/nom-de-famille/POCLET.html
+
+  - id: 375
+    name: Bernard Poclet (Bernard Marcel Raymond)
+    sex: M
+    birth: { date: 1924-11-03, place: Soissons }
+    death: { date: 1983-04-10, place: Cannes }
+    parents: [374]            # N. Poclet
+    bio: >-
+      Frère probable de René : né à Soissons deux ans après lui, il porte les
+      prénoms Bernard Marcel, que René a donnés à son fils. Lien à confirmer par
+      son acte de naissance.
+    uncertain: true
+    verified: false
+    source: https://deces.matchid.io/id/GyQq8RMvKxbT
+
+  - id: 376
+    name: Madeleine Andrée Poclet
+    sex: F
+    birth: { date: 1927-04-26, place: Soissons }
+    death: { date: 2023-08-13, place: Bois-Guillaume }
+    parents: [374]            # N. Poclet
+    bio: >-
+      Sœur probable de René : avec lui et Bernard, elle est l'une des trois
+      seuls Poclet nés à Soissons entre 1916 et 1940. Lien à confirmer par son
+      acte de naissance.
+    uncertain: true
+    verified: false
+    source: https://deces.matchid.io/id/Gy3RkxHzPTRA
+
+  - id: 377
+    name: Vincenza Giandoreggio
+    sex: F
+    birth: { date: 1947-12-15, place: Gallico }
+    death: { date: 2005-01-07, place: Sassenage }
+    parents: [70, 71]         # Rosa Surace, Giuseppe Giandoriggio
+    moves:
+      - { 1970: Grenoble }
+    bio: >-
+      Sœur de Salvatore, née à Gallico comme ses parents et morte près de
+      Grenoble. Son nom est écrit Giandoreggio, avec un e, dans le fichier des
+      décès.
+    verified: false
+    source: https://deces.matchid.io/id/xtvm2LksH5ld

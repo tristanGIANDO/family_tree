@@ -10,6 +10,8 @@ const PIN = 42;              // diamètre d'un portrait sur la carte
 const FULL_RUN_SECONDS = 80; // durée de toute la frise à vitesse ×1
 const SPEEDS = [1, 2, 4];
 const EVENT_LINGER = 3;      // années pendant lesquelles un événement reste affiché
+const TRAVEL_YEARS = 0.9;    // un déménagement se fait dans l'année qui précède sa date
+const GLIDE = 4;             // vivacité du portrait qui rattrape sa position, par seconde
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = f => f * f * (3 - 2 * f);
@@ -39,21 +41,33 @@ function buildTrack(p) {
     const from = stops[i];
     const moving = from.ll[0] !== to.ll[0] || from.ll[1] !== to.ll[1];
     return {
-      t0: from.t, t1: to.t, a: from.ll, b: to.ll, moving,
+      // On reste sur place jusqu'au départ, peu avant la date d'arrivée.
+      t0: from.t, t1: to.t, depart: Math.max(from.t, to.t - TRAVEL_YEARS), a: from.ll, b: to.ll, moving,
       samples: moving ? Array.from({ length: SAMPLES + 1 }, (_, k) => arcPoint(from.ll, to.ll, k / SAMPLES)) : null,
     };
   });
   return { start, end: p.alive ? Infinity : end, stops, legs, travels: legs.some(l => l.moving) };
 }
 
-function locate(track, t) {
+/** Avancement le long du parcours à la date t : n° d'étape + fraction du trajet accomplie. */
+function progress(track, t) {
   const { legs } = track;
   let i = 0;
   while (i < legs.length - 1 && t > legs[i].t1) i++;
   const leg = legs[i];
-  const f = leg.t1 > leg.t0 ? ease(clamp((t - leg.t0) / (leg.t1 - leg.t0), 0, 1)) : 1;
+  if (!leg.moving) return i + (t >= leg.t1 ? 1 : 0);
+  return i + (leg.t1 > leg.depart ? ease(clamp((t - leg.depart) / (leg.t1 - leg.depart), 0, 1)) : t >= leg.t1 ? 1 : 0);
+}
+
+/** Position sur la carte pour un avancement donné. */
+function pointAt(track, s) {
+  const i = clamp(Math.floor(s), 0, track.legs.length - 1);
+  const f = clamp(s - i, 0, 1);
+  const leg = track.legs[i];
   return { i, f, ll: leg.moving ? arcPoint(leg.a, leg.b, f) : leg.b };
 }
+
+const locate = (track, t) => pointAt(track, progress(track, t));
 
 /** Chemin parcouru jusqu'à la position `pos` (ou chemin complet si pos est absent). */
 function trailPoints(track, pos) {
@@ -183,13 +197,33 @@ function addPerson(map, entry, accent) {
   entry.ox = entry.oy = 0;
 }
 
+/** Les n cases d'un nid d'abeilles les plus proches de son centre, recentrées sur leur milieu. */
+const honeycombs = new Map();
+function honeycomb(n) {
+  if (honeycombs.has(n)) return honeycombs.get(n);
+  let rings = 0;
+  while (1 + 3 * rings * (rings + 1) < n) rings++;
+  const cells = [];
+  for (let q = -rings; q <= rings; q++) {
+    for (let r = Math.max(-rings, -q - rings); r <= Math.min(rings, -q + rings); r++) {
+      const x = q + r / 2, y = r * Math.sqrt(3) / 2;
+      cells.push({ x, y, d: Math.round((x * x + y * y) * 1e6), a: (Math.atan2(y, x) + 2 * Math.PI) % (2 * Math.PI) });
+    }
+  }
+  const picked = cells.sort((u, v) => u.d - v.d || u.a - v.a).slice(0, n);
+  const mx = picked.reduce((s, c) => s + c.x, 0) / n, my = picked.reduce((s, c) => s + c.y, 0) / n;
+  const centred = picked.map(c => ({ x: c.x - mx, y: c.y - my }));
+  honeycombs.set(n, centred);
+  return centred;
+}
+
 /**
- * Écarte en cercle les portraits qui se superposent à l'écran, et les fait
- * flotter juste au-dessus de leur lieu pour que le nom de la ville reste lisible.
- * Une grande ronde (7 personnes ou plus) entoure plutôt son lieu, visible en son centre.
+ * Serre en grappe, sur leur lieu, les portraits qui se superposent à l'écran. La
+ * grappe flotte juste au-dessus du point pour que le nom de la ville reste lisible ;
+ * au-delà de sept portraits ils se chevauchent un peu, pour ne pas s'en éloigner.
  */
 function spread(map, alive) {
-  const lift = radius => -(radius + PIN / 2 + 9);
+  const lift = -(PIN / 2 + 9);
   const clusters = [];
   for (const e of alive) {
     e.pt = map.latLngToContainerPoint(e.pos.ll);
@@ -198,14 +232,14 @@ function spread(map, alive) {
   }
   for (const c of clusters) {
     const n = c.items.length;
-    if (n === 1) { c.items[0].tx = 0; c.items[0].ty = lift(0); continue; }
-    const radius = (PIN / 2 + 2) / Math.sin(Math.PI / n);
+    if (n === 1) { c.items[0].tx = 0; c.items[0].ty = lift; continue; }
+    const gap = Math.max(PIN * 0.62, (PIN + 2) * Math.min(1, Math.sqrt(7 / n)));
     const cx = c.items.reduce((s, e) => s + e.pt.x, 0) / n;
-    const cy = c.items.reduce((s, e) => s + e.pt.y, 0) / n + (n >= 7 ? 0 : lift(n === 2 ? 0 : radius));
+    const cy = c.items.reduce((s, e) => s + e.pt.y, 0) / n + lift;
+    const cells = honeycomb(n);
     c.items.forEach((e, i) => {
-      const angle = -Math.PI / 2 + (i / n) * 2 * Math.PI + (n === 2 ? Math.PI / 2 : 0);
-      e.tx = cx + radius * Math.cos(angle) - e.pt.x;
-      e.ty = cy + radius * Math.sin(angle) - e.pt.y;
+      e.tx = cx + cells[i].x * gap - e.pt.x;
+      e.ty = cy + cells[i].y * gap - e.pt.y;
     });
   }
 }
@@ -306,10 +340,22 @@ async function main() {
 
   function update(dt) {
     const alive = [];
+    // Un trajet ne dure qu'un instant sur la frise : le portrait le parcourt à son rythme.
+    const glide = 1 - Math.exp(-dt * GLIDE);
+    const follow = (e, target) => {
+      const s = e.s == null || Math.abs(target - e.s) < 0.002 ? target : e.s + (target - e.s) * glide;
+      if (s === e.s) return false;
+      e.s = s;
+      e.pos = pointAt(e.track, s);
+      e.marker.setLatLng(e.pos.ll);
+      return true;
+    };
     for (const e of entries) {
       const state = t < e.track.start ? 'unborn' : t > e.track.end ? 'dead' : 'alive';
       const changed = state !== e.state;
       if (changed) {
+        // On ne glisse que dans la continuité d'une vie, pas après un saut dans la frise.
+        if (state !== 'dead' || e.state !== 'alive') e.s = null;
         e.fresh = state === 'alive';
         // L'onde de naissance n'accompagne que la lecture, pas les sauts dans la frise.
         e.el.classList.toggle('born', playing && state === 'alive' && e.state === 'unborn');
@@ -318,14 +364,11 @@ async function main() {
         if (e.trail && state !== 'alive') e.trail.setLatLngs(state === 'dead' ? trailPoints(e.track) : []);
       }
       if (state === 'alive') {
-        e.pos = locate(e.track, t);
-        const [lat, lng] = e.pos.ll;
-        if (lat !== e.lat || lng !== e.lng) {
-          e.lat = lat; e.lng = lng;
-          e.marker.setLatLng(e.pos.ll);
-          e.trail?.setLatLngs(trailPoints(e.track, e.pos));
-        }
+        if (follow(e, progress(e.track, t))) e.trail?.setLatLngs(trailPoints(e.track, e.pos));
         alive.push(e);
+      } else if (state === 'dead' && e.s != null) {
+        // Dernier trajet interrompu par le décès : le portrait l'achève en s'effaçant.
+        follow(e, e.track.legs.length);
       }
       if (e.trail) {
         const style = trailStyle(e);
