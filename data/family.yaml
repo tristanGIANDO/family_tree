@@ -92,15 +92,12 @@ places:
   Moirans:              [45.3258, 5.5653]
   Bourgoin-Jallieu:     [45.5861, 5.2736]
   La Côte-Saint-André:  [45.3944, 5.2614]
-  Gillonnay:            [45.3936, 5.2978]
   Commelle:             [45.4292, 5.2269]
   Viriville:            [45.3167, 5.2050]
   Chambaran:            [45.2500, 5.2500]   # Chambaran plateau — approximate position
   Château-Bernard:      [44.9742, 5.5806]   # Vercors
   # Elsewhere
   Soissons:             [49.3817, 3.3236]   # Aisne
-  Cannes:               [43.5513, 7.0128]
-  Bois-Guillaume:       [49.4622, 1.1203]   # Seine-Maritime
   Breitenwang:          [47.4889, 10.7278]   # Tyrol (Austria)
   Kottern:              [47.7114, 10.3294]   # district of Kempten, Bavaria
   Lenzfried:            [47.7292, 10.3447]   # district of Kempten, Bavaria — parish of Kottern
@@ -195,7 +192,6 @@ people:
     sex: M
     birth: { date: 1922-09-26, place: Soissons }
     death: { date: 1994-08-10, place: Château-Bernard }
-    parents: [374]            # N. Poclet
     moves:
       - { 1952: Grenoble }
     spouse: 2                 # Ilse Barbara Gassner
@@ -228,7 +224,6 @@ people:
     sex: F
     birth: { date: 1948-05-05, place: Bourgoin-Jallieu }
     wedding: { date: 1971-08-07, place: La Côte-Saint-André }
-    parents: [66, 67]         # Antonine Léa Robin, Fernand Désormeau
     spouse: 1                 # Bernard Poclet
     residence: Vif
     moves: [{ 1979: Vif }, { 1950: La Côte-Saint-André }]
@@ -735,33 +730,6 @@ people:
     birth: { date: 2007-02-23, place: Saint-Martin-d'Hères }
     parents: [61, 62]         # Alexandra Poclet, Frédéric Bronda
     residence: Le Gua
-
-  - id: 66
-    name: Antonine Léa Robin
-    sex: F
-    birth: { date: 1926-08-17, place: Gillonnay }
-    death: { date: 2019-03-24, place: La Côte-Saint-André }
-    spouse: 67                # Fernand Désormeau
-
-  - id: 67
-    name: Fernand Désormeau
-    sex: M
-    birth: { date: 1923-05-14, place: La Côte-Saint-André }
-    death: { date: 1990-04-06, place: La Côte-Saint-André }
-    spouse: 66                # Antonine Léa Robin
-
-  - id: 68
-    name: Françoise Désormeau
-    sex: F
-    birth: { date: 1954-09-15, place: Bourgoin-Jallieu }
-    parents: [66, 67]         # Antonine Léa Robin, Fernand Désormeau
-    residence: La Côte-Saint-André
-
-  - id: 69
-    name: Frédéric Valentini
-    sex: M
-    parents: [68]             # Françoise Désormeau
-    residence: La Côte-Saint-André
 
   - id: 72
     name: Franz Josef Natter
@@ -3910,50 +3878,3 @@ people:
       C'est lui qui, par ses recherches généalogiques, a retrouvé le lien entre
       sa famille et celle de Hermine Moosmann.
     source: Indications d'Elmar Luger lui-même (message à la famille)
-
-  - id: 374
-    name: N. Poclet
-    sex: M
-    deceased: true
-    bio: >-
-      Père de René, dont le prénom reste à trouver. Le nom Poclet est rare et
-      vient surtout du Pas-de-Calais ; cinq Poclet seulement sont nés à Soissons
-      entre 1891 et 1940.
-
-      Pistes : Raymond Gabriel Poclet (Soissons, 7 mai 1900 – Soissons, 16 juin
-      1981) pourrait être ce père, ou un oncle ; Augustine Adeline Eugénie
-      Poclet (Soissons, 18 octobre 1891 – Soissons, 21 juin 1976) serait alors
-      une tante. L'acte de naissance de René (Soissons, 26 septembre 1922), à
-      demander à la mairie de Soissons, donnera le nom de ses parents.
-    verified: false
-    source:
-      - https://deces.matchid.io/search?q=Poclet
-      - https://www.filae.com/nom-de-famille/POCLET.html
-
-  - id: 375
-    name: Bernard Poclet (Bernard Marcel Raymond)
-    sex: M
-    birth: { date: 1924-11-03, place: Soissons }
-    death: { date: 1983-04-10, place: Cannes }
-    parents: [374]            # N. Poclet
-    bio: >-
-      Frère probable de René : né à Soissons deux ans après lui, il porte les
-      prénoms Bernard Marcel, que René a donnés à son fils. Lien à confirmer par
-      son acte de naissance.
-    uncertain: true
-    verified: false
-    source: https://deces.matchid.io/id/GyQq8RMvKxbT
-
-  - id: 376
-    name: Madeleine Andrée Poclet
-    sex: F
-    birth: { date: 1927-04-26, place: Soissons }
-    death: { date: 2023-08-13, place: Bois-Guillaume }
-    parents: [374]            # N. Poclet
-    bio: >-
-      Sœur probable de René : avec lui et Bernard, elle est l'une des trois
-      seuls Poclet nés à Soissons entre 1916 et 1940. Lien à confirmer par son
-      acte de naissance.
-    uncertain: true
-    verified: false
-    source: https://deces.matchid.io/id/Gy3RkxHzPTRA
